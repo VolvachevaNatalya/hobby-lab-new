@@ -69,7 +69,9 @@ class _SelectCategoryWidgetState extends State<SelectCategoryWidget> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Select service category',
+                        FFLocalizations.of(context).getText(
+                          'jflubdn2' /* Select service category */,
+                        ),
                         style: FlutterFlowTheme.of(context)
                             .headlineMedium
                             .override(
@@ -152,7 +154,9 @@ class _SelectCategoryWidgetState extends State<SelectCategoryWidget> {
                                       .labelMedium
                                       .fontStyle,
                                 ),
-                        hintText: 'Search service category',
+                        hintText: FFLocalizations.of(context).getText(
+                          'tzhz4eg0' /* Search service category */,
+                        ),
                         hintStyle:
                             FlutterFlowTheme.of(context).labelMedium.override(
                                   font: GoogleFonts.poppins(
@@ -373,7 +377,9 @@ class _SelectCategoryWidgetState extends State<SelectCategoryWidget> {
                       safeSetState(() {});
                       Navigator.pop(context);
                     },
-                    text: 'Save',
+                    text: FFLocalizations.of(context).getText(
+                      'gdqeosws' /* Save */,
+                    ),
                     options: FFButtonOptions(
                       width: double.infinity,
                       height: 45.0,

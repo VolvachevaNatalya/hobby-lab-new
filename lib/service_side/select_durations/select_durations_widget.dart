@@ -63,7 +63,9 @@ class _SelectDurationsWidgetState extends State<SelectDurationsWidget> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Select Durations',
+                        FFLocalizations.of(context).getText(
+                          '7dr7mqua' /* Select Durations */,
+                        ),
                         style: FlutterFlowTheme.of(context)
                             .headlineMedium
                             .override(
@@ -236,7 +238,9 @@ class _SelectDurationsWidgetState extends State<SelectDurationsWidget> {
                       safeSetState(() {});
                       Navigator.pop(context);
                     },
-                    text: 'Save',
+                    text: FFLocalizations.of(context).getText(
+                      'yxqw6r57' /* Save */,
+                    ),
                     options: FFButtonOptions(
                       width: double.infinity,
                       height: 45.0,

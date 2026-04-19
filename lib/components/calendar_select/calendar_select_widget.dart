@@ -92,10 +92,18 @@ class _CalendarSelectWidgetState extends State<CalendarSelectWidget> {
                     },
                   ),
                   Text(
-                    '${dateTimeFormat("MMMM", dateTimeFromSecondsSinceEpoch(valueOrDefault<int>(
-                          _model.inputDate?.secondsSinceEpoch,
-                          0,
-                        )))}, ${dateTimeFormat("y", _model.inputDate)}',
+                    '${dateTimeFormat(
+                      "MMMM",
+                      dateTimeFromSecondsSinceEpoch(valueOrDefault<int>(
+                        _model.inputDate?.secondsSinceEpoch,
+                        0,
+                      )),
+                      locale: FFLocalizations.of(context).languageCode,
+                    )}, ${dateTimeFormat(
+                      "y",
+                      _model.inputDate,
+                      locale: FFLocalizations.of(context).languageCode,
+                    )}',
                     style: FlutterFlowTheme.of(context).labelLarge.override(
                           font: GoogleFonts.poppins(
                             fontWeight: FontWeight.w500,
@@ -233,16 +241,33 @@ class _CalendarSelectWidgetState extends State<CalendarSelectWidget> {
                           height: 30.0,
                           decoration: BoxDecoration(
                             color: dateTimeFormat(
-                                        "d/M/y", calendarItem.calendarDate) ==
-                                    dateTimeFormat("d/M/y", _model.selectedDate)
+                                      "d/M/y",
+                                      calendarItem.calendarDate,
+                                      locale: FFLocalizations.of(context)
+                                          .languageCode,
+                                    ) ==
+                                    dateTimeFormat(
+                                      "d/M/y",
+                                      _model.selectedDate,
+                                      locale: FFLocalizations.of(context)
+                                          .languageCode,
+                                    )
                                 ? FlutterFlowTheme.of(context).primary
                                 : FlutterFlowTheme.of(context).trans,
                             borderRadius: BorderRadius.circular(10.0),
                             border: Border.all(
                               color: dateTimeFormat(
-                                          "d/M/y", calendarItem.calendarDate) ==
+                                        "d/M/y",
+                                        calendarItem.calendarDate,
+                                        locale: FFLocalizations.of(context)
+                                            .languageCode,
+                                      ) ==
                                       dateTimeFormat(
-                                          "d/M/y", getCurrentTimestamp)
+                                        "d/M/y",
+                                        getCurrentTimestamp,
+                                        locale: FFLocalizations.of(context)
+                                            .languageCode,
+                                      )
                                   ? FlutterFlowTheme.of(context).primary
                                   : FlutterFlowTheme.of(context).trans,
                               width: 0.5,
@@ -251,12 +276,13 @@ class _CalendarSelectWidgetState extends State<CalendarSelectWidget> {
                           alignment: AlignmentDirectional(0.0, 0.0),
                           child: Text(
                             dateTimeFormat(
-                                "d",
-                                dateTimeFromSecondsSinceEpoch(
-                                    valueOrDefault<int>(
-                                  calendarItem.calendarDate?.secondsSinceEpoch,
-                                  0,
-                                ))),
+                              "d",
+                              dateTimeFromSecondsSinceEpoch(valueOrDefault<int>(
+                                calendarItem.calendarDate?.secondsSinceEpoch,
+                                0,
+                              )),
+                              locale: FFLocalizations.of(context).languageCode,
+                            ),
                             style: FlutterFlowTheme.of(context)
                                 .labelLarge
                                 .override(
@@ -271,18 +297,38 @@ class _CalendarSelectWidgetState extends State<CalendarSelectWidget> {
                                   color: (calendarItem.isPreviousMonth ==
                                               true) ||
                                           (calendarItem.isNextMonth == true)
-                                      ? (dateTimeFormat("d/M/y",
-                                                  calendarItem.calendarDate) ==
+                                      ? (dateTimeFormat(
+                                                "d/M/y",
+                                                calendarItem.calendarDate,
+                                                locale:
+                                                    FFLocalizations.of(context)
+                                                        .languageCode,
+                                              ) ==
                                               dateTimeFormat(
-                                                  "d/M/y", _model.selectedDate)
+                                                "d/M/y",
+                                                _model.selectedDate,
+                                                locale:
+                                                    FFLocalizations.of(context)
+                                                        .languageCode,
+                                              )
                                           ? FlutterFlowTheme.of(context)
                                               .primaryText
                                           : FlutterFlowTheme.of(context)
                                               .secondaryText)
-                                      : (dateTimeFormat("d/M/y",
-                                                  calendarItem.calendarDate) ==
+                                      : (dateTimeFormat(
+                                                "d/M/y",
+                                                calendarItem.calendarDate,
+                                                locale:
+                                                    FFLocalizations.of(context)
+                                                        .languageCode,
+                                              ) ==
                                               dateTimeFormat(
-                                                  "d/M/y", _model.selectedDate)
+                                                "d/M/y",
+                                                _model.selectedDate,
+                                                locale:
+                                                    FFLocalizations.of(context)
+                                                        .languageCode,
+                                              )
                                           ? FlutterFlowTheme.of(context).info
                                           : FlutterFlowTheme.of(context)
                                               .secondaryText),

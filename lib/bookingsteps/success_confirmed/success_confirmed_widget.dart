@@ -146,7 +146,9 @@ class _SuccessConfirmedWidgetState extends State<SuccessConfirmedWidget>
                 ),
               ),
               Text(
-                'Booking Confirmed',
+                FFLocalizations.of(context).getText(
+                  'hmq6wr9c' /* Booking Confirmed */,
+                ),
                 textAlign: TextAlign.center,
                 style: FlutterFlowTheme.of(context).bodyMedium.override(
                       font: GoogleFonts.poppins(
@@ -163,7 +165,9 @@ class _SuccessConfirmedWidgetState extends State<SuccessConfirmedWidget>
                     ),
               ).animateOnPageLoad(animationsMap['textOnPageLoadAnimation1']!),
               Text(
-                'Your appointment has been successfully booked. See you soon!',
+                FFLocalizations.of(context).getText(
+                  'nkayewam' /* Your appointment has been succ... */,
+                ),
                 textAlign: TextAlign.center,
                 style: FlutterFlowTheme.of(context).bodyMedium.override(
                       font: GoogleFonts.poppins(
@@ -187,10 +191,12 @@ class _SuccessConfirmedWidgetState extends State<SuccessConfirmedWidget>
                     padding:
                         EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 10.0),
                     child: FFButtonWidget(
-                      onPressed: () async {
-                        context.pushNamed(BookingWidget.routeName);
+                      onPressed: () {
+                        print('Button pressed ...');
                       },
-                      text: 'See all details',
+                      text: FFLocalizations.of(context).getText(
+                        'upr1qphn' /* See all details */,
+                      ),
                       icon: Icon(
                         FFIcons.kchevronRight,
                         size: 20.0,
@@ -238,7 +244,9 @@ class _SuccessConfirmedWidgetState extends State<SuccessConfirmedWidget>
                     onPressed: () async {
                       context.pushNamed(HomePageWidget.routeName);
                     },
-                    text: 'Back to home',
+                    text: FFLocalizations.of(context).getText(
+                      'g984xoyv' /* Back to home */,
+                    ),
                     options: FFButtonOptions(
                       width: double.infinity,
                       height: 50.0,

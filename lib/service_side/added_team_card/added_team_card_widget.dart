@@ -163,7 +163,9 @@ class _AddedTeamCardWidgetState extends State<AddedTeamCardWidget> {
                               },
                             );
                           },
-                          text: 'Delete',
+                          text: FFLocalizations.of(context).getText(
+                            'a7jo3hvq' /* Delete */,
+                          ),
                           icon: Icon(
                             FFIcons.kxClose,
                             size: 15.0,

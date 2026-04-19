@@ -68,7 +68,9 @@ class _CitySelectWidgetState extends State<CitySelectWidget> {
                     padding:
                         EdgeInsetsDirectional.fromSTEB(20.0, 20.0, 0.0, 0.0),
                     child: Text(
-                      'Location',
+                      FFLocalizations.of(context).getText(
+                        'v3ltmvvd' /* Location */,
+                      ),
                       style:
                           FlutterFlowTheme.of(context).headlineMedium.override(
                                 font: GoogleFonts.poppins(
@@ -121,7 +123,9 @@ class _CitySelectWidgetState extends State<CitySelectWidget> {
                         obscureText: false,
                         decoration: InputDecoration(
                           isDense: true,
-                          hintText: 'City, zip code, region or country',
+                          hintText: FFLocalizations.of(context).getText(
+                            '03c19sgl' /* City, zip code, region or coun... */,
+                          ),
                           hintStyle: FlutterFlowTheme.of(context)
                               .titleSmall
                               .override(
@@ -229,6 +233,7 @@ class _CitySelectWidgetState extends State<CitySelectWidget> {
                                     Navigator.pop(context);
                                   },
                                   child: Column(
+                                    key: ValueKey(_model.simpleSearchResults),
                                     mainAxisSize: MainAxisSize.max,
                                     children: [
                                       Padding(

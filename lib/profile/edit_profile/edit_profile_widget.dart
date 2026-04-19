@@ -1,6 +1,3 @@
-import '/auth/firebase_auth/auth_util.dart';
-import '/backend/backend.dart';
-import '/backend/firebase_storage/storage.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -35,16 +32,24 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
     super.initState();
     _model = createModel(context, () => EditProfileModel());
 
-    _model.nameTextController ??=
-        TextEditingController(text: currentUserDisplayName);
+    _model.nameTextController ??= TextEditingController();
     _model.nameFocusNode ??= FocusNode();
 
-    _model.emailTextController ??=
-        TextEditingController(text: currentUserEmail);
+    _model.emailTextController ??= TextEditingController();
     _model.emailFocusNode ??= FocusNode();
 
     _model.ageTextController ??= TextEditingController();
     _model.ageFocusNode ??= FocusNode();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {
+          _model.nameTextController?.text = FFLocalizations.of(context).getText(
+            'aymo7shp' /* Emily Parker */,
+          );
+          _model.emailTextController?.text =
+              FFLocalizations.of(context).getText(
+            '2jur761z' /* example@domain.com */,
+          );
+        }));
   }
 
   @override
@@ -86,7 +91,9 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
             ),
           ),
           title: Text(
-            'Edit Profile',
+            FFLocalizations.of(context).getText(
+              '7r6x54id' /* Edit Profile */,
+            ),
             style: FlutterFlowTheme.of(context).headlineMedium.override(
                   font: GoogleFonts.poppins(
                     fontWeight:
@@ -229,7 +236,9 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                         padding:
                             EdgeInsetsDirectional.fromSTEB(0.0, 40.0, 0.0, 0.0),
                         child: Text(
-                          'Main information',
+                          FFLocalizations.of(context).getText(
+                            'hjsab9ve' /* Main information */,
+                          ),
                           style: FlutterFlowTheme.of(context)
                               .headlineSmall
                               .override(
@@ -256,7 +265,9 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                         padding:
                             EdgeInsetsDirectional.fromSTEB(0.0, 25.0, 0.0, 0.0),
                         child: Text(
-                          'Full Name',
+                          FFLocalizations.of(context).getText(
+                            'dc5wkd5u' /* Full Name */,
+                          ),
                           style:
                               FlutterFlowTheme.of(context).labelMedium.override(
                                     font: GoogleFonts.poppins(
@@ -276,72 +287,19 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                       Padding(
                         padding:
                             EdgeInsetsDirectional.fromSTEB(0.0, 8.0, 0.0, 0.0),
-                        child: AuthUserStreamWidget(
-                          builder: (context) => Container(
-                            width: double.infinity,
-                            child: TextFormField(
-                              controller: _model.nameTextController,
-                              focusNode: _model.nameFocusNode,
-                              autofocus: false,
-                              obscureText: false,
-                              decoration: InputDecoration(
-                                isDense: true,
-                                hintText: 'Enter your full name',
-                                hintStyle: FlutterFlowTheme.of(context)
-                                    .titleSmall
-                                    .override(
-                                      font: GoogleFonts.poppins(
-                                        fontWeight: FontWeight.w500,
-                                        fontStyle: FlutterFlowTheme.of(context)
-                                            .titleSmall
-                                            .fontStyle,
-                                      ),
-                                      color: FlutterFlowTheme.of(context)
-                                          .secondaryText,
-                                      fontSize: 15.0,
-                                      letterSpacing: 0.0,
-                                      fontWeight: FontWeight.w500,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .fontStyle,
-                                    ),
-                                enabledBorder: OutlineInputBorder(
-                                  borderSide: BorderSide(
-                                    color: Color(0x00000000),
-                                    width: 1.0,
-                                  ),
-                                  borderRadius: BorderRadius.circular(8.0),
-                                ),
-                                focusedBorder: OutlineInputBorder(
-                                  borderSide: BorderSide(
-                                    color: Color(0x00000000),
-                                    width: 1.0,
-                                  ),
-                                  borderRadius: BorderRadius.circular(8.0),
-                                ),
-                                errorBorder: OutlineInputBorder(
-                                  borderSide: BorderSide(
-                                    color: FlutterFlowTheme.of(context).error,
-                                    width: 1.0,
-                                  ),
-                                  borderRadius: BorderRadius.circular(8.0),
-                                ),
-                                focusedErrorBorder: OutlineInputBorder(
-                                  borderSide: BorderSide(
-                                    color: FlutterFlowTheme.of(context).error,
-                                    width: 1.0,
-                                  ),
-                                  borderRadius: BorderRadius.circular(8.0),
-                                ),
-                                filled: true,
-                                fillColor: FlutterFlowTheme.of(context)
-                                    .secondaryBackground,
-                                contentPadding: EdgeInsetsDirectional.fromSTEB(
-                                    15.0, 15.0, 15.0, 15.0),
-                                hoverColor: FlutterFlowTheme.of(context)
-                                    .secondaryBackground,
+                        child: Container(
+                          width: double.infinity,
+                          child: TextFormField(
+                            controller: _model.nameTextController,
+                            focusNode: _model.nameFocusNode,
+                            autofocus: false,
+                            obscureText: false,
+                            decoration: InputDecoration(
+                              isDense: true,
+                              hintText: FFLocalizations.of(context).getText(
+                                '6wu0u3gz' /* Enter your full name */,
                               ),
-                              style: FlutterFlowTheme.of(context)
+                              hintStyle: FlutterFlowTheme.of(context)
                                   .titleSmall
                                   .override(
                                     font: GoogleFonts.poppins(
@@ -350,6 +308,8 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                                           .titleSmall
                                           .fontStyle,
                                     ),
+                                    color: FlutterFlowTheme.of(context)
+                                        .secondaryText,
                                     fontSize: 15.0,
                                     letterSpacing: 0.0,
                                     fontWeight: FontWeight.w500,
@@ -357,11 +317,62 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                                         .titleSmall
                                         .fontStyle,
                                   ),
-                              cursorColor:
-                                  FlutterFlowTheme.of(context).primaryText,
-                              validator: _model.nameTextControllerValidator
-                                  .asValidator(context),
+                              enabledBorder: OutlineInputBorder(
+                                borderSide: BorderSide(
+                                  color: Color(0x00000000),
+                                  width: 1.0,
+                                ),
+                                borderRadius: BorderRadius.circular(8.0),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderSide: BorderSide(
+                                  color: Color(0x00000000),
+                                  width: 1.0,
+                                ),
+                                borderRadius: BorderRadius.circular(8.0),
+                              ),
+                              errorBorder: OutlineInputBorder(
+                                borderSide: BorderSide(
+                                  color: FlutterFlowTheme.of(context).error,
+                                  width: 1.0,
+                                ),
+                                borderRadius: BorderRadius.circular(8.0),
+                              ),
+                              focusedErrorBorder: OutlineInputBorder(
+                                borderSide: BorderSide(
+                                  color: FlutterFlowTheme.of(context).error,
+                                  width: 1.0,
+                                ),
+                                borderRadius: BorderRadius.circular(8.0),
+                              ),
+                              filled: true,
+                              fillColor: FlutterFlowTheme.of(context)
+                                  .secondaryBackground,
+                              contentPadding: EdgeInsetsDirectional.fromSTEB(
+                                  15.0, 15.0, 15.0, 15.0),
+                              hoverColor: FlutterFlowTheme.of(context)
+                                  .secondaryBackground,
                             ),
+                            style: FlutterFlowTheme.of(context)
+                                .titleSmall
+                                .override(
+                                  font: GoogleFonts.poppins(
+                                    fontWeight: FontWeight.w500,
+                                    fontStyle: FlutterFlowTheme.of(context)
+                                        .titleSmall
+                                        .fontStyle,
+                                  ),
+                                  fontSize: 15.0,
+                                  letterSpacing: 0.0,
+                                  fontWeight: FontWeight.w500,
+                                  fontStyle: FlutterFlowTheme.of(context)
+                                      .titleSmall
+                                      .fontStyle,
+                                ),
+                            cursorColor:
+                                FlutterFlowTheme.of(context).primaryText,
+                            validator: _model.nameTextControllerValidator
+                                .asValidator(context),
                           ),
                         ),
                       ),
@@ -369,7 +380,9 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                         padding:
                             EdgeInsetsDirectional.fromSTEB(0.0, 30.0, 0.0, 0.0),
                         child: Text(
-                          'Email',
+                          FFLocalizations.of(context).getText(
+                            '4qrwwl2x' /* Email */,
+                          ),
                           style:
                               FlutterFlowTheme.of(context).labelMedium.override(
                                     font: GoogleFonts.poppins(
@@ -398,7 +411,9 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                             obscureText: false,
                             decoration: InputDecoration(
                               isDense: true,
-                              hintText: 'Emter your email',
+                              hintText: FFLocalizations.of(context).getText(
+                                'bgd6zc7w' /* Emter your email */,
+                              ),
                               hintStyle: FlutterFlowTheme.of(context)
                                   .titleSmall
                                   .override(
@@ -480,7 +495,9 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                         padding:
                             EdgeInsetsDirectional.fromSTEB(0.0, 30.0, 0.0, 0.0),
                         child: Text(
-                          'Gender',
+                          FFLocalizations.of(context).getText(
+                            'd75r7134' /* Gender */,
+                          ),
                           style:
                               FlutterFlowTheme.of(context).labelMedium.override(
                                     font: GoogleFonts.poppins(
@@ -593,7 +610,9 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                         padding:
                             EdgeInsetsDirectional.fromSTEB(0.0, 30.0, 0.0, 0.0),
                         child: Text(
-                          'Age',
+                          FFLocalizations.of(context).getText(
+                            '772mgebb' /* Age */,
+                          ),
                           style:
                               FlutterFlowTheme.of(context).labelMedium.override(
                                     font: GoogleFonts.poppins(
@@ -622,7 +641,9 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
                             obscureText: false,
                             decoration: InputDecoration(
                               isDense: true,
-                              hintText: 'Enter your age',
+                              hintText: FFLocalizations.of(context).getText(
+                                '0d3m81ny' /* Enter your age */,
+                              ),
                               hintStyle: FlutterFlowTheme.of(context)
                                   .titleSmall
                                   .override(
@@ -726,77 +747,12 @@ class _EditProfileWidgetState extends State<EditProfileWidget> {
               child: Padding(
                 padding: EdgeInsetsDirectional.fromSTEB(15.0, 15.0, 15.0, 15.0),
                 child: FFButtonWidget(
-                  onPressed: () async {
-                    if ((_model.uploadedLocalFile_uploadDataProfileImage.bytes
-                                ?.isNotEmpty ??
-                            false)) {
-                      {
-                        safeSetState(() => _model
-                            .isDataUploading_uploadDataPrpfileFirebase = true);
-                        var selectedUploadedFiles = <FFUploadedFile>[];
-                        var selectedMedia = <SelectedFile>[];
-                        var downloadUrls = <String>[];
-                        try {
-                          selectedUploadedFiles = _model
-                                  .uploadedLocalFile_uploadDataProfileImage
-                                  .bytes!
-                                  .isNotEmpty
-                              ? [
-                                  _model
-                                      .uploadedLocalFile_uploadDataProfileImage
-                                ]
-                              : <FFUploadedFile>[];
-                          selectedMedia = selectedFilesFromUploadedFiles(
-                            selectedUploadedFiles,
-                          );
-                          downloadUrls = (await Future.wait(
-                            selectedMedia.map(
-                              (m) async =>
-                                  await uploadData(m.storagePath, m.bytes),
-                            ),
-                          ))
-                              .where((u) => u != null)
-                              .map((u) => u!)
-                              .toList();
-                        } finally {
-                          _model.isDataUploading_uploadDataPrpfileFirebase =
-                              false;
-                        }
-                        if (selectedUploadedFiles.length ==
-                                selectedMedia.length &&
-                            downloadUrls.length == selectedMedia.length) {
-                          safeSetState(() {
-                            _model.uploadedLocalFile_uploadDataPrpfileFirebase =
-                                selectedUploadedFiles.first;
-                            _model.uploadedFileUrl_uploadDataPrpfileFirebase =
-                                downloadUrls.first;
-                          });
-                        } else {
-                          safeSetState(() {});
-                          return;
-                        }
-                      }
-
-                      await currentUserReference!.update(createUsersRecordData(
-                        email: _model.emailTextController.text,
-                        displayName: _model.nameTextController.text,
-                        photoUrl:
-                            _model.uploadedFileUrl_uploadDataPrpfileFirebase,
-                        gender: FFAppState().selectedGender,
-                      ));
-                      FFAppState().selectedGender = '';
-                      safeSetState(() {});
-                    } else {
-                      await currentUserReference!.update(createUsersRecordData(
-                        email: _model.emailTextController.text,
-                        displayName: _model.nameTextController.text,
-                        gender: FFAppState().selectedGender,
-                      ));
-                    }
-
-                    context.safePop();
+                  onPressed: () {
+                    print('Button pressed ...');
                   },
-                  text: 'Save changes',
+                  text: FFLocalizations.of(context).getText(
+                    '1ig2ba81' /* Save changes */,
+                  ),
                   options: FFButtonOptions(
                     width: double.infinity,
                     height: 45.0,

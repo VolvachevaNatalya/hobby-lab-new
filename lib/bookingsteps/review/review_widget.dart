@@ -1,5 +1,3 @@
-import '/auth/firebase_auth/auth_util.dart';
-import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -12,14 +10,7 @@ import 'review_model.dart';
 export 'review_model.dart';
 
 class ReviewWidget extends StatefulWidget {
-  const ReviewWidget({
-    super.key,
-    required this.salonData,
-    required this.bookingData,
-  });
-
-  final SalonsRecord? salonData;
-  final BookingsRecord? bookingData;
+  const ReviewWidget({super.key});
 
   @override
   State<ReviewWidget> createState() => _ReviewWidgetState();
@@ -95,7 +86,9 @@ class _ReviewWidgetState extends State<ReviewWidget> {
                 Padding(
                   padding: EdgeInsetsDirectional.fromSTEB(0.0, 20.0, 0.0, 0.0),
                   child: Text(
-                    'How would you rate ',
+                    FFLocalizations.of(context).getText(
+                      'ym0ec19s' /* How would you rate  */,
+                    ),
                     style: FlutterFlowTheme.of(context).bodyMedium.override(
                           font: GoogleFonts.poppins(
                             fontWeight: FontWeight.w600,
@@ -114,9 +107,8 @@ class _ReviewWidgetState extends State<ReviewWidget> {
                 Padding(
                   padding: EdgeInsetsDirectional.fromSTEB(0.0, 10.0, 0.0, 0.0),
                   child: Text(
-                    valueOrDefault<String>(
-                      widget.salonData?.salonName,
-                      'SalonName',
+                    FFLocalizations.of(context).getText(
+                      'nz2cd1xx' /* Kimchi bar sssdfsdfsldf */,
                     ),
                     style: FlutterFlowTheme.of(context).bodyMedium.override(
                           font: GoogleFonts.poppins(
@@ -185,8 +177,9 @@ class _ReviewWidgetState extends State<ReviewWidget> {
                                       .labelMedium
                                       .fontStyle,
                                 ),
-                        hintText:
-                            'Your opinion matters. Share your thoughts about your recent service.',
+                        hintText: FFLocalizations.of(context).getText(
+                          '7pxk2vga' /* Your opinion matters. Share yo... */,
+                        ),
                         hintStyle:
                             FlutterFlowTheme.of(context).labelMedium.override(
                                   font: GoogleFonts.poppins(
@@ -267,7 +260,9 @@ class _ReviewWidgetState extends State<ReviewWidget> {
                     padding:
                         EdgeInsetsDirectional.fromSTEB(0.0, 20.0, 0.0, 0.0),
                     child: Text(
-                      'By submitting your review, you consent to disclose your name and that you are a customer of SheBeauty.',
+                      FFLocalizations.of(context).getText(
+                        'a6vi85sl' /* By submitting your review, you... */,
+                      ),
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             font: GoogleFonts.poppins(
                               fontWeight: FlutterFlowTheme.of(context)
@@ -303,7 +298,9 @@ class _ReviewWidgetState extends State<ReviewWidget> {
                               onPressed: () {
                                 print('Button pressed ...');
                               },
-                              text: 'Cancel',
+                              text: FFLocalizations.of(context).getText(
+                                'kp9ebqdl' /* Cancel */,
+                              ),
                               options: FFButtonOptions(
                                 height: 50.0,
                                 padding: EdgeInsetsDirectional.fromSTEB(
@@ -346,33 +343,12 @@ class _ReviewWidgetState extends State<ReviewWidget> {
                                               ''))
                                   ? null
                                   : () async {
-                                      await ReviewsRecord.createDoc(
-                                              widget.salonData!.reference)
-                                          .set(createReviewsRecordData(
-                                        userRef: currentUserReference,
-                                        rating: _model.ratingBarValue?.round(),
-                                        text: _model
-                                            .leavereviewTextController.text,
-                                        createdAt: getCurrentTimestamp,
-                                        bookingRef:
-                                            widget.bookingData?.reference,
-                                      ));
-
-                                      await widget.salonData!.reference
-                                          .update({
-                                        ...mapToFirestore(
-                                          {
-                                            'salon_Ratings':
-                                                FieldValue.arrayUnion([
-                                              _model.ratingBarValue?.round()
-                                            ]),
-                                          },
-                                        ),
-                                      });
                                       Navigator.pop(context);
                                       context.safePop();
                                     },
-                              text: 'Leave a review',
+                              text: FFLocalizations.of(context).getText(
+                                'bdddqkrh' /* Leave a review */,
+                              ),
                               options: FFButtonOptions(
                                 height: 50.0,
                                 padding: EdgeInsetsDirectional.fromSTEB(

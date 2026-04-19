@@ -65,7 +65,9 @@ class _HelpSupportWidgetState extends State<HelpSupportWidget> {
             ),
           ),
           title: Text(
-            'Help & Support',
+            FFLocalizations.of(context).getText(
+              '4eu08dz9' /* Help & Support */,
+            ),
             style: FlutterFlowTheme.of(context).headlineMedium.override(
                   font: GoogleFonts.poppins(
                     fontWeight:
@@ -117,7 +119,9 @@ class _HelpSupportWidgetState extends State<HelpSupportWidget> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                'FAQ',
+                                FFLocalizations.of(context).getText(
+                                  'o5vj0jnj' /* FAQ */,
+                                ),
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
@@ -166,7 +170,9 @@ class _HelpSupportWidgetState extends State<HelpSupportWidget> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                'Contact support',
+                                FFLocalizations.of(context).getText(
+                                  'k4l3myf8' /* Contact support */,
+                                ),
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
@@ -215,7 +221,9 @@ class _HelpSupportWidgetState extends State<HelpSupportWidget> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                'Privacy Policy',
+                                FFLocalizations.of(context).getText(
+                                  '3ne4i4a5' /* Privacy Policy */,
+                                ),
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
@@ -264,7 +272,9 @@ class _HelpSupportWidgetState extends State<HelpSupportWidget> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                'Terms & Conditions',
+                                FFLocalizations.of(context).getText(
+                                  'olb1v43m' /* Terms & Conditions */,
+                                ),
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
@@ -305,7 +315,9 @@ class _HelpSupportWidgetState extends State<HelpSupportWidget> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              'Partner',
+                              FFLocalizations.of(context).getText(
+                                'di15iiov' /* Partner */,
+                              ),
                               style: FlutterFlowTheme.of(context)
                                   .bodyMedium
                                   .override(
@@ -344,7 +356,9 @@ class _HelpSupportWidgetState extends State<HelpSupportWidget> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              'Feedback',
+                              FFLocalizations.of(context).getText(
+                                '2kxe9llp' /* Feedback */,
+                              ),
                               style: FlutterFlowTheme.of(context)
                                   .bodyMedium
                                   .override(
@@ -383,7 +397,9 @@ class _HelpSupportWidgetState extends State<HelpSupportWidget> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              'Rate us',
+                              FFLocalizations.of(context).getText(
+                                '0u8pc5yu' /* Rate us */,
+                              ),
                               style: FlutterFlowTheme.of(context)
                                   .bodyMedium
                                   .override(

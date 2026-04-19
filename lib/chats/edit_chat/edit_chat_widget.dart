@@ -1,4 +1,3 @@
-import '/backend/backend.dart';
 import '/chats/clear_history_chat/clear_history_chat_widget.dart';
 import '/chats/delete_chat/delete_chat_widget.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -14,7 +13,7 @@ class EditChatWidget extends StatefulWidget {
     required this.chatData,
   });
 
-  final ChatsRecord? chatData;
+  final dynamic chatData;
 
   @override
   State<EditChatWidget> createState() => _EditChatWidgetState();
@@ -132,7 +131,9 @@ class _EditChatWidgetState extends State<EditChatWidget> {
                                   padding: EdgeInsetsDirectional.fromSTEB(
                                       15.0, 0.0, 0.0, 0.0),
                                   child: Text(
-                                    'Clear chat',
+                                    FFLocalizations.of(context).getText(
+                                      'jyze0jrv' /* Clear chat */,
+                                    ),
                                     style: FlutterFlowTheme.of(context)
                                         .titleSmall
                                         .override(
@@ -198,7 +199,9 @@ class _EditChatWidgetState extends State<EditChatWidget> {
                               padding: EdgeInsetsDirectional.fromSTEB(
                                   15.0, 0.0, 0.0, 0.0),
                               child: Text(
-                                'Export chat history',
+                                FFLocalizations.of(context).getText(
+                                  'jzzr3hby' /* Export chat history */,
+                                ),
                                 style: FlutterFlowTheme.of(context)
                                     .titleSmall
                                     .override(
@@ -286,7 +289,9 @@ class _EditChatWidgetState extends State<EditChatWidget> {
                                   padding: EdgeInsetsDirectional.fromSTEB(
                                       15.0, 0.0, 0.0, 0.0),
                                   child: Text(
-                                    'Delete chat',
+                                    FFLocalizations.of(context).getText(
+                                      'dmcl0tq8' /* Delete chat */,
+                                    ),
                                     style: FlutterFlowTheme.of(context)
                                         .titleSmall
                                         .override(
@@ -342,7 +347,9 @@ class _EditChatWidgetState extends State<EditChatWidget> {
                   child: Align(
                     alignment: AlignmentDirectional(0.0, 0.0),
                     child: Text(
-                      'Cancel',
+                      FFLocalizations.of(context).getText(
+                        'wiad1vrq' /* Cancel */,
+                      ),
                       style: FlutterFlowTheme.of(context).titleMedium.override(
                             font: GoogleFonts.poppins(
                               fontWeight: FontWeight.w500,

@@ -11,23 +11,22 @@ class ClientChatModel extends FlutterFlowModel<ClientChatWidget> {
 
   // Model for Notification component.
   late NotificationModel notificationModel;
-  // Models for ClientChatCard dynamic component.
-  late FlutterFlowDynamicModels<ClientChatCardModel> clientChatCardModels;
+  // Model for ClientChatCard component.
+  late ClientChatCardModel clientChatCardModel;
   // Model for Navbar component.
   late NavbarModel navbarModel;
 
   @override
   void initState(BuildContext context) {
     notificationModel = createModel(context, () => NotificationModel());
-    clientChatCardModels =
-        FlutterFlowDynamicModels(() => ClientChatCardModel());
+    clientChatCardModel = createModel(context, () => ClientChatCardModel());
     navbarModel = createModel(context, () => NavbarModel());
   }
 
   @override
   void dispose() {
     notificationModel.dispose();
-    clientChatCardModels.dispose();
+    clientChatCardModel.dispose();
     navbarModel.dispose();
   }
 }

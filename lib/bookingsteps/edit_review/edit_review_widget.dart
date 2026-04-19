@@ -95,7 +95,9 @@ class _EditReviewWidgetState extends State<EditReviewWidget> {
                 Padding(
                   padding: EdgeInsetsDirectional.fromSTEB(0.0, 20.0, 0.0, 0.0),
                   child: Text(
-                    'How would you rate ',
+                    FFLocalizations.of(context).getText(
+                      'tn2e55r6' /* How would you rate  */,
+                    ),
                     style: FlutterFlowTheme.of(context).bodyMedium.override(
                           font: GoogleFonts.poppins(
                             fontWeight: FontWeight.w600,
@@ -186,8 +188,9 @@ class _EditReviewWidgetState extends State<EditReviewWidget> {
                                       .labelMedium
                                       .fontStyle,
                                 ),
-                        hintText:
-                            'Your opinion matters. Share your thoughts about your recent service.',
+                        hintText: FFLocalizations.of(context).getText(
+                          'f11tx4m0' /* Your opinion matters. Share yo... */,
+                        ),
                         hintStyle:
                             FlutterFlowTheme.of(context).labelMedium.override(
                                   font: GoogleFonts.poppins(
@@ -268,7 +271,9 @@ class _EditReviewWidgetState extends State<EditReviewWidget> {
                     padding:
                         EdgeInsetsDirectional.fromSTEB(0.0, 20.0, 0.0, 0.0),
                     child: Text(
-                      'By submitting your review, you consent to disclose your name and that you are a customer of SheBeauty.',
+                      FFLocalizations.of(context).getText(
+                        'gy96inva' /* By submitting your review, you... */,
+                      ),
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             font: GoogleFonts.poppins(
                               fontWeight: FlutterFlowTheme.of(context)
@@ -304,7 +309,9 @@ class _EditReviewWidgetState extends State<EditReviewWidget> {
                               onPressed: () {
                                 print('Button pressed ...');
                               },
-                              text: 'Cancel',
+                              text: FFLocalizations.of(context).getText(
+                                'lutwkjte' /* Cancel */,
+                              ),
                               options: FFButtonOptions(
                                 height: 50.0,
                                 padding: EdgeInsetsDirectional.fromSTEB(
@@ -367,7 +374,9 @@ class _EditReviewWidgetState extends State<EditReviewWidget> {
                                 });
                                 Navigator.pop(context);
                               },
-                              text: 'Save',
+                              text: FFLocalizations.of(context).getText(
+                                'yoz3x7nc' /* Save */,
+                              ),
                               options: FFButtonOptions(
                                 height: 50.0,
                                 padding: EdgeInsetsDirectional.fromSTEB(

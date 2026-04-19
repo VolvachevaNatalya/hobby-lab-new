@@ -63,7 +63,9 @@ class _FilterTypesWidgetState extends State<FilterTypesWidget> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Salon type',
+                      FFLocalizations.of(context).getText(
+                        'gqmr8gt2' /* Salon type */,
+                      ),
                       style:
                           FlutterFlowTheme.of(context).headlineMedium.override(
                                 font: GoogleFonts.poppins(
@@ -185,7 +187,9 @@ class _FilterTypesWidgetState extends State<FilterTypesWidget> {
                   onPressed: () async {
                     Navigator.pop(context);
                   },
-                  text: 'Apply',
+                  text: FFLocalizations.of(context).getText(
+                    '4431o086' /* Apply */,
+                  ),
                   icon: Icon(
                     FFIcons.kcheck,
                     size: 20.0,

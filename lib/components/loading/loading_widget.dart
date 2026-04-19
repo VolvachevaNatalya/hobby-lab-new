@@ -62,7 +62,9 @@ class _LoadingWidgetState extends State<LoadingWidget> {
               Padding(
                 padding: EdgeInsetsDirectional.fromSTEB(0.0, 10.0, 0.0, 0.0),
                 child: Text(
-                  'Signing in...',
+                  FFLocalizations.of(context).getText(
+                    'lcenvqod' /* Signing in... */,
+                  ),
                   style: FlutterFlowTheme.of(context).bodyMedium.override(
                         font: GoogleFonts.poppins(
                           fontWeight: FontWeight.w500,

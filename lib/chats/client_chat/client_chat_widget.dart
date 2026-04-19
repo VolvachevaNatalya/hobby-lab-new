@@ -1,8 +1,4 @@
-import '/auth/firebase_auth/auth_util.dart';
-import '/backend/backend.dart';
 import '/chats/client_chat_card/client_chat_card_widget.dart';
-import '/chats/shimmer_chat_lists/shimmer_chat_lists_widget.dart';
-import '/components/empty_chat/empty_chat_widget.dart';
 import '/components/navbar/navbar_widget.dart';
 import '/components/notification/notification_widget.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -83,7 +79,9 @@ class _ClientChatWidgetState extends State<ClientChatWidget> {
                                 padding: EdgeInsetsDirectional.fromSTEB(
                                     40.0, 0.0, 0.0, 0.0),
                                 child: Text(
-                                  'Messages',
+                                  FFLocalizations.of(context).getText(
+                                    '8be8n1s5' /* Messages */,
+                                  ),
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
@@ -126,89 +124,32 @@ class _ClientChatWidgetState extends State<ClientChatWidget> {
                         ],
                       ),
                     ),
-                    StreamBuilder<List<ChatsRecord>>(
-                      stream: queryChatsRecord(
-                        queryBuilder: (chatsRecord) => chatsRecord
-                            .where(
-                              'userIds',
-                              arrayContains: currentUserReference,
-                            )
-                            .orderBy('time', descending: true),
+                    ListView(
+                      padding: EdgeInsets.fromLTRB(
+                        0,
+                        30.0,
+                        0,
+                        0,
                       ),
-                      builder: (context, snapshot) {
-                        // Customize what your widget looks like when it's loading.
-                        if (!snapshot.hasData) {
-                          return ShimmerChatListsWidget();
-                        }
-                        List<ChatsRecord> listViewChatsRecordList =
-                            snapshot.data!;
-                        if (listViewChatsRecordList.isEmpty) {
-                          return Container(
-                            height: MediaQuery.sizeOf(context).height * 0.8,
-                            child: EmptyChatWidget(),
-                          );
-                        }
-
-                        return ListView.separated(
-                          padding: EdgeInsets.fromLTRB(
-                            0,
-                            30.0,
-                            0,
-                            0,
-                          ),
-                          primary: false,
-                          shrinkWrap: true,
-                          scrollDirection: Axis.vertical,
-                          itemCount: listViewChatsRecordList.length,
-                          separatorBuilder: (_, __) => SizedBox(height: 15.0),
-                          itemBuilder: (context, listViewIndex) {
-                            final listViewChatsRecord =
-                                listViewChatsRecordList[listViewIndex];
-                            return InkWell(
-                              splashColor: Colors.transparent,
-                              focusColor: Colors.transparent,
-                              hoverColor: Colors.transparent,
-                              highlightColor: Colors.transparent,
-                              onTap: () async {
-                                context.pushNamed(
-                                  SingleMessageWidget.routeName,
-                                  queryParameters: {
-                                    'receiveChat': serializeParam(
-                                      listViewChatsRecord,
-                                      ParamType.Document,
-                                    ),
-                                  }.withoutNulls,
-                                  extra: <String, dynamic>{
-                                    'receiveChat': listViewChatsRecord,
-                                  },
-                                );
-
-                                await listViewChatsRecord.reference.update({
-                                  ...mapToFirestore(
-                                    {
-                                      'lastSeenBy': FieldValue.arrayUnion(
-                                          [currentUserReference]),
-                                    },
-                                  ),
-                                });
-                              },
-                              child: wrapWithModel(
-                                model: _model.clientChatCardModels.getModel(
-                                  listViewChatsRecord.reference.id,
-                                  listViewIndex,
-                                ),
-                                updateCallback: () => safeSetState(() {}),
-                                child: ClientChatCardWidget(
-                                  key: Key(
-                                    'Key8j8_${listViewChatsRecord.reference.id}',
-                                  ),
-                                  chatData: listViewChatsRecord,
-                                ),
-                              ),
-                            );
+                      primary: false,
+                      shrinkWrap: true,
+                      scrollDirection: Axis.vertical,
+                      children: [
+                        InkWell(
+                          splashColor: Colors.transparent,
+                          focusColor: Colors.transparent,
+                          hoverColor: Colors.transparent,
+                          highlightColor: Colors.transparent,
+                          onTap: () async {
+                            context.pushNamed(SingleMessageWidget.routeName);
                           },
-                        );
-                      },
+                          child: wrapWithModel(
+                            model: _model.clientChatCardModel,
+                            updateCallback: () => safeSetState(() {}),
+                            child: ClientChatCardWidget(),
+                          ),
+                        ),
+                      ].divide(SizedBox(height: 15.0)),
                     ),
                   ],
                 ),

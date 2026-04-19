@@ -68,7 +68,9 @@ class _FaqWidgetState extends State<FaqWidget> {
             ),
           ),
           title: Text(
-            'Help & Support',
+            FFLocalizations.of(context).getText(
+              'trd84ksx' /* Help & Support */,
+            ),
             style: FlutterFlowTheme.of(context).headlineMedium.override(
                   font: GoogleFonts.poppins(
                     fontWeight:

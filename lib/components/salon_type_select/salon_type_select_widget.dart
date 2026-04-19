@@ -65,7 +65,9 @@ class _SalonTypeSelectWidgetState extends State<SalonTypeSelectWidget> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'Select salon type',
+                          FFLocalizations.of(context).getText(
+                            'o3t8nnxs' /* Select salon type */,
+                          ),
                           style: FlutterFlowTheme.of(context)
                               .headlineMedium
                               .override(

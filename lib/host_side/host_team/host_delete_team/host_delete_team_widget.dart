@@ -58,7 +58,9 @@ class _HostDeleteTeamWidgetState extends State<HostDeleteTeamWidget> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Are you sure you want to delete this team member?',
+                FFLocalizations.of(context).getText(
+                  'v5nodtks' /* Are you sure you want to delet... */,
+                ),
                 style: FlutterFlowTheme.of(context).bodyMedium.override(
                       font: GoogleFonts.poppins(
                         fontWeight: FontWeight.w600,
@@ -84,7 +86,9 @@ class _HostDeleteTeamWidgetState extends State<HostDeleteTeamWidget> {
                         onPressed: () async {
                           Navigator.pop(context);
                         },
-                        text: 'Cancel',
+                        text: FFLocalizations.of(context).getText(
+                          '4jmcatdf' /* Cancel */,
+                        ),
                         options: FFButtonOptions(
                           width: 120.0,
                           height: 45.0,
@@ -121,7 +125,9 @@ class _HostDeleteTeamWidgetState extends State<HostDeleteTeamWidget> {
                           Navigator.pop(context);
                           await widget.teamData!.reference.delete();
                         },
-                        text: 'Yes, delete',
+                        text: FFLocalizations.of(context).getText(
+                          'riynwax9' /* Yes, delete */,
+                        ),
                         options: FFButtonOptions(
                           width: 120.0,
                           height: 45.0,

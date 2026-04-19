@@ -67,7 +67,9 @@ class _DeviceManagementWidgetState extends State<DeviceManagementWidget> {
             ),
           ),
           title: Text(
-            'Security',
+            FFLocalizations.of(context).getText(
+              'rlrd2kqr' /* Security */,
+            ),
             style: FlutterFlowTheme.of(context).headlineMedium.override(
                   font: GoogleFonts.poppins(
                     fontWeight:
@@ -118,7 +120,9 @@ class _DeviceManagementWidgetState extends State<DeviceManagementWidget> {
                           padding: EdgeInsetsDirectional.fromSTEB(
                               0.0, 20.0, 0.0, 25.0),
                           child: Text(
-                            'Link SheBeauty Desktop by scanning a QR Code',
+                            FFLocalizations.of(context).getText(
+                              '0tqstmgh' /* Link SheBeauty Desktop by scan... */,
+                            ),
                             textAlign: TextAlign.center,
                             style: FlutterFlowTheme.of(context)
                                 .bodyMedium
@@ -149,7 +153,9 @@ class _DeviceManagementWidgetState extends State<DeviceManagementWidget> {
                             onPressed: () async {
                               context.pushNamed(ScanWidget.routeName);
                             },
-                            text: 'Link Desktop Device',
+                            text: FFLocalizations.of(context).getText(
+                              'w7zyor0p' /* Link Desktop Device */,
+                            ),
                             icon: Icon(
                               Icons.qr_code_rounded,
                               size: 20.0,
@@ -198,7 +204,9 @@ class _DeviceManagementWidgetState extends State<DeviceManagementWidget> {
                     padding:
                         EdgeInsetsDirectional.fromSTEB(0.0, 25.0, 0.0, 10.0),
                     child: Text(
-                      'This Device',
+                      FFLocalizations.of(context).getText(
+                        'rj2aut9k' /* This Device */,
+                      ),
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             font: GoogleFonts.poppins(
                               fontWeight: FlutterFlowTheme.of(context)
@@ -259,7 +267,9 @@ class _DeviceManagementWidgetState extends State<DeviceManagementWidget> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      'Iphone 16',
+                                      FFLocalizations.of(context).getText(
+                                        'u27iv3n5' /* Iphone 16 */,
+                                      ),
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
@@ -282,7 +292,9 @@ class _DeviceManagementWidgetState extends State<DeviceManagementWidget> {
                                       padding: EdgeInsetsDirectional.fromSTEB(
                                           0.0, 5.0, 0.0, 0.0),
                                       child: Text(
-                                        'SheBeauty IOS 18',
+                                        FFLocalizations.of(context).getText(
+                                          '40pososi' /* SheBeauty IOS 18 */,
+                                        ),
                                         style: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
@@ -313,7 +325,9 @@ class _DeviceManagementWidgetState extends State<DeviceManagementWidget> {
                                       padding: EdgeInsetsDirectional.fromSTEB(
                                           0.0, 5.0, 0.0, 0.0),
                                       child: Text(
-                                        'New York, USA * online',
+                                        FFLocalizations.of(context).getText(
+                                          'b469jbrn' /* New York, USA * online */,
+                                        ),
                                         style: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
@@ -409,7 +423,9 @@ class _DeviceManagementWidgetState extends State<DeviceManagementWidget> {
                                       padding: EdgeInsetsDirectional.fromSTEB(
                                           10.0, 0.0, 0.0, 0.0),
                                       child: Text(
-                                        'Terminate all other sessions',
+                                        FFLocalizations.of(context).getText(
+                                          'lt86py8f' /* Terminate all other sessions */,
+                                        ),
                                         style: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(

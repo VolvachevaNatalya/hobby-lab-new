@@ -150,7 +150,9 @@ class _HostTeamCardWidgetState extends State<HostTeamCardWidget> {
                       },
                     );
                   },
-                  text: 'Delete',
+                  text: FFLocalizations.of(context).getText(
+                    'klcab90g' /* Delete */,
+                  ),
                   icon: Icon(
                     FFIcons.kxClose,
                     size: 20.0,

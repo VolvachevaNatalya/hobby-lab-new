@@ -28,21 +28,8 @@ class JoinAsSalonModel extends FlutterFlowModel<JoinAsSalonWidget> {
   FocusNode? salonAddressFocusNode;
   TextEditingController? salonAddressTextController;
   String? Function(BuildContext, String?)? salonAddressTextControllerValidator;
-  bool isDataUploading_uploadDataGam = false;
-  List<FFUploadedFile> uploadedLocalFiles_uploadDataGam = [];
-  List<String> uploadedFileUrls_uploadDataGam = [];
-
   // Models for AddedServiceCard dynamic component.
   late FlutterFlowDynamicModels<AddedServiceCardModel> addedServiceCardModels;
-  bool isDataUploading_uploadDataTeam = false;
-  FFUploadedFile uploadedLocalFile_uploadDataTeam =
-      FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
-  String uploadedFileUrl_uploadDataTeam = '';
-
-  // State field(s) for Name widget.
-  FocusNode? nameFocusNode;
-  TextEditingController? nameTextController;
-  String? Function(BuildContext, String?)? nameTextControllerValidator;
   // Models for AddedTeamCard dynamic component.
   late FlutterFlowDynamicModels<AddedTeamCardModel> addedTeamCardModels;
 
@@ -65,9 +52,6 @@ class JoinAsSalonModel extends FlutterFlowModel<JoinAsSalonWidget> {
     salonAddressTextController?.dispose();
 
     addedServiceCardModels.dispose();
-    nameFocusNode?.dispose();
-    nameTextController?.dispose();
-
     addedTeamCardModels.dispose();
   }
 }

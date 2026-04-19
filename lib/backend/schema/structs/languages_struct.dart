@@ -150,7 +150,7 @@ Map<String, dynamic> getLanguagesFirestoreData(
   final firestoreData = mapToFirestore(languages.toMap());
 
   // Add any Firestore field values
-  languages.firestoreUtilData.fieldValues
+  mapToFirestore(languages.firestoreUtilData.fieldValues)
       .forEach((k, v) => firestoreData[k] = v);
 
   return forFieldValue ? mergeNestedFields(firestoreData) : firestoreData;

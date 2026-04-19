@@ -109,7 +109,9 @@ class _HostNavbarWidgetState extends State<HostNavbarWidget> {
                       },
                     ),
                     Text(
-                      'Home',
+                      FFLocalizations.of(context).getText(
+                        'tj1579me' /* Home */,
+                      ),
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             font: GoogleFonts.poppins(
                               fontWeight: FontWeight.w500,
@@ -139,17 +141,6 @@ class _HostNavbarWidgetState extends State<HostNavbarWidget> {
                 hoverColor: Colors.transparent,
                 highlightColor: Colors.transparent,
                 onTap: () async {
-                  context.pushNamed(
-                    HostBookingsWidget.routeName,
-                    extra: <String, dynamic>{
-                      '__transition_info__': TransitionInfo(
-                        hasTransition: true,
-                        transitionType: PageTransitionType.fade,
-                        duration: Duration(milliseconds: 0),
-                      ),
-                    },
-                  );
-
                   FFAppState().navbar = 1;
                   safeSetState(() {});
                   _model.number = 1;
@@ -177,7 +168,9 @@ class _HostNavbarWidgetState extends State<HostNavbarWidget> {
                       },
                     ),
                     Text(
-                      'Bookings',
+                      FFLocalizations.of(context).getText(
+                        '8dbbfvg4' /* Bookings */,
+                      ),
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             font: GoogleFonts.poppins(
                               fontWeight: FontWeight.w500,
@@ -245,7 +238,9 @@ class _HostNavbarWidgetState extends State<HostNavbarWidget> {
                       },
                     ),
                     Text(
-                      'Chats',
+                      FFLocalizations.of(context).getText(
+                        '0i466cbg' /* Chats */,
+                      ),
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             font: GoogleFonts.poppins(
                               fontWeight: FontWeight.w500,
@@ -313,7 +308,9 @@ class _HostNavbarWidgetState extends State<HostNavbarWidget> {
                       },
                     ),
                     Text(
-                      'Profile',
+                      FFLocalizations.of(context).getText(
+                        'nc7leope' /* Profile */,
+                      ),
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             font: GoogleFonts.poppins(
                               fontWeight: FontWeight.w500,

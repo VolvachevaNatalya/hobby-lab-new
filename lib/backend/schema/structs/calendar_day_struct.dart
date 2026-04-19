@@ -177,7 +177,7 @@ Map<String, dynamic> getCalendarDayFirestoreData(
   final firestoreData = mapToFirestore(calendarDay.toMap());
 
   // Add any Firestore field values
-  calendarDay.firestoreUtilData.fieldValues
+  mapToFirestore(calendarDay.firestoreUtilData.fieldValues)
       .forEach((k, v) => firestoreData[k] = v);
 
   return forFieldValue ? mergeNestedFields(firestoreData) : firestoreData;

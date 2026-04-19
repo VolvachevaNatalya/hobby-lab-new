@@ -69,7 +69,9 @@ class _NotificationSettingsWidgetState
             ),
           ),
           title: Text(
-            'Notifications',
+            FFLocalizations.of(context).getText(
+              'n4qzipxe' /* Notifications */,
+            ),
             style: FlutterFlowTheme.of(context).headlineMedium.override(
                   font: GoogleFonts.poppins(
                     fontWeight:
@@ -111,7 +113,9 @@ class _NotificationSettingsWidgetState
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Appointment Notifications',
+                              FFLocalizations.of(context).getText(
+                                '64u2e916' /* Appointment Notifications */,
+                              ),
                               style: FlutterFlowTheme.of(context)
                                   .bodyMedium
                                   .override(
@@ -133,7 +137,9 @@ class _NotificationSettingsWidgetState
                               width: MediaQuery.sizeOf(context).width * 0.6,
                               decoration: BoxDecoration(),
                               child: Text(
-                                'Receive a notification when your booking is confirmed.',
+                                FFLocalizations.of(context).getText(
+                                  'n57nutgs' /* Receive a notification when yo... */,
+                                ),
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
@@ -225,7 +231,9 @@ class _NotificationSettingsWidgetState
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Chat Notifications',
+                              FFLocalizations.of(context).getText(
+                                '37fgtpoe' /* Chat Notifications */,
+                              ),
                               style: FlutterFlowTheme.of(context)
                                   .bodyMedium
                                   .override(
@@ -247,7 +255,9 @@ class _NotificationSettingsWidgetState
                               width: MediaQuery.sizeOf(context).width * 0.6,
                               decoration: BoxDecoration(),
                               child: Text(
-                                'Receive a notification when you get a new message.',
+                                FFLocalizations.of(context).getText(
+                                  'c32patd4' /* Receive a notification when yo... */,
+                                ),
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
@@ -338,7 +348,9 @@ class _NotificationSettingsWidgetState
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Salon Activity',
+                              FFLocalizations.of(context).getText(
+                                'qenlfie7' /* Salon Activity */,
+                              ),
                               style: FlutterFlowTheme.of(context)
                                   .bodyMedium
                                   .override(
@@ -360,7 +372,9 @@ class _NotificationSettingsWidgetState
                               width: MediaQuery.sizeOf(context).width * 0.6,
                               decoration: BoxDecoration(),
                               child: Text(
-                                'Know when your favorite salon adds new services.',
+                                FFLocalizations.of(context).getText(
+                                  'dmpbfokl' /* Know when your favorite salon ... */,
+                                ),
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
@@ -449,7 +463,9 @@ class _NotificationSettingsWidgetState
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Offers & Promotions',
+                              FFLocalizations.of(context).getText(
+                                '4k1u5c4m' /* Offers & Promotions */,
+                              ),
                               style: FlutterFlowTheme.of(context)
                                   .bodyMedium
                                   .override(
@@ -471,7 +487,9 @@ class _NotificationSettingsWidgetState
                               width: MediaQuery.sizeOf(context).width * 0.6,
                               decoration: BoxDecoration(),
                               child: Text(
-                                'Be the first to know about special discounts.',
+                                FFLocalizations.of(context).getText(
+                                  '0zt0ki5h' /* Be the first to know about spe... */,
+                                ),
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(

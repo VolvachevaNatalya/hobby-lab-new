@@ -66,7 +66,9 @@ class _AddNewCardWidgetState extends State<AddNewCardWidget> {
             ),
           ),
           title: Text(
-            'Add new card',
+            FFLocalizations.of(context).getText(
+              '2lvrc1y6' /* Add new card */,
+            ),
             style: FlutterFlowTheme.of(context).headlineMedium.override(
                   font: GoogleFonts.poppins(
                     fontWeight:
@@ -156,7 +158,9 @@ class _AddNewCardWidgetState extends State<AddNewCardWidget> {
                         onPressed: () {
                           print('Button pressed ...');
                         },
-                        text: 'Add',
+                        text: FFLocalizations.of(context).getText(
+                          'wn0250je' /* Add */,
+                        ),
                         options: FFButtonOptions(
                           width: double.infinity,
                           height: 50.0,

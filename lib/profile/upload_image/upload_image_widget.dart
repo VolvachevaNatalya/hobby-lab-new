@@ -136,7 +136,9 @@ class _UploadImageWidgetState extends State<UploadImageWidget> {
                                 padding: EdgeInsetsDirectional.fromSTEB(
                                     15.0, 0.0, 0.0, 0.0),
                                 child: Text(
-                                  'Take a picture',
+                                  FFLocalizations.of(context).getText(
+                                    'ifu1qeg7' /* Take a picture */,
+                                  ),
                                   style: FlutterFlowTheme.of(context)
                                       .titleSmall
                                       .override(
@@ -244,7 +246,9 @@ class _UploadImageWidgetState extends State<UploadImageWidget> {
                                 padding: EdgeInsetsDirectional.fromSTEB(
                                     15.0, 0.0, 0.0, 0.0),
                                 child: Text(
-                                  'Upload from library',
+                                  FFLocalizations.of(context).getText(
+                                    'opq5s5z3' /* Upload from library */,
+                                  ),
                                   style: FlutterFlowTheme.of(context)
                                       .titleSmall
                                       .override(
@@ -296,7 +300,9 @@ class _UploadImageWidgetState extends State<UploadImageWidget> {
                   child: Align(
                     alignment: AlignmentDirectional(0.0, 0.0),
                     child: Text(
-                      'Cancel',
+                      FFLocalizations.of(context).getText(
+                        'mc2juqzb' /* Cancel */,
+                      ),
                       style: FlutterFlowTheme.of(context).titleMedium.override(
                             font: GoogleFonts.poppins(
                               fontWeight: FontWeight.w500,

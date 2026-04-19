@@ -64,7 +64,9 @@ class _TermsConditionWidgetState extends State<TermsConditionWidget> {
             ),
           ),
           title: Text(
-            'Terms & Conditions',
+            FFLocalizations.of(context).getText(
+              '83u3gtjd' /* Terms & Conditions */,
+            ),
             style: FlutterFlowTheme.of(context).headlineMedium.override(
                   font: GoogleFonts.poppins(
                     fontWeight:
@@ -107,8 +109,9 @@ class _TermsConditionWidgetState extends State<TermsConditionWidget> {
                       text: TextSpan(
                         children: [
                           TextSpan(
-                            text:
-                                'Terms and Conditions for SheBeauty\nEffective Date: 06.08.2025',
+                            text: FFLocalizations.of(context).getText(
+                              'e7h258tj' /* Terms and Conditions for SheBe... */,
+                            ),
                             style: FlutterFlowTheme.of(context)
                                 .bodyMedium
                                 .override(
@@ -128,7 +131,12 @@ class _TermsConditionWidgetState extends State<TermsConditionWidget> {
                                 ),
                           ),
                           TextSpan(
-                            text: '\n\n1. Introduction',
+                            text: FFLocalizations.of(context).getText(
+                              'v3wohxp3' /* 
+
+1. Introduction */
+                              ,
+                            ),
                             style: TextStyle(
                               color: FlutterFlowTheme.of(context).primaryText,
                               fontWeight: FontWeight.w600,
@@ -136,15 +144,24 @@ class _TermsConditionWidgetState extends State<TermsConditionWidget> {
                             ),
                           ),
                           TextSpan(
-                            text:
-                                '\n\nWelcome to SheBeauty, the mobile application (“App”) operated by [Your Company Name] (“we”, “us”, “our”). These Terms and Conditions govern your use of SheBeauty as a Client (user booking services) or Worker (salon or independent beauty professional).\n\nBy downloading, accessing, or using the app, you agree to these Terms. If you do not agree, do not use the app.',
+                            text: FFLocalizations.of(context).getText(
+                              'yvmw0hc6' /* 
+
+Welcome to SheBeauty, the mo... */
+                              ,
+                            ),
                             style: TextStyle(
                               color: FlutterFlowTheme.of(context).secondaryText,
                               fontSize: 14.0,
                             ),
                           ),
                           TextSpan(
-                            text: '\n\n2. Account Registration',
+                            text: FFLocalizations.of(context).getText(
+                              '0xmin757' /* 
+
+2. Account Registration */
+                              ,
+                            ),
                             style: TextStyle(
                               color: FlutterFlowTheme.of(context).primaryText,
                               fontWeight: FontWeight.w600,
@@ -152,83 +169,135 @@ class _TermsConditionWidgetState extends State<TermsConditionWidget> {
                             ),
                           ),
                           TextSpan(
-                            text:
-                                '\n\nYou must be at least 18 years old to use SheBeauty.\n\nYou agree to provide accurate, current, and complete information during sign-up.\n\nYou are responsible for maintaining the confidentiality of your account and password.',
+                            text: FFLocalizations.of(context).getText(
+                              'sqvyqmcz' /* 
+
+You must be at least 18 year... */
+                              ,
+                            ),
                             style: TextStyle(
                               color: FlutterFlowTheme.of(context).secondaryText,
                               fontSize: 14.0,
                             ),
                           ),
                           TextSpan(
-                            text: '\n\n3. User Roles',
+                            text: FFLocalizations.of(context).getText(
+                              'tly7hhrd' /* 
+
+3. User Roles */
+                              ,
+                            ),
                             style: TextStyle(
                               fontWeight: FontWeight.w600,
                               fontSize: 17.0,
                             ),
                           ),
                           TextSpan(
-                            text:
-                                '\n\nClient: You can browse salons, book services, chat with salons, and leave reviews.\n\nWorker (Seller): You may offer beauty services, manage appointments, and communicate with clients.',
+                            text: FFLocalizations.of(context).getText(
+                              'mrc4im7d' /* 
+
+Client: You can browse salon... */
+                              ,
+                            ),
                             style: TextStyle(
                               color: FlutterFlowTheme.of(context).secondaryText,
                               fontSize: 14.0,
                             ),
                           ),
                           TextSpan(
-                            text: '\n\n4. Bookings & Payments',
+                            text: FFLocalizations.of(context).getText(
+                              'h71fb1wc' /* 
+
+4. Bookings & Payments */
+                              ,
+                            ),
                             style: TextStyle(
                               fontWeight: FontWeight.w600,
                               fontSize: 17.0,
                             ),
                           ),
                           TextSpan(
-                            text:
-                                '\n\nAll bookings made through SheBeauty are subject to availability.\n\nSome salons may require upfront or full payment.\n\nCancellation and refund policies are determined by the salon or worker and must be clearly communicated.',
+                            text: FFLocalizations.of(context).getText(
+                              'cirw3c0w' /* 
+
+All bookings made through Sh... */
+                              ,
+                            ),
                             style: TextStyle(
                               color: FlutterFlowTheme.of(context).secondaryText,
                               fontSize: 14.0,
                             ),
                           ),
                           TextSpan(
-                            text: '\n\n5. Conduct Guidelines',
+                            text: FFLocalizations.of(context).getText(
+                              '1jorme15' /* 
+
+5. Conduct Guidelines */
+                              ,
+                            ),
                             style: TextStyle(
                               fontWeight: FontWeight.w600,
                               fontSize: 17.0,
                             ),
                           ),
                           TextSpan(
-                            text:
-                                '\n\nYou agree not to:\n\nUse false information or impersonate another person.\n\nPost harmful, offensive, or abusive content.\n\nViolate any laws or third-party rights.\n\nWe reserve the right to suspend or terminate accounts for violating these rules.',
+                            text: FFLocalizations.of(context).getText(
+                              '3wvg8fkz' /* 
+
+You agree not to:
+
+Use false... */
+                              ,
+                            ),
                             style: TextStyle(
                               color: FlutterFlowTheme.of(context).secondaryText,
                               fontSize: 14.0,
                             ),
                           ),
                           TextSpan(
-                            text: '\n\n6. Reviews and Ratings',
+                            text: FFLocalizations.of(context).getText(
+                              '3xgbeknf' /* 
+
+6. Reviews and Ratings */
+                              ,
+                            ),
                             style: TextStyle(
                               fontWeight: FontWeight.w600,
                               fontSize: 17.0,
                             ),
                           ),
                           TextSpan(
-                            text:
-                                '\n\nClients may leave reviews and ratings after appointments. Reviews must be honest and respectful. We may remove reviews that violate our policies.',
+                            text: FFLocalizations.of(context).getText(
+                              'ckzu2vcy' /* 
+
+Clients may leave reviews an... */
+                              ,
+                            ),
                             style: TextStyle(
                               color: FlutterFlowTheme.of(context).secondaryText,
                               fontSize: 14.0,
                             ),
                           ),
                           TextSpan(
-                            text: '\n\nContact Us',
+                            text: FFLocalizations.of(context).getText(
+                              't3lbrxx7' /* 
+
+Contact Us */
+                              ,
+                            ),
                             style: TextStyle(
                               fontWeight: FontWeight.w600,
                               fontSize: 17.0,
                             ),
                           ),
                           TextSpan(
-                            text:
-                                '\n\nFor questions or support:\n📧 support@shebeauty.app',
+                            text: FFLocalizations.of(context).getText(
+                              'xzutikgq' /* 
+
+For questions or support:
+📧... */
+                              ,
+                            ),
                             style: TextStyle(),
                           )
                         ],

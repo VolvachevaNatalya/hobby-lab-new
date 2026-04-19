@@ -54,7 +54,9 @@ class _EmptyChatWidgetState extends State<EmptyChatWidget> {
             ),
           ),
           Text(
-            'No chats yet',
+            FFLocalizations.of(context).getText(
+              '1yb23rb0' /* No chats yet */,
+            ),
             textAlign: TextAlign.center,
             style: FlutterFlowTheme.of(context).bodyMedium.override(
                   font: GoogleFonts.poppins(
@@ -69,7 +71,9 @@ class _EmptyChatWidgetState extends State<EmptyChatWidget> {
                 ),
           ),
           Text(
-            'Book an appointment to start chatting \nwith the salon',
+            FFLocalizations.of(context).getText(
+              'g0bvloxq' /* Book an appointment to start c... */,
+            ),
             textAlign: TextAlign.center,
             style: FlutterFlowTheme.of(context).bodyMedium.override(
                   font: GoogleFonts.poppins(
@@ -89,7 +93,9 @@ class _EmptyChatWidgetState extends State<EmptyChatWidget> {
             onPressed: () async {
               context.pushNamed(HomePageWidget.routeName);
             },
-            text: 'Go to bookings',
+            text: FFLocalizations.of(context).getText(
+              's8pbw770' /* Go to bookings */,
+            ),
             options: FFButtonOptions(
               height: 40.0,
               padding: EdgeInsetsDirectional.fromSTEB(35.0, 0.0, 35.0, 0.0),

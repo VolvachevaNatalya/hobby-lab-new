@@ -1,5 +1,3 @@
-import '/backend/backend.dart';
-import '/components/successfully_deleted/successfully_deleted_widget.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -75,7 +73,9 @@ class _ReasonToDeleteWidgetState extends State<ReasonToDeleteWidget> {
             ),
           ),
           title: Text(
-            'Cancel booking',
+            FFLocalizations.of(context).getText(
+              'x8r43mq4' /* Cancel booking */,
+            ),
             style: FlutterFlowTheme.of(context).bodyMedium.override(
                   font: GoogleFonts.poppins(
                     fontWeight: FontWeight.w600,
@@ -109,7 +109,9 @@ class _ReasonToDeleteWidgetState extends State<ReasonToDeleteWidget> {
               Padding(
                 padding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 30.0),
                 child: Text(
-                  'Reason for cancellation of the booking',
+                  FFLocalizations.of(context).getText(
+                    'gw7tvsu1' /* Reason for cancellation of the... */,
+                  ),
                   style: FlutterFlowTheme.of(context).bodyMedium.override(
                         font: GoogleFonts.poppins(
                           fontWeight: FlutterFlowTheme.of(context)
@@ -222,7 +224,9 @@ class _ReasonToDeleteWidgetState extends State<ReasonToDeleteWidget> {
               Padding(
                 padding: EdgeInsetsDirectional.fromSTEB(0.0, 20.0, 0.0, 0.0),
                 child: Text(
-                  'I confirm that i have reviewed and agree to the cancel schedule. I understand that changes to the booking may affect availability and fees, and i accept any associated terms and conditions.',
+                  FFLocalizations.of(context).getText(
+                    '5d0dmvbw' /* I confirm that i have reviewed... */,
+                  ),
                   style: FlutterFlowTheme.of(context).bodyMedium.override(
                         font: GoogleFonts.poppins(
                           fontWeight: FlutterFlowTheme.of(context)
@@ -245,70 +249,45 @@ class _ReasonToDeleteWidgetState extends State<ReasonToDeleteWidget> {
               Expanded(
                 child: Align(
                   alignment: AlignmentDirectional(0.0, 1.0),
-                  child: Builder(
-                    builder: (context) => Padding(
-                      padding:
-                          EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 20.0),
-                      child: FFButtonWidget(
-                        onPressed: () async {
-                          await widget.bookRef!
-                              .update(createBookingsRecordData(
-                            status: 'Cancelled',
-                          ));
-                          await showDialog(
-                            context: context,
-                            builder: (dialogContext) {
-                              return Dialog(
-                                elevation: 0,
-                                insetPadding: EdgeInsets.zero,
-                                backgroundColor: Colors.transparent,
-                                alignment: AlignmentDirectional(0.0, 0.0)
-                                    .resolve(Directionality.of(context)),
-                                child: GestureDetector(
-                                  onTap: () {
-                                    FocusScope.of(dialogContext).unfocus();
-                                    FocusManager.instance.primaryFocus
-                                        ?.unfocus();
-                                  },
-                                  child: SuccessfullyDeletedWidget(),
-                                ),
-                              );
-                            },
-                          );
-
-                          FFAppState().selectedReason = 'Change of Plans';
-                          safeSetState(() {});
-                        },
-                        text: 'Submit',
-                        options: FFButtonOptions(
-                          width: double.infinity,
-                          height: 50.0,
-                          padding: EdgeInsetsDirectional.fromSTEB(
-                              16.0, 0.0, 16.0, 0.0),
-                          iconPadding: EdgeInsetsDirectional.fromSTEB(
-                              0.0, 0.0, 0.0, 0.0),
-                          color: FlutterFlowTheme.of(context).primary,
-                          textStyle:
-                              FlutterFlowTheme.of(context).titleSmall.override(
-                                    font: GoogleFonts.poppins(
-                                      fontWeight: FontWeight.w500,
-                                      fontStyle: FlutterFlowTheme.of(context)
-                                          .titleSmall
-                                          .fontStyle,
-                                    ),
-                                    color: Colors.white,
-                                    fontSize: 16.0,
-                                    letterSpacing: 0.0,
+                  child: Padding(
+                    padding:
+                        EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 20.0),
+                    child: FFButtonWidget(
+                      onPressed: () async {
+                        FFAppState().selectedReason = 'Change of Plans';
+                        safeSetState(() {});
+                      },
+                      text: FFLocalizations.of(context).getText(
+                        'b9v8d2d7' /* Submit */,
+                      ),
+                      options: FFButtonOptions(
+                        width: double.infinity,
+                        height: 50.0,
+                        padding: EdgeInsetsDirectional.fromSTEB(
+                            16.0, 0.0, 16.0, 0.0),
+                        iconPadding:
+                            EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                        color: FlutterFlowTheme.of(context).primary,
+                        textStyle:
+                            FlutterFlowTheme.of(context).titleSmall.override(
+                                  font: GoogleFonts.poppins(
                                     fontWeight: FontWeight.w500,
                                     fontStyle: FlutterFlowTheme.of(context)
                                         .titleSmall
                                         .fontStyle,
                                   ),
-                          elevation: 0.0,
-                          borderRadius: BorderRadius.circular(8.0),
-                        ),
-                        showLoadingIndicator: false,
+                                  color: Colors.white,
+                                  fontSize: 16.0,
+                                  letterSpacing: 0.0,
+                                  fontWeight: FontWeight.w500,
+                                  fontStyle: FlutterFlowTheme.of(context)
+                                      .titleSmall
+                                      .fontStyle,
+                                ),
+                        elevation: 0.0,
+                        borderRadius: BorderRadius.circular(8.0),
                       ),
+                      showLoadingIndicator: false,
                     ),
                   ),
                 ),

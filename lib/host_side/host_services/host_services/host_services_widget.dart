@@ -1,4 +1,3 @@
-import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -6,9 +5,10 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/host_side/host_services/host_add_service/host_add_service_widget.dart';
 import '/host_side/host_services/host_service_card/host_service_card_widget.dart';
-import '/shimmer/shimmer_added_service_card/shimmer_added_service_card_widget.dart';
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'host_services_model.dart';
 export 'host_services_model.dart';
 
@@ -70,7 +70,9 @@ class _HostServicesWidgetState extends State<HostServicesWidget> {
             ),
           ),
           title: Text(
-            'My services',
+            FFLocalizations.of(context).getText(
+              'o3rdrvnn' /* My services */,
+            ),
             style: FlutterFlowTheme.of(context).bodyMedium.override(
                   font: GoogleFonts.poppins(
                     fontWeight: FontWeight.w600,
@@ -106,53 +108,25 @@ class _HostServicesWidgetState extends State<HostServicesWidget> {
                     Padding(
                       padding:
                           EdgeInsetsDirectional.fromSTEB(15.0, 0.0, 15.0, 0.0),
-                      child: AuthUserStreamWidget(
-                        builder: (context) =>
-                            StreamBuilder<List<ServicesRecord>>(
-                          stream: queryServicesRecord(
-                            parent: currentUserDocument?.salonRef,
-                          ),
-                          builder: (context, snapshot) {
-                            // Customize what your widget looks like when it's loading.
-                            if (!snapshot.hasData) {
-                              return ShimmerAddedServiceCardWidget();
-                            }
-                            List<ServicesRecord> listViewServicesRecordList =
-                                snapshot.data!;
-
-                            return ListView.separated(
-                              padding: EdgeInsets.fromLTRB(
-                                0,
-                                30.0,
-                                0,
-                                0,
-                              ),
-                              primary: false,
-                              shrinkWrap: true,
-                              scrollDirection: Axis.vertical,
-                              itemCount: listViewServicesRecordList.length,
-                              separatorBuilder: (_, __) =>
-                                  SizedBox(height: 15.0),
-                              itemBuilder: (context, listViewIndex) {
-                                final listViewServicesRecord =
-                                    listViewServicesRecordList[listViewIndex];
-                                return wrapWithModel(
-                                  model: _model.hostServiceCardModels.getModel(
-                                    listViewServicesRecord.reference.id,
-                                    listViewIndex,
-                                  ),
-                                  updateCallback: () => safeSetState(() {}),
-                                  child: HostServiceCardWidget(
-                                    key: Key(
-                                      'Keyfjn_${listViewServicesRecord.reference.id}',
-                                    ),
-                                    serviceData: listViewServicesRecord,
-                                  ),
-                                );
-                              },
-                            );
-                          },
+                      child: ListView(
+                        padding: EdgeInsets.fromLTRB(
+                          0,
+                          30.0,
+                          0,
+                          0,
                         ),
+                        primary: false,
+                        shrinkWrap: true,
+                        scrollDirection: Axis.vertical,
+                        children: [
+                          wrapWithModel(
+                            model: _model.hostServiceCardModel,
+                            updateCallback: () => safeSetState(() {}),
+                            child: HostServiceCardWidget(
+                              serviceData: listViewRecord,
+                            ),
+                          ),
+                        ].divide(SizedBox(height: 15.0)),
                       ),
                     ),
                   ].addToEnd(SizedBox(height: 30.0)),
@@ -189,7 +163,9 @@ class _HostServicesWidgetState extends State<HostServicesWidget> {
                             },
                           );
                         },
-                        text: 'Add new',
+                        text: FFLocalizations.of(context).getText(
+                          'ssqgb0mr' /* Add new */,
+                        ),
                         icon: Icon(
                           FFIcons.kplus,
                           size: 20.0,

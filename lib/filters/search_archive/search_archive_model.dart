@@ -7,16 +7,16 @@ import 'package:flutter/material.dart';
 class SearchArchiveModel extends FlutterFlowModel<SearchArchiveWidget> {
   ///  State fields for stateful widgets in this page.
 
-  // Models for SalonsCard dynamic component.
-  late FlutterFlowDynamicModels<SalonsCardModel> salonsCardModels;
+  // Model for SalonsCard component.
+  late SalonsCardModel salonsCardModel;
 
   @override
   void initState(BuildContext context) {
-    salonsCardModels = FlutterFlowDynamicModels(() => SalonsCardModel());
+    salonsCardModel = createModel(context, () => SalonsCardModel());
   }
 
   @override
   void dispose() {
-    salonsCardModels.dispose();
+    salonsCardModel.dispose();
   }
 }

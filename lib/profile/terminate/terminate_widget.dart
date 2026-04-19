@@ -52,7 +52,9 @@ class _TerminateWidgetState extends State<TerminateWidget> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Terminate all other sessions',
+                FFLocalizations.of(context).getText(
+                  'fjukwkl0' /* Terminate all other sessions */,
+                ),
                 style: FlutterFlowTheme.of(context).bodyMedium.override(
                       font: GoogleFonts.poppins(
                         fontWeight: FontWeight.w600,
@@ -67,7 +69,9 @@ class _TerminateWidgetState extends State<TerminateWidget> {
                     ),
               ),
               Text(
-                'Are you sure you want to terminate all other sessions?',
+                FFLocalizations.of(context).getText(
+                  'nqda2kmh' /* Are you sure you want to termi... */,
+                ),
                 style: FlutterFlowTheme.of(context).bodyMedium.override(
                       font: GoogleFonts.poppins(
                         fontWeight: FontWeight.w500,
@@ -94,7 +98,9 @@ class _TerminateWidgetState extends State<TerminateWidget> {
                         onPressed: () async {
                           Navigator.pop(context);
                         },
-                        text: 'Cancel',
+                        text: FFLocalizations.of(context).getText(
+                          '4n4xqxgp' /* Cancel */,
+                        ),
                         options: FFButtonOptions(
                           width: 120.0,
                           height: 45.0,
@@ -130,7 +136,9 @@ class _TerminateWidgetState extends State<TerminateWidget> {
                         onPressed: () async {
                           Navigator.pop(context);
                         },
-                        text: 'Terminate',
+                        text: FFLocalizations.of(context).getText(
+                          'n5dwbo4r' /* Terminate */,
+                        ),
                         options: FFButtonOptions(
                           width: 120.0,
                           height: 45.0,

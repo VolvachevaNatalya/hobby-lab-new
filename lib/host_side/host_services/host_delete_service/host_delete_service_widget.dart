@@ -59,7 +59,9 @@ class _HostDeleteServiceWidgetState extends State<HostDeleteServiceWidget> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Are you sure you want to delete this service?',
+                FFLocalizations.of(context).getText(
+                  'p7hoq7pb' /* Are you sure you want to delet... */,
+                ),
                 style: FlutterFlowTheme.of(context).bodyMedium.override(
                       font: GoogleFonts.poppins(
                         fontWeight: FontWeight.w600,
@@ -85,7 +87,9 @@ class _HostDeleteServiceWidgetState extends State<HostDeleteServiceWidget> {
                         onPressed: () async {
                           Navigator.pop(context);
                         },
-                        text: 'Cancel',
+                        text: FFLocalizations.of(context).getText(
+                          'tc56b1v6' /* Cancel */,
+                        ),
                         options: FFButtonOptions(
                           width: 120.0,
                           height: 45.0,
@@ -122,7 +126,9 @@ class _HostDeleteServiceWidgetState extends State<HostDeleteServiceWidget> {
                           Navigator.pop(context);
                           await widget.servicedata!.reference.delete();
                         },
-                        text: 'Yes, delete',
+                        text: FFLocalizations.of(context).getText(
+                          '7nuc4tff' /* Yes, delete */,
+                        ),
                         options: FFButtonOptions(
                           width: 120.0,
                           height: 45.0,

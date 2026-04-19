@@ -262,7 +262,10 @@ class _SearchSalonsWidgetState extends State<SearchSalonsWidget>
                                                       .labelMedium
                                                       .fontStyle,
                                             ),
-                                        hintText: 'New york, street 211...',
+                                        hintText:
+                                            FFLocalizations.of(context).getText(
+                                          'jk2spbdy' /* New york, street 211... */,
+                                        ),
                                         hintStyle: FlutterFlowTheme.of(context)
                                             .labelMedium
                                             .override(
@@ -491,7 +494,9 @@ class _SearchSalonsWidgetState extends State<SearchSalonsWidget>
                                               EdgeInsetsDirectional.fromSTEB(
                                                   0.0, 14.0, 8.0, 14.0),
                                           child: Text(
-                                            'Sort by',
+                                            FFLocalizations.of(context).getText(
+                                              'm80l0du0' /* Sort by */,
+                                            ),
                                             style: FlutterFlowTheme.of(context)
                                                 .labelLarge
                                                 .override(

@@ -52,7 +52,9 @@ class _NoSalonFoundWidgetState extends State<NoSalonFoundWidget> {
             ),
           ),
           Text(
-            'No salon found',
+            FFLocalizations.of(context).getText(
+              'eb764f8p' /* No salon found */,
+            ),
             textAlign: TextAlign.center,
             style: FlutterFlowTheme.of(context).bodyMedium.override(
                   font: GoogleFonts.poppins(
@@ -67,7 +69,9 @@ class _NoSalonFoundWidgetState extends State<NoSalonFoundWidget> {
                 ),
           ),
           Text(
-            'Try adjusting your search or filter to find a salon',
+            FFLocalizations.of(context).getText(
+              'aqfzwuk3' /* Try adjusting your search or f... */,
+            ),
             textAlign: TextAlign.center,
             style: FlutterFlowTheme.of(context).bodyMedium.override(
                   font: GoogleFonts.poppins(

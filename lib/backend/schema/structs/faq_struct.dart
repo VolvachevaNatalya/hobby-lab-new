@@ -147,7 +147,8 @@ Map<String, dynamic> getFaqFirestoreData(
   final firestoreData = mapToFirestore(faq.toMap());
 
   // Add any Firestore field values
-  faq.firestoreUtilData.fieldValues.forEach((k, v) => firestoreData[k] = v);
+  mapToFirestore(faq.firestoreUtilData.fieldValues)
+      .forEach((k, v) => firestoreData[k] = v);
 
   return forFieldValue ? mergeNestedFields(firestoreData) : firestoreData;
 }

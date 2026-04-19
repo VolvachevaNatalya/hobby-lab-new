@@ -5,11 +5,6 @@ import 'package:flutter/material.dart';
 class HostAddTeamModel extends FlutterFlowModel<HostAddTeamWidget> {
   ///  State fields for stateful widgets in this component.
 
-  bool isDataUploading_uploadDataTeamNewHost = false;
-  FFUploadedFile uploadedLocalFile_uploadDataTeamNewHost =
-      FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
-  String uploadedFileUrl_uploadDataTeamNewHost = '';
-
   // State field(s) for NameNewmember widget.
   FocusNode? nameNewmemberFocusNode;
   TextEditingController? nameNewmemberTextController;

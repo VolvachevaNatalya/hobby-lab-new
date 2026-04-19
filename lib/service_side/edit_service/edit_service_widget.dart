@@ -87,7 +87,9 @@ class _EditServiceWidgetState extends State<EditServiceWidget> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'Edit service',
+                            FFLocalizations.of(context).getText(
+                              'tyns5mxi' /* Edit service */,
+                            ),
                             style: FlutterFlowTheme.of(context)
                                 .headlineMedium
                                 .override(
@@ -158,7 +160,9 @@ class _EditServiceWidgetState extends State<EditServiceWidget> {
                                         .labelMedium
                                         .fontStyle,
                                   ),
-                              hintText: 'Service name',
+                              hintText: FFLocalizations.of(context).getText(
+                                '9c1ejuh6' /* Service name */,
+                              ),
                               hintStyle: FlutterFlowTheme.of(context)
                                   .labelMedium
                                   .override(
@@ -270,7 +274,9 @@ class _EditServiceWidgetState extends State<EditServiceWidget> {
                                         .labelMedium
                                         .fontStyle,
                                   ),
-                              hintText: 'Service price',
+                              hintText: FFLocalizations.of(context).getText(
+                                'j350ysvk' /* Service price */,
+                              ),
                               hintStyle: FlutterFlowTheme.of(context)
                                   .labelMedium
                                   .override(
@@ -590,7 +596,9 @@ class _EditServiceWidgetState extends State<EditServiceWidget> {
                               _model.servicePriceTextController?.clear();
                             });
                           },
-                          text: 'Cancel',
+                          text: FFLocalizations.of(context).getText(
+                            'hvk1eqfv' /* Cancel */,
+                          ),
                           options: FFButtonOptions(
                             height: 50.0,
                             padding: EdgeInsetsDirectional.fromSTEB(
@@ -647,7 +655,9 @@ class _EditServiceWidgetState extends State<EditServiceWidget> {
                             FFAppState().selectedCategory = '';
                             safeSetState(() {});
                           },
-                          text: 'Save',
+                          text: FFLocalizations.of(context).getText(
+                            'y5oxrhwo' /* Save */,
+                          ),
                           options: FFButtonOptions(
                             height: 50.0,
                             padding: EdgeInsetsDirectional.fromSTEB(

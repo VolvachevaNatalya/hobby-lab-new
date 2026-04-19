@@ -147,7 +147,7 @@ Map<String, dynamic> getPaymentsFirestoreData(
   final firestoreData = mapToFirestore(payments.toMap());
 
   // Add any Firestore field values
-  payments.firestoreUtilData.fieldValues
+  mapToFirestore(payments.firestoreUtilData.fieldValues)
       .forEach((k, v) => firestoreData[k] = v);
 
   return forFieldValue ? mergeNestedFields(firestoreData) : firestoreData;

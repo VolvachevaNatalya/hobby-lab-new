@@ -1,10 +1,6 @@
-import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/components/salons_card/salons_card_widget.dart';
-import '/components/service_book_card/service_book_card_widget.dart';
 import '/components/team_card/team_card_widget.dart';
-import '/flutter_flow/flutter_flow_animations.dart';
-import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
@@ -20,10 +16,7 @@ import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart'
     as smooth_page_indicator;
-import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:share_plus/share_plus.dart';
@@ -33,7 +26,7 @@ export 'salon_details_model.dart';
 class SalonDetailsWidget extends StatefulWidget {
   const SalonDetailsWidget({
     super.key,
-    required this.data,
+    this.data,
   });
 
   final SalonsRecord? data;
@@ -45,45 +38,15 @@ class SalonDetailsWidget extends StatefulWidget {
   State<SalonDetailsWidget> createState() => _SalonDetailsWidgetState();
 }
 
-class _SalonDetailsWidgetState extends State<SalonDetailsWidget>
-    with TickerProviderStateMixin {
+class _SalonDetailsWidgetState extends State<SalonDetailsWidget> {
   late SalonDetailsModel _model;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
-
-  final animationsMap = <String, AnimationInfo>{};
 
   @override
   void initState() {
     super.initState();
     _model = createModel(context, () => SalonDetailsModel());
-
-    // On page load action.
-    SchedulerBinding.instance.addPostFrameCallback((_) async {
-      _model.serviceCategories = await queryServicesRecordOnce(
-        parent: widget.data?.reference,
-        singleRecord: true,
-      ).then((s) => s.firstOrNull);
-      _model.status =
-          functions.getSalonOpenStatus(widget.data!.salonWorkHours.toList());
-      _model.selectedCategory = _model.serviceCategories!.serviceCategory;
-      safeSetState(() {});
-    });
-
-    animationsMap.addAll({
-      'iconButtonOnPageLoadAnimation': AnimationInfo(
-        trigger: AnimationTrigger.onPageLoad,
-        effectsBuilder: () => [
-          MoveEffect(
-            curve: Curves.easeInOut,
-            delay: 0.0.ms,
-            duration: 400.0.ms,
-            begin: Offset(-50.0, 0.0),
-            end: Offset(0.0, 0.0),
-          ),
-        ],
-      ),
-    });
   }
 
   @override
@@ -179,16 +142,7 @@ class _SalonDetailsWidgetState extends State<SalonDetailsWidget>
                                                       ).image,
                                                     ),
                                                     borderRadius:
-                                                        BorderRadius.only(
-                                                      bottomLeft:
-                                                          Radius.circular(0.0),
-                                                      bottomRight:
-                                                          Radius.circular(0.0),
-                                                      topLeft:
-                                                          Radius.circular(0.0),
-                                                      topRight:
-                                                          Radius.circular(0.0),
-                                                    ),
+                                                        BorderRadius.only(),
                                                   ),
                                                 ),
                                               ),
@@ -257,157 +211,6 @@ class _SalonDetailsWidgetState extends State<SalonDetailsWidget>
                               ),
                             ),
                           ],
-                        ),
-                        Padding(
-                          padding: EdgeInsetsDirectional.fromSTEB(
-                              8.0, 50.0, 8.0, 0.0),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.max,
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              FlutterFlowIconButton(
-                                borderColor: Colors.transparent,
-                                borderRadius: 50.0,
-                                buttonSize: 40.0,
-                                fillColor: FlutterFlowTheme.of(context)
-                                    .primaryBackground,
-                                icon: Icon(
-                                  FFIcons.karrowLeft,
-                                  color:
-                                      FlutterFlowTheme.of(context).primaryText,
-                                  size: 18.0,
-                                ),
-                                onPressed: () async {
-                                  context.pushNamed(HomePageWidget.routeName);
-                                },
-                              ).animateOnPageLoad(animationsMap[
-                                  'iconButtonOnPageLoadAnimation']!),
-                              Row(
-                                mainAxisSize: MainAxisSize.max,
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                children: [
-                                  Builder(
-                                    builder: (context) => FlutterFlowIconButton(
-                                      borderColor: Colors.transparent,
-                                      borderRadius: 50.0,
-                                      buttonSize: 40.0,
-                                      fillColor: FlutterFlowTheme.of(context)
-                                          .primaryBackground,
-                                      icon: Icon(
-                                        FFIcons.kshare02,
-                                        color: FlutterFlowTheme.of(context)
-                                            .primaryText,
-                                        size: 18.0,
-                                      ),
-                                      onPressed: () async {
-                                        await Share.share(
-                                          widget.data!.salonName,
-                                          sharePositionOrigin:
-                                              getWidgetBoundingBox(context),
-                                        );
-                                      },
-                                    ),
-                                  ),
-                                  Align(
-                                    alignment: AlignmentDirectional(1.0, -1.0),
-                                    child: Padding(
-                                      padding: EdgeInsetsDirectional.fromSTEB(
-                                          0.0, 5.0, 5.0, 0.0),
-                                      child: InkWell(
-                                        splashColor: Colors.transparent,
-                                        focusColor: Colors.transparent,
-                                        hoverColor: Colors.transparent,
-                                        highlightColor: Colors.transparent,
-                                        onTap: () async {
-                                          if ((currentUserDocument?.favorites
-                                                      .toList() ??
-                                                  [])
-                                              .contains(
-                                                  widget.data?.reference)) {
-                                            await currentUserReference!.update({
-                                              ...mapToFirestore(
-                                                {
-                                                  'favorites':
-                                                      FieldValue.arrayRemove([
-                                                    widget.data?.reference
-                                                  ]),
-                                                },
-                                              ),
-                                            });
-                                            FFAppState().updater = true;
-                                            FFAppState().update(() {});
-                                          } else {
-                                            await currentUserReference!.update({
-                                              ...mapToFirestore(
-                                                {
-                                                  'favorites':
-                                                      FieldValue.arrayUnion([
-                                                    widget.data?.reference
-                                                  ]),
-                                                },
-                                              ),
-                                            });
-                                            FFAppState().updater = true;
-                                            FFAppState().update(() {});
-                                          }
-                                        },
-                                        child: Container(
-                                          width: 40.0,
-                                          height: 40.0,
-                                          decoration: BoxDecoration(
-                                            color: FlutterFlowTheme.of(context)
-                                                .primaryBackground,
-                                            borderRadius:
-                                                BorderRadius.circular(50.0),
-                                          ),
-                                          child: Align(
-                                            alignment:
-                                                AlignmentDirectional(0.0, 0.0),
-                                            child: Stack(
-                                              children: [
-                                                if (!(currentUserDocument
-                                                            ?.favorites
-                                                            .toList() ??
-                                                        [])
-                                                    .contains(widget
-                                                        .data?.reference))
-                                                  AuthUserStreamWidget(
-                                                    builder: (context) => Icon(
-                                                      FFIcons.kheart,
-                                                      color:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .primary,
-                                                      size: 16.0,
-                                                    ),
-                                                  ),
-                                                if ((currentUserDocument
-                                                            ?.favorites
-                                                            .toList() ??
-                                                        [])
-                                                    .contains(widget
-                                                        .data?.reference))
-                                                  AuthUserStreamWidget(
-                                                    builder: (context) => Icon(
-                                                      FFIcons.kheartw1,
-                                                      color:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .primary,
-                                                      size: 16.0,
-                                                    ),
-                                                  ),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ].divide(SizedBox(width: 10.0)),
-                              ),
-                            ],
-                          ),
                         ),
                       ],
                     ),
@@ -513,7 +316,9 @@ class _SalonDetailsWidgetState extends State<SalonDetailsWidget>
                                   size: 18.0,
                                 ),
                                 Text(
-                                  'No ratings yet',
+                                  FFLocalizations.of(context).getText(
+                                    'kgofwb6x' /* No ratings yet */,
+                                  ),
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
@@ -738,7 +543,9 @@ class _SalonDetailsWidgetState extends State<SalonDetailsWidget>
                                         padding: EdgeInsetsDirectional.fromSTEB(
                                             0.0, 5.0, 0.0, 0.0),
                                         child: Text(
-                                          'Share',
+                                          FFLocalizations.of(context).getText(
+                                            'mnv0jv7k' /* Share */,
+                                          ),
                                           style: FlutterFlowTheme.of(context)
                                               .bodyMedium
                                               .override(
@@ -789,7 +596,9 @@ class _SalonDetailsWidgetState extends State<SalonDetailsWidget>
                                     padding: EdgeInsetsDirectional.fromSTEB(
                                         0.0, 5.0, 0.0, 0.0),
                                     child: Text(
-                                      'Website',
+                                      FFLocalizations.of(context).getText(
+                                        'rp3lxc7g' /* Website */,
+                                      ),
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
@@ -837,7 +646,9 @@ class _SalonDetailsWidgetState extends State<SalonDetailsWidget>
                                     padding: EdgeInsetsDirectional.fromSTEB(
                                         0.0, 5.0, 0.0, 0.0),
                                     child: Text(
-                                      'Directions',
+                                      FFLocalizations.of(context).getText(
+                                        'w424r2hg' /* Directions */,
+                                      ),
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
@@ -869,7 +680,9 @@ class _SalonDetailsWidgetState extends State<SalonDetailsWidget>
                       padding:
                           EdgeInsetsDirectional.fromSTEB(15.0, 20.0, 0.0, 10.0),
                       child: Text(
-                        'Services',
+                        FFLocalizations.of(context).getText(
+                          'dk2kkr0j' /* Services */,
+                        ),
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
                               font: GoogleFonts.poppins(
                                 fontWeight: FontWeight.w600,
@@ -1035,20 +848,8 @@ class _SalonDetailsWidgetState extends State<SalonDetailsWidget>
                             itemBuilder: (context, listViewIndex) {
                               final listViewServicesRecord =
                                   listViewServicesRecordList[listViewIndex];
-                              return wrapWithModel(
-                                model: _model.serviceBookCardModels.getModel(
-                                  listViewServicesRecord.reference.id,
-                                  listViewIndex,
-                                ),
-                                updateCallback: () => safeSetState(() {}),
-                                child: ServiceBookCardWidget(
-                                  key: Key(
-                                    'Keyoxn_${listViewServicesRecord.reference.id}',
-                                  ),
-                                  serviceData: listViewServicesRecord,
-                                  salondata: widget.data!,
-                                ),
-                              );
+                              return Container(
+                                  width: 100, height: 100, color: Colors.green);
                             },
                           );
                         },
@@ -1072,7 +873,9 @@ class _SalonDetailsWidgetState extends State<SalonDetailsWidget>
                             },
                           );
                         },
-                        text: 'See all',
+                        text: FFLocalizations.of(context).getText(
+                          '4ao836oj' /* See all */,
+                        ),
                         options: FFButtonOptions(
                           width: double.infinity,
                           height: 45.0,
@@ -1117,7 +920,9 @@ class _SalonDetailsWidgetState extends State<SalonDetailsWidget>
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'Team',
+                            FFLocalizations.of(context).getText(
+                              '52wuzw4m' /* Team */,
+                            ),
                             style: FlutterFlowTheme.of(context)
                                 .bodyMedium
                                 .override(
@@ -1152,7 +957,9 @@ class _SalonDetailsWidgetState extends State<SalonDetailsWidget>
                                 child: Visibility(
                                   visible: containerTeamRecordList.length > 5,
                                   child: Text(
-                                    'See all',
+                                    FFLocalizations.of(context).getText(
+                                      'h1jev2pe' /* See all */,
+                                    ),
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
@@ -1258,7 +1065,9 @@ class _SalonDetailsWidgetState extends State<SalonDetailsWidget>
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'Reviews',
+                                    FFLocalizations.of(context).getText(
+                                      'cfygpye1' /* Reviews */,
+                                    ),
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
@@ -1479,7 +1288,9 @@ class _SalonDetailsWidgetState extends State<SalonDetailsWidget>
                                     },
                                   );
                                 },
-                                text: 'See all',
+                                text: FFLocalizations.of(context).getText(
+                                  'quoromja' /* See all */,
+                                ),
                                 options: FFButtonOptions(
                                   width: double.infinity,
                                   height: 45.0,
@@ -1527,7 +1338,9 @@ class _SalonDetailsWidgetState extends State<SalonDetailsWidget>
                       padding:
                           EdgeInsetsDirectional.fromSTEB(15.0, 0.0, 0.0, 0.0),
                       child: Text(
-                        'About',
+                        FFLocalizations.of(context).getText(
+                          '3rtod52p' /* About */,
+                        ),
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
                               font: GoogleFonts.poppins(
                                 fontWeight: FontWeight.w600,
@@ -1573,7 +1386,9 @@ class _SalonDetailsWidgetState extends State<SalonDetailsWidget>
                       padding:
                           EdgeInsetsDirectional.fromSTEB(15.0, 30.0, 0.0, 0.0),
                       child: Text(
-                        'Opening times',
+                        FFLocalizations.of(context).getText(
+                          '5nnev4uh' /* Opening times */,
+                        ),
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
                               font: GoogleFonts.poppins(
                                 fontWeight: FontWeight.w600,
@@ -1702,7 +1517,10 @@ class _SalonDetailsWidgetState extends State<SalonDetailsWidget>
                                             );
                                           } else {
                                             return Text(
-                                              'Closed',
+                                              FFLocalizations.of(context)
+                                                  .getText(
+                                                'qf8bk3oz' /* Closed */,
+                                              ),
                                               style:
                                                   FlutterFlowTheme.of(context)
                                                       .bodyMedium
@@ -1749,7 +1567,9 @@ class _SalonDetailsWidgetState extends State<SalonDetailsWidget>
                       padding:
                           EdgeInsetsDirectional.fromSTEB(15.0, 30.0, 0.0, 15.0),
                       child: Text(
-                        'You Might Also Like',
+                        FFLocalizations.of(context).getText(
+                          '3i6ay7vb' /* You Might Also Like */,
+                        ),
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
                               font: GoogleFonts.poppins(
                                 fontWeight: FontWeight.w600,
@@ -1923,7 +1743,9 @@ class _SalonDetailsWidgetState extends State<SalonDetailsWidget>
                         FFAppState().CART = [];
                         safeSetState(() {});
                       },
-                      text: 'Book now',
+                      text: FFLocalizations.of(context).getText(
+                        '8d2zy3ao' /* Book now */,
+                      ),
                       options: FFButtonOptions(
                         width: 150.0,
                         height: 45.0,

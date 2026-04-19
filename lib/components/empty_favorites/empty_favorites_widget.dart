@@ -54,7 +54,9 @@ class _EmptyFavoritesWidgetState extends State<EmptyFavoritesWidget> {
             ),
           ),
           Text(
-            'No favorites',
+            FFLocalizations.of(context).getText(
+              '4z0h65b7' /* No favorites */,
+            ),
             textAlign: TextAlign.center,
             style: FlutterFlowTheme.of(context).bodyMedium.override(
                   font: GoogleFonts.poppins(
@@ -69,7 +71,9 @@ class _EmptyFavoritesWidgetState extends State<EmptyFavoritesWidget> {
                 ),
           ),
           Text(
-            'Your favorites list is empty. Let\'s fill it up!',
+            FFLocalizations.of(context).getText(
+              'wfcjsk3z' /* Your favorites list is empty. ... */,
+            ),
             textAlign: TextAlign.center,
             style: FlutterFlowTheme.of(context).bodyMedium.override(
                   font: GoogleFonts.poppins(
@@ -88,7 +92,9 @@ class _EmptyFavoritesWidgetState extends State<EmptyFavoritesWidget> {
             onPressed: () async {
               context.pushNamed(HomePageWidget.routeName);
             },
-            text: 'Start searching',
+            text: FFLocalizations.of(context).getText(
+              'b7zxuag9' /* Start searching */,
+            ),
             options: FFButtonOptions(
               height: 40.0,
               padding: EdgeInsetsDirectional.fromSTEB(35.0, 0.0, 35.0, 0.0),

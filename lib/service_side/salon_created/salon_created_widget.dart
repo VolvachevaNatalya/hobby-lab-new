@@ -146,7 +146,9 @@ class _SalonCreatedWidgetState extends State<SalonCreatedWidget>
                 ),
               ),
               Text(
-                'Your salon is now live!',
+                FFLocalizations.of(context).getText(
+                  'egvwuuto' /* Your salon is now live! */,
+                ),
                 textAlign: TextAlign.center,
                 style: FlutterFlowTheme.of(context).bodyMedium.override(
                       font: GoogleFonts.poppins(
@@ -172,7 +174,9 @@ class _SalonCreatedWidgetState extends State<SalonCreatedWidget>
                   child: Padding(
                     padding: EdgeInsets.all(10.0),
                     child: Text(
-                      'Clients can now discover your services and book appointments.',
+                      FFLocalizations.of(context).getText(
+                        'qb787ybg' /* Clients can now discover your ... */,
+                      ),
                       textAlign: TextAlign.center,
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             font: GoogleFonts.poppins(
@@ -205,7 +209,9 @@ class _SalonCreatedWidgetState extends State<SalonCreatedWidget>
                       onPressed: () async {
                         context.pushNamed(HostHomePageWidget.routeName);
                       },
-                      text: 'View my salon',
+                      text: FFLocalizations.of(context).getText(
+                        '548g0nzg' /* View my salon */,
+                      ),
                       icon: Icon(
                         FFIcons.kchevronRight,
                         size: 20.0,
@@ -253,7 +259,9 @@ class _SalonCreatedWidgetState extends State<SalonCreatedWidget>
                     onPressed: () async {
                       context.pushNamed(HostHomePageWidget.routeName);
                     },
-                    text: 'Go to dashboard',
+                    text: FFLocalizations.of(context).getText(
+                      '1tjdsrtp' /* Go to dashboard */,
+                    ),
                     options: FFButtonOptions(
                       width: double.infinity,
                       height: 50.0,

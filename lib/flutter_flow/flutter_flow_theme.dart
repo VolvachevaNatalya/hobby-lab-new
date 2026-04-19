@@ -72,6 +72,13 @@ abstract class FlutterFlowTheme {
   late Color openStatus;
   late Color background3;
   late Color background4;
+  late Color inkBlack;
+  late Color deepNavy;
+  late Color mediumSlateBlue;
+  late Color neonPink;
+  late Color raspberryPlum;
+  late Color midnightViolet;
+  late Color periwinkle;
 
   FFDesignTokens get designToken => FFDesignTokens(this);
 
@@ -161,9 +168,9 @@ class LightModeTheme extends FlutterFlowTheme {
   @Deprecated('Use tertiary instead')
   Color get tertiaryColor => tertiary;
 
-  late Color primary = const Color(0xFF9B2748);
+  late Color primary = const Color(0xFF17062D);
   late Color secondary = const Color(0x1F9B2748);
-  late Color tertiary = const Color(0xFFEE8B60);
+  late Color tertiary = const Color(0x89FF3071);
   late Color alternate = const Color(0xFFE0E3E7);
   late Color primaryText = const Color(0xFF14181B);
   late Color secondaryText = const Color(0xA9000000);
@@ -194,6 +201,13 @@ class LightModeTheme extends FlutterFlowTheme {
   late Color openStatus = const Color(0xFFE4F2F1);
   late Color background3 = const Color(0xFFFFFFFF);
   late Color background4 = const Color(0xFFF4F4F4);
+  late Color inkBlack = const Color(0xFF02021D);
+  late Color deepNavy = const Color(0xFF191948);
+  late Color mediumSlateBlue = const Color(0xFF7677F6);
+  late Color neonPink = const Color(0xFFFF2F70);
+  late Color raspberryPlum = const Color(0xFFA40A74);
+  late Color midnightViolet = const Color(0xFF330836);
+  late Color periwinkle = const Color(0xFFD2D4FC);
 }
 
 abstract class Typography {
@@ -397,6 +411,13 @@ class DarkModeTheme extends FlutterFlowTheme {
   late Color openStatus = const Color(0x95304040);
   late Color background3 = const Color(0xFF1F1F1F);
   late Color background4 = const Color(0xFF292929);
+  late Color inkBlack = const Color(0xFF02021D);
+  late Color deepNavy = const Color(0xFF191948);
+  late Color mediumSlateBlue = const Color(0xFF7677F6);
+  late Color neonPink = const Color(0xFFFF2F70);
+  late Color raspberryPlum = const Color(0xFFA40A74);
+  late Color midnightViolet = const Color(0xFF330836);
+  late Color periwinkle = const Color(0xFFD2D4FC);
 }
 
 class FFDesignTokens {

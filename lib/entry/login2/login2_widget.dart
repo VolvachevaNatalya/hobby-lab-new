@@ -1,4 +1,3 @@
-import '/auth/firebase_auth/auth_util.dart';
 import '/components/loading/loading_widget.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -29,12 +28,22 @@ class _Login2WidgetState extends State<Login2Widget> {
     super.initState();
     _model = createModel(context, () => Login2Model());
 
-    _model.emailTextController ??=
-        TextEditingController(text: 'example@domain.com');
+    _model.emailTextController ??= TextEditingController();
     _model.emailFocusNode ??= FocusNode();
 
-    _model.passwordTextController ??= TextEditingController(text: '12345678');
+    _model.passwordTextController ??= TextEditingController();
     _model.passwordFocusNode ??= FocusNode();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {
+          _model.emailTextController?.text =
+              FFLocalizations.of(context).getText(
+            '0e6aa31t' /* example@domain.com */,
+          );
+          _model.passwordTextController?.text =
+              FFLocalizations.of(context).getText(
+            'fmrb8lc8' /* 12345678 */,
+          );
+        }));
   }
 
   @override
@@ -65,7 +74,9 @@ class _Login2WidgetState extends State<Login2Widget> {
                 Align(
                   alignment: AlignmentDirectional(0.0, 0.0),
                   child: Text(
-                    'Welcome Back!',
+                    FFLocalizations.of(context).getText(
+                      'g3wjl27e' /* Welcome Back! */,
+                    ),
                     textAlign: TextAlign.center,
                     style: FlutterFlowTheme.of(context).bodyMedium.override(
                           font: GoogleFonts.poppins(
@@ -88,7 +99,9 @@ class _Login2WidgetState extends State<Login2Widget> {
                     padding:
                         EdgeInsetsDirectional.fromSTEB(0.0, 10.0, 0.0, 30.0),
                     child: Text(
-                      'Login to continue',
+                      FFLocalizations.of(context).getText(
+                        'ik06yikz' /* Login to continue */,
+                      ),
                       textAlign: TextAlign.center,
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             font: GoogleFonts.poppins(
@@ -113,7 +126,9 @@ class _Login2WidgetState extends State<Login2Widget> {
                     padding:
                         EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 10.0),
                     child: Text(
-                      'Email',
+                      FFLocalizations.of(context).getText(
+                        'tlwvdt04' /* Email */,
+                      ),
                       textAlign: TextAlign.center,
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             font: GoogleFonts.poppins(
@@ -159,7 +174,9 @@ class _Login2WidgetState extends State<Login2Widget> {
                                     .labelMedium
                                     .fontStyle,
                               ),
-                      hintText: 'TextField',
+                      hintText: FFLocalizations.of(context).getText(
+                        'h2990b5i' /* TextField */,
+                      ),
                       hintStyle:
                           FlutterFlowTheme.of(context).labelMedium.override(
                                 font: GoogleFonts.poppins(
@@ -236,7 +253,9 @@ class _Login2WidgetState extends State<Login2Widget> {
                     padding:
                         EdgeInsetsDirectional.fromSTEB(0.0, 15.0, 0.0, 10.0),
                     child: Text(
-                      'Password',
+                      FFLocalizations.of(context).getText(
+                        'jhk63iwe' /* Password */,
+                      ),
                       textAlign: TextAlign.center,
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             font: GoogleFonts.poppins(
@@ -395,27 +414,10 @@ class _Login2WidgetState extends State<Login2Widget> {
                             milliseconds: 2000,
                           ),
                         );
-                        GoRouter.of(context).prepareAuthEvent();
-
-                        final user = await authManager.signInWithEmail(
-                          context,
-                          _model.emailTextController.text,
-                          _model.passwordTextController.text,
-                        );
-                        if (user == null) {
-                          return;
-                        }
-
-                        if (valueOrDefault(currentUserDocument?.role, '') ==
-                            'Seller') {
-                          context.pushNamedAuth(
-                              HostHomePageWidget.routeName, context.mounted);
-                        } else {
-                          context.pushNamedAuth(
-                              HomePageWidget.routeName, context.mounted);
-                        }
                       },
-                      text: 'Login',
+                      text: FFLocalizations.of(context).getText(
+                        '5mzlb3tv' /* Login */,
+                      ),
                       options: FFButtonOptions(
                         width: double.infinity,
                         height: 45.0,
@@ -454,7 +456,9 @@ class _Login2WidgetState extends State<Login2Widget> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        'Don\'t have an account?',
+                        FFLocalizations.of(context).getText(
+                          '86qlddtu' /* Don't have an account? */,
+                        ),
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
                               font: GoogleFonts.poppins(
                                 fontWeight: FlutterFlowTheme.of(context)
@@ -485,7 +489,9 @@ class _Login2WidgetState extends State<Login2Widget> {
                             context.pushNamed(RegisterWidget.routeName);
                           },
                           child: Text(
-                            'Sign up',
+                            FFLocalizations.of(context).getText(
+                              '9injcgpl' /* Sign up */,
+                            ),
                             style: FlutterFlowTheme.of(context)
                                 .bodyMedium
                                 .override(
@@ -527,7 +533,9 @@ class _Login2WidgetState extends State<Login2Widget> {
                         ),
                       ),
                       Text(
-                        'or',
+                        FFLocalizations.of(context).getText(
+                          '6v10h04i' /* or */,
+                        ),
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
                               font: GoogleFonts.poppins(
                                 fontWeight: FlutterFlowTheme.of(context)
@@ -586,7 +594,9 @@ class _Login2WidgetState extends State<Login2Widget> {
                             ),
                           ),
                           Text(
-                            'Sign in with Apple',
+                            FFLocalizations.of(context).getText(
+                              '819pff64' /* Sign in with Apple */,
+                            ),
                             style: FlutterFlowTheme.of(context)
                                 .bodyMedium
                                 .override(
@@ -637,7 +647,9 @@ class _Login2WidgetState extends State<Login2Widget> {
                             ),
                           ),
                           Text(
-                            'Continue with Google',
+                            FFLocalizations.of(context).getText(
+                              'yhia4yxk' /* Continue with Google */,
+                            ),
                             style: FlutterFlowTheme.of(context)
                                 .bodyMedium
                                 .override(
@@ -688,7 +700,9 @@ class _Login2WidgetState extends State<Login2Widget> {
                             ),
                           ),
                           Text(
-                            'Continue with Facebook',
+                            FFLocalizations.of(context).getText(
+                              'v9zklp96' /* Continue with Facebook */,
+                            ),
                             style: FlutterFlowTheme.of(context)
                                 .bodyMedium
                                 .override(

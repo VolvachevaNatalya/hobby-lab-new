@@ -85,7 +85,9 @@ class _StepsWidgetState extends State<StepsWidget> {
                             mainAxisSize: MainAxisSize.max,
                             children: [
                               Text(
-                                'Book Beauty Services Instantly',
+                                FFLocalizations.of(context).getText(
+                                  'xq84s1ja' /* Book Beauty Services Instantly */,
+                                ),
                                 textAlign: TextAlign.center,
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
@@ -108,7 +110,9 @@ class _StepsWidgetState extends State<StepsWidget> {
                                 padding: EdgeInsetsDirectional.fromSTEB(
                                     0.0, 15.0, 0.0, 0.0),
                                 child: Text(
-                                  'Find top-rated salons and beauty experts near you — anytime, anywhere.',
+                                  FFLocalizations.of(context).getText(
+                                    'sgbzkfft' /* Find top-rated salons and beau... */,
+                                  ),
                                   textAlign: TextAlign.center,
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
@@ -155,7 +159,9 @@ class _StepsWidgetState extends State<StepsWidget> {
                             mainAxisSize: MainAxisSize.max,
                             children: [
                               Text(
-                                'Your Beauty, Your Schedule',
+                                FFLocalizations.of(context).getText(
+                                  '9d4s1mbp' /* Your Beauty, Your Schedule */,
+                                ),
                                 textAlign: TextAlign.center,
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
@@ -178,7 +184,9 @@ class _StepsWidgetState extends State<StepsWidget> {
                                 padding: EdgeInsetsDirectional.fromSTEB(
                                     0.0, 15.0, 0.0, 0.0),
                                 child: Text(
-                                  'Choose your time and place. At-home or in-salon — it’s your call.',
+                                  FFLocalizations.of(context).getText(
+                                    'zifz9kfi' /* Choose your time and place. At... */,
+                                  ),
                                   textAlign: TextAlign.center,
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
@@ -225,7 +233,9 @@ class _StepsWidgetState extends State<StepsWidget> {
                             mainAxisSize: MainAxisSize.max,
                             children: [
                               Text(
-                                'Verified Beauty Professionals',
+                                FFLocalizations.of(context).getText(
+                                  'oak1ofz9' /* Verified Beauty Professionals */,
+                                ),
                                 textAlign: TextAlign.center,
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
@@ -248,7 +258,9 @@ class _StepsWidgetState extends State<StepsWidget> {
                                 padding: EdgeInsetsDirectional.fromSTEB(
                                     0.0, 15.0, 0.0, 0.0),
                                 child: Text(
-                                  'Only the best — vetted, reviewed, and trusted by thousands of women.',
+                                  FFLocalizations.of(context).getText(
+                                    'e2akizww' /* Only the best — vetted, review... */,
+                                  ),
                                   textAlign: TextAlign.center,
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
@@ -295,7 +307,9 @@ class _StepsWidgetState extends State<StepsWidget> {
                             mainAxisSize: MainAxisSize.max,
                             children: [
                               Text(
-                                'Become a Beauty Pro in One Tap',
+                                FFLocalizations.of(context).getText(
+                                  'y1501oc4' /* Become a Beauty Pro in One Tap */,
+                                ),
                                 textAlign: TextAlign.center,
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
@@ -318,7 +332,9 @@ class _StepsWidgetState extends State<StepsWidget> {
                                 padding: EdgeInsetsDirectional.fromSTEB(
                                     0.0, 15.0, 0.0, 0.0),
                                 child: Text(
-                                  'Offer your own services and grow your beauty business — right from your profile.',
+                                  FFLocalizations.of(context).getText(
+                                    'w0tg67v4' /* Offer your own services and gr... */,
+                                  ),
                                   textAlign: TextAlign.center,
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
@@ -365,7 +381,9 @@ class _StepsWidgetState extends State<StepsWidget> {
                       );
                     },
                     child: Text(
-                      'Skip',
+                      FFLocalizations.of(context).getText(
+                        'oj5rm74l' /* Skip */,
+                      ),
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             font: GoogleFonts.poppins(
                               fontWeight: FontWeight.w600,

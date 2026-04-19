@@ -65,7 +65,9 @@ class _NotificationsWidgetState extends State<NotificationsWidget> {
             ),
           ),
           title: Text(
-            'Notifications',
+            FFLocalizations.of(context).getText(
+              'axfkstx1' /* Notifications */,
+            ),
             style: FlutterFlowTheme.of(context).bodyMedium.override(
                   font: GoogleFonts.poppins(
                     fontWeight: FontWeight.w600,
@@ -158,7 +160,9 @@ class _NotificationsWidgetState extends State<NotificationsWidget> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        'Upcoming Appointment',
+                                        FFLocalizations.of(context).getText(
+                                          'rauub21g' /* Upcoming Appointment */,
+                                        ),
                                         style: FlutterFlowTheme.of(context)
                                             .titleMedium
                                             .override(
@@ -188,7 +192,9 @@ class _NotificationsWidgetState extends State<NotificationsWidget> {
                                         padding: EdgeInsetsDirectional.fromSTEB(
                                             0.0, 5.0, 0.0, 0.0),
                                         child: Text(
-                                          '1 June  |  09:00 AM',
+                                          FFLocalizations.of(context).getText(
+                                            'upih7xiw' /* 1 June  |  09:00 AM */,
+                                          ),
                                           style: FlutterFlowTheme.of(context)
                                               .labelMedium
                                               .override(
@@ -241,7 +247,9 @@ class _NotificationsWidgetState extends State<NotificationsWidget> {
                             padding: EdgeInsetsDirectional.fromSTEB(
                                 0.0, 15.0, 0.0, 0.0),
                             child: Text(
-                              'You have an appointment at Salon Brooklyn  today at 3:00 PM. Be ready to glow!',
+                              FFLocalizations.of(context).getText(
+                                'je55cydo' /* You have an appointment at Sal... */,
+                              ),
                               style: FlutterFlowTheme.of(context)
                                   .labelMedium
                                   .override(
@@ -314,7 +322,9 @@ class _NotificationsWidgetState extends State<NotificationsWidget> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        'Flash Deal Just for You',
+                                        FFLocalizations.of(context).getText(
+                                          '4ubzd8rs' /* Flash Deal Just for You */,
+                                        ),
                                         style: FlutterFlowTheme.of(context)
                                             .titleMedium
                                             .override(
@@ -344,7 +354,9 @@ class _NotificationsWidgetState extends State<NotificationsWidget> {
                                         padding: EdgeInsetsDirectional.fromSTEB(
                                             0.0, 5.0, 0.0, 0.0),
                                         child: Text(
-                                          'Today  |  11:25 AM',
+                                          FFLocalizations.of(context).getText(
+                                            'vxns9v2j' /* Today  |  11:25 AM */,
+                                          ),
                                           style: FlutterFlowTheme.of(context)
                                               .labelMedium
                                               .override(
@@ -386,7 +398,9 @@ class _NotificationsWidgetState extends State<NotificationsWidget> {
                             padding: EdgeInsetsDirectional.fromSTEB(
                                 0.0, 15.0, 0.0, 0.0),
                             child: Text(
-                              'Only today: 20% off on manicures at Nail Bliss. Limited slots, book now!',
+                              FFLocalizations.of(context).getText(
+                                '6sfn4u77' /* Only today: 20% off on manicur... */,
+                              ),
                               style: FlutterFlowTheme.of(context)
                                   .labelMedium
                                   .override(
@@ -459,7 +473,9 @@ class _NotificationsWidgetState extends State<NotificationsWidget> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        'New Message from Salon',
+                                        FFLocalizations.of(context).getText(
+                                          'pfm0k5me' /* New Message from Salon */,
+                                        ),
                                         style: FlutterFlowTheme.of(context)
                                             .titleMedium
                                             .override(
@@ -489,7 +505,9 @@ class _NotificationsWidgetState extends State<NotificationsWidget> {
                                         padding: EdgeInsetsDirectional.fromSTEB(
                                             0.0, 5.0, 0.0, 0.0),
                                         child: Text(
-                                          '28 March  |  15:48 PM',
+                                          FFLocalizations.of(context).getText(
+                                            '8ni2hfln' /* 28 March  |  15:48 PM */,
+                                          ),
                                           style: FlutterFlowTheme.of(context)
                                               .labelMedium
                                               .override(
@@ -531,7 +549,9 @@ class _NotificationsWidgetState extends State<NotificationsWidget> {
                             padding: EdgeInsetsDirectional.fromSTEB(
                                 0.0, 15.0, 0.0, 0.0),
                             child: Text(
-                              'Beauty salon replied to your question. Open chat to check their message.',
+                              FFLocalizations.of(context).getText(
+                                '6k15sfvi' /* Beauty salon replied to your q... */,
+                              ),
                               style: FlutterFlowTheme.of(context)
                                   .labelMedium
                                   .override(
@@ -604,7 +624,9 @@ class _NotificationsWidgetState extends State<NotificationsWidget> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        'Booking Confirmed!',
+                                        FFLocalizations.of(context).getText(
+                                          '3lbwtq7c' /* Booking Confirmed! */,
+                                        ),
                                         style: FlutterFlowTheme.of(context)
                                             .titleMedium
                                             .override(
@@ -634,7 +656,9 @@ class _NotificationsWidgetState extends State<NotificationsWidget> {
                                         padding: EdgeInsetsDirectional.fromSTEB(
                                             0.0, 5.0, 0.0, 0.0),
                                         child: Text(
-                                          '2 March  |  14:41 PM',
+                                          FFLocalizations.of(context).getText(
+                                            'gvsp0gsw' /* 2 March  |  14:41 PM */,
+                                          ),
                                           style: FlutterFlowTheme.of(context)
                                               .labelMedium
                                               .override(
@@ -676,7 +700,9 @@ class _NotificationsWidgetState extends State<NotificationsWidget> {
                             padding: EdgeInsetsDirectional.fromSTEB(
                                 0.0, 15.0, 0.0, 0.0),
                             child: Text(
-                              'You’re all set! Your appointment with Anna at Luxe Studio is confirmed!',
+                              FFLocalizations.of(context).getText(
+                                '2kmpwsj8' /* You’re all set! Your appointme... */,
+                              ),
                               style: FlutterFlowTheme.of(context)
                                   .labelMedium
                                   .override(

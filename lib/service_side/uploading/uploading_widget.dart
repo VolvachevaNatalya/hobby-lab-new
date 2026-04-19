@@ -62,7 +62,9 @@ class _UploadingWidgetState extends State<UploadingWidget> {
               Padding(
                 padding: EdgeInsetsDirectional.fromSTEB(0.0, 10.0, 0.0, 0.0),
                 child: Text(
-                  'Uploading image...',
+                  FFLocalizations.of(context).getText(
+                    'afhyx6d1' /* Uploading image... */,
+                  ),
                   style: FlutterFlowTheme.of(context).bodyMedium.override(
                         font: GoogleFonts.poppins(
                           fontWeight: FontWeight.w500,

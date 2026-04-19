@@ -63,7 +63,9 @@ class _PublishingLoadingWidgetState extends State<PublishingLoadingWidget> {
               Padding(
                 padding: EdgeInsetsDirectional.fromSTEB(0.0, 10.0, 0.0, 0.0),
                 child: Text(
-                  'Publishing...',
+                  FFLocalizations.of(context).getText(
+                    'j6e9qpd3' /* Publishing... */,
+                  ),
                   style: FlutterFlowTheme.of(context).bodyMedium.override(
                         font: GoogleFonts.poppins(
                           fontWeight: FontWeight.w600,

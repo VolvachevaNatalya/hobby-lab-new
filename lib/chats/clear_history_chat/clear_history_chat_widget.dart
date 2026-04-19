@@ -1,8 +1,6 @@
-import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'clear_history_chat_model.dart';
@@ -14,7 +12,7 @@ class ClearHistoryChatWidget extends StatefulWidget {
     required this.chatData,
   });
 
-  final ChatsRecord? chatData;
+  final dynamic chatData;
 
   @override
   State<ClearHistoryChatWidget> createState() => _ClearHistoryChatWidgetState();
@@ -59,7 +57,9 @@ class _ClearHistoryChatWidgetState extends State<ClearHistoryChatWidget> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Clear all messages in this chat?',
+                FFLocalizations.of(context).getText(
+                  '70lvb238' /* Clear all messages in this cha... */,
+                ),
                 style: FlutterFlowTheme.of(context).bodyMedium.override(
                       font: GoogleFonts.poppins(
                         fontWeight: FontWeight.w600,
@@ -75,7 +75,9 @@ class _ClearHistoryChatWidgetState extends State<ClearHistoryChatWidget> {
                     ),
               ),
               Text(
-                'This will remove all conversation history.',
+                FFLocalizations.of(context).getText(
+                  'p56rm9tb' /* This will remove all conversat... */,
+                ),
                 style: FlutterFlowTheme.of(context).bodyMedium.override(
                       font: GoogleFonts.poppins(
                         fontWeight: FontWeight.w500,
@@ -102,7 +104,9 @@ class _ClearHistoryChatWidgetState extends State<ClearHistoryChatWidget> {
                         onPressed: () async {
                           Navigator.pop(context);
                         },
-                        text: 'Cancel',
+                        text: FFLocalizations.of(context).getText(
+                          'yajdgidt' /* Cancel */,
+                        ),
                         options: FFButtonOptions(
                           width: 120.0,
                           height: 45.0,
@@ -138,27 +142,10 @@ class _ClearHistoryChatWidgetState extends State<ClearHistoryChatWidget> {
                         onPressed: () async {
                           Navigator.pop(context);
                           context.safePop();
-                          _model.countOfMessages =
-                              await queryMessagesRecordCount(
-                            parent: widget.chatData?.reference,
-                          );
-
-                          await widget.chatData!.reference
-                              .update(createChatsRecordData(
-                            lastMessage: '',
-                          ));
-                          while (_model.countOfMessages! > 0) {
-                            _model.messageOfChat =
-                                await queryMessagesRecordOnce(
-                              parent: widget.chatData?.reference,
-                              singleRecord: true,
-                            ).then((s) => s.firstOrNull);
-                            await _model.messageOfChat!.reference.delete();
-                          }
-
-                          safeSetState(() {});
                         },
-                        text: 'Clear',
+                        text: FFLocalizations.of(context).getText(
+                          'of812okd' /* Clear */,
+                        ),
                         options: FFButtonOptions(
                           width: 120.0,
                           height: 45.0,

@@ -6,17 +6,16 @@ import 'package:flutter/material.dart';
 class HostServicesModel extends FlutterFlowModel<HostServicesWidget> {
   ///  State fields for stateful widgets in this page.
 
-  // Models for HostServiceCard dynamic component.
-  late FlutterFlowDynamicModels<HostServiceCardModel> hostServiceCardModels;
+  // Model for HostServiceCard component.
+  late HostServiceCardModel hostServiceCardModel;
 
   @override
   void initState(BuildContext context) {
-    hostServiceCardModels =
-        FlutterFlowDynamicModels(() => HostServiceCardModel());
+    hostServiceCardModel = createModel(context, () => HostServiceCardModel());
   }
 
   @override
   void dispose() {
-    hostServiceCardModels.dispose();
+    hostServiceCardModel.dispose();
   }
 }

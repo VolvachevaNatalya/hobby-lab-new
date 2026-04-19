@@ -1,4 +1,3 @@
-import '/backend/firebase_storage/storage.dart';
 import '/backend/schema/structs/index.dart';
 import '/components/salon_type_select/salon_type_select_widget.dart';
 import '/components/work_hours_from/work_hours_from_widget.dart';
@@ -7,13 +6,11 @@ import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import '/flutter_flow/upload_data.dart';
 import '/service_side/add_new_member/add_new_member_widget.dart';
 import '/service_side/add_services/add_services_widget.dart';
 import '/service_side/added_service_card/added_service_card_widget.dart';
 import '/service_side/added_team_card/added_team_card_widget.dart';
 import '/service_side/publish/publish_widget.dart';
-import '/service_side/select_positions/select_positions_widget.dart';
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -49,9 +46,6 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
 
     _model.salonAddressTextController ??= TextEditingController();
     _model.salonAddressFocusNode ??= FocusNode();
-
-    _model.nameTextController ??= TextEditingController();
-    _model.nameFocusNode ??= FocusNode();
   }
 
   @override
@@ -127,7 +121,9 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
                     mainAxisSize: MainAxisSize.max,
                     children: [
                       Text(
-                        'Salon details',
+                        FFLocalizations.of(context).getText(
+                          'mcmks8a3' /* Salon details */,
+                        ),
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
                               font: GoogleFonts.poppins(
                                 fontWeight: FontWeight.w600,
@@ -259,7 +255,9 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'Tell us about your salon',
+                                    FFLocalizations.of(context).getText(
+                                      '4q5y0q1r' /* Tell us about your salon */,
+                                    ),
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
@@ -283,7 +281,9 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
                                     padding: EdgeInsetsDirectional.fromSTEB(
                                         0.0, 0.0, 0.0, 30.0),
                                     child: Text(
-                                      'Start by providing your salon’s name and the type of beauty services you offer.',
+                                      FFLocalizations.of(context).getText(
+                                        'm9fzgzxh' /* Start by providing your salon’... */,
+                                      ),
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
@@ -308,7 +308,9 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
                                     ),
                                   ),
                                   Text(
-                                    'Salon name',
+                                    FFLocalizations.of(context).getText(
+                                      'm2srfl1c' /* Salon name */,
+                                    ),
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
@@ -373,7 +375,10 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
                                                       .labelMedium
                                                       .fontStyle,
                                             ),
-                                        hintText: 'Enter salon\'s name',
+                                        hintText:
+                                            FFLocalizations.of(context).getText(
+                                          '5f8mzywf' /* Enter salon's name */,
+                                        ),
                                         hintStyle: FlutterFlowTheme.of(context)
                                             .labelMedium
                                             .override(
@@ -474,7 +479,9 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
                                     padding: EdgeInsetsDirectional.fromSTEB(
                                         0.0, 10.0, 0.0, 0.0),
                                     child: Text(
-                                      'Salon Type',
+                                      FFLocalizations.of(context).getText(
+                                        'p8l9znvr' /* Salon Type */,
+                                      ),
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
@@ -602,7 +609,9 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
                                     padding: EdgeInsetsDirectional.fromSTEB(
                                         0.0, 10.0, 0.0, 0.0),
                                     child: Text(
-                                      'About salon',
+                                      FFLocalizations.of(context).getText(
+                                        'eex28wdy' /* About salon */,
+                                      ),
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
@@ -670,7 +679,10 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
                                                       .labelMedium
                                                       .fontStyle,
                                             ),
-                                        hintText: 'Short description',
+                                        hintText:
+                                            FFLocalizations.of(context).getText(
+                                          'qnre5hhd' /* Short description */,
+                                        ),
                                         hintStyle: FlutterFlowTheme.of(context)
                                             .labelMedium
                                             .override(
@@ -788,7 +800,9 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'Add location & showcase your space',
+                                    FFLocalizations.of(context).getText(
+                                      'l2v2u979' /* Add location & showcase your s... */,
+                                    ),
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
@@ -812,7 +826,9 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
                                     padding: EdgeInsetsDirectional.fromSTEB(
                                         0.0, 0.0, 0.0, 20.0),
                                     child: Text(
-                                      'Help clients find you and see your beautiful space with a few photos.',
+                                      FFLocalizations.of(context).getText(
+                                        '3pcds96p' /* Help clients find you and see ... */,
+                                      ),
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
@@ -837,7 +853,9 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
                                     ),
                                   ),
                                   Text(
-                                    'City & Street Address',
+                                    FFLocalizations.of(context).getText(
+                                      'md12xn66' /* City & Street Address */,
+                                    ),
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
@@ -902,7 +920,10 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
                                                       .labelMedium
                                                       .fontStyle,
                                             ),
-                                        hintText: 'New york street 22...',
+                                        hintText:
+                                            FFLocalizations.of(context).getText(
+                                          'q4ivv8lf' /* New york street 22... */,
+                                        ),
                                         hintStyle: FlutterFlowTheme.of(context)
                                             .labelMedium
                                             .override(
@@ -1003,7 +1024,9 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
                                     padding: EdgeInsetsDirectional.fromSTEB(
                                         0.0, 20.0, 0.0, 10.0),
                                     child: Text(
-                                      'Add photos',
+                                      FFLocalizations.of(context).getText(
+                                        'dfuij0ht' /* Add photos */,
+                                      ),
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
@@ -1026,233 +1049,135 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
                                   ),
                                   Builder(
                                     builder: (context) {
-                                      if ((_model.uploadedFileUrls_uploadDataGam
-                                              .isNotEmpty) ==
-                                          false) {
-                                        return InkWell(
-                                          splashColor: Colors.transparent,
-                                          focusColor: Colors.transparent,
-                                          hoverColor: Colors.transparent,
-                                          highlightColor: Colors.transparent,
-                                          onTap: () async {
-                                            final selectedMedia =
-                                                await selectMedia(
-                                              imageQuality: 100,
-                                              mediaSource:
-                                                  MediaSource.photoGallery,
-                                              multiImage: true,
-                                            );
-                                            if (selectedMedia != null &&
-                                                selectedMedia.every((m) =>
-                                                    validateFileFormat(
-                                                        m.storagePath,
-                                                        context))) {
-                                              safeSetState(() => _model
-                                                      .isDataUploading_uploadDataGam =
-                                                  true);
-                                              var selectedUploadedFiles =
-                                                  <FFUploadedFile>[];
-
-                                              var downloadUrls = <String>[];
-                                              try {
-                                                selectedUploadedFiles =
-                                                    selectedMedia
-                                                        .map((m) =>
-                                                            FFUploadedFile(
-                                                              name: m
-                                                                  .storagePath
-                                                                  .split('/')
-                                                                  .last,
-                                                              bytes: m.bytes,
-                                                              height: m
-                                                                  .dimensions
-                                                                  ?.height,
-                                                              width: m
-                                                                  .dimensions
-                                                                  ?.width,
-                                                              blurHash:
-                                                                  m.blurHash,
-                                                              originalFilename:
-                                                                  m.originalFilename,
-                                                            ))
-                                                        .toList();
-
-                                                downloadUrls =
-                                                    (await Future.wait(
-                                                  selectedMedia.map(
-                                                    (m) async =>
-                                                        await uploadData(
-                                                            m.storagePath,
-                                                            m.bytes),
-                                                  ),
-                                                ))
-                                                        .where((u) => u != null)
-                                                        .map((u) => u!)
-                                                        .toList();
-                                              } finally {
-                                                _model.isDataUploading_uploadDataGam =
-                                                    false;
-                                              }
-                                              if (selectedUploadedFiles
-                                                          .length ==
-                                                      selectedMedia.length &&
-                                                  downloadUrls.length ==
-                                                      selectedMedia.length) {
-                                                safeSetState(() {
-                                                  _model.uploadedLocalFiles_uploadDataGam =
-                                                      selectedUploadedFiles;
-                                                  _model.uploadedFileUrls_uploadDataGam =
-                                                      downloadUrls;
-                                                });
-                                              } else {
-                                                safeSetState(() {});
-                                                return;
-                                              }
-                                            }
-
-                                            FFAppState().uploadedImagesSalon =
-                                                _model
-                                                    .uploadedFileUrls_uploadDataGam
-                                                    .toList()
-                                                    .cast<String>();
-                                            safeSetState(() {});
-                                          },
-                                          child: GridView(
-                                            padding: EdgeInsets.zero,
-                                            gridDelegate:
-                                                SliverGridDelegateWithFixedCrossAxisCount(
-                                              crossAxisCount: 3,
-                                              crossAxisSpacing: 10.0,
-                                              mainAxisSpacing: 10.0,
-                                              childAspectRatio: 1.0,
-                                            ),
-                                            primary: false,
-                                            shrinkWrap: true,
-                                            scrollDirection: Axis.vertical,
-                                            children: [
-                                              Container(
-                                                width: 100.0,
-                                                height: 100.0,
-                                                decoration: BoxDecoration(
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .secondaryBackground,
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          8.0),
-                                                ),
-                                                child: Icon(
-                                                  FFIcons.kcamera01,
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .secondaryText,
-                                                  size: 26.0,
-                                                ),
-                                              ),
-                                              Container(
-                                                width: 100.0,
-                                                height: 100.0,
-                                                decoration: BoxDecoration(
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .secondaryBackground,
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          8.0),
-                                                ),
-                                                child: Icon(
-                                                  FFIcons.kcamera01,
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .secondaryText,
-                                                  size: 26.0,
-                                                ),
-                                              ),
-                                              Container(
-                                                width: 100.0,
-                                                height: 100.0,
-                                                decoration: BoxDecoration(
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .secondaryBackground,
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          8.0),
-                                                ),
-                                                child: Icon(
-                                                  FFIcons.kcamera01,
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .secondaryText,
-                                                  size: 26.0,
-                                                ),
-                                              ),
-                                              Container(
-                                                width: 100.0,
-                                                height: 100.0,
-                                                decoration: BoxDecoration(
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .secondaryBackground,
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          8.0),
-                                                ),
-                                                child: Icon(
-                                                  FFIcons.kcamera01,
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .secondaryText,
-                                                  size: 26.0,
-                                                ),
-                                              ),
-                                              Container(
-                                                width: 100.0,
-                                                height: 100.0,
-                                                decoration: BoxDecoration(
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .secondaryBackground,
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          8.0),
-                                                ),
-                                                child: Icon(
-                                                  FFIcons.kcamera01,
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .secondaryText,
-                                                  size: 26.0,
-                                                ),
-                                              ),
-                                              Container(
-                                                width: 100.0,
-                                                height: 100.0,
-                                                decoration: BoxDecoration(
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .secondaryBackground,
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          8.0),
-                                                ),
-                                                child: Icon(
-                                                  FFIcons.kplus,
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .primary,
-                                                  size: 26.0,
-                                                ),
-                                              ),
-                                            ],
+                                      if ((_model..isNotEmpty) == false) {
+                                        return GridView(
+                                          padding: EdgeInsets.zero,
+                                          gridDelegate:
+                                              SliverGridDelegateWithFixedCrossAxisCount(
+                                            crossAxisCount: 3,
+                                            crossAxisSpacing: 10.0,
+                                            mainAxisSpacing: 10.0,
+                                            childAspectRatio: 1.0,
                                           ),
+                                          primary: false,
+                                          shrinkWrap: true,
+                                          scrollDirection: Axis.vertical,
+                                          children: [
+                                            Container(
+                                              width: 100.0,
+                                              height: 100.0,
+                                              decoration: BoxDecoration(
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .secondaryBackground,
+                                                borderRadius:
+                                                    BorderRadius.circular(8.0),
+                                              ),
+                                              child: Icon(
+                                                FFIcons.kcamera01,
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .secondaryText,
+                                                size: 26.0,
+                                              ),
+                                            ),
+                                            Container(
+                                              width: 100.0,
+                                              height: 100.0,
+                                              decoration: BoxDecoration(
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .secondaryBackground,
+                                                borderRadius:
+                                                    BorderRadius.circular(8.0),
+                                              ),
+                                              child: Icon(
+                                                FFIcons.kcamera01,
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .secondaryText,
+                                                size: 26.0,
+                                              ),
+                                            ),
+                                            Container(
+                                              width: 100.0,
+                                              height: 100.0,
+                                              decoration: BoxDecoration(
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .secondaryBackground,
+                                                borderRadius:
+                                                    BorderRadius.circular(8.0),
+                                              ),
+                                              child: Icon(
+                                                FFIcons.kcamera01,
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .secondaryText,
+                                                size: 26.0,
+                                              ),
+                                            ),
+                                            Container(
+                                              width: 100.0,
+                                              height: 100.0,
+                                              decoration: BoxDecoration(
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .secondaryBackground,
+                                                borderRadius:
+                                                    BorderRadius.circular(8.0),
+                                              ),
+                                              child: Icon(
+                                                FFIcons.kcamera01,
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .secondaryText,
+                                                size: 26.0,
+                                              ),
+                                            ),
+                                            Container(
+                                              width: 100.0,
+                                              height: 100.0,
+                                              decoration: BoxDecoration(
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .secondaryBackground,
+                                                borderRadius:
+                                                    BorderRadius.circular(8.0),
+                                              ),
+                                              child: Icon(
+                                                FFIcons.kcamera01,
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .secondaryText,
+                                                size: 26.0,
+                                              ),
+                                            ),
+                                            Container(
+                                              width: 100.0,
+                                              height: 100.0,
+                                              decoration: BoxDecoration(
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .secondaryBackground,
+                                                borderRadius:
+                                                    BorderRadius.circular(8.0),
+                                              ),
+                                              child: Icon(
+                                                FFIcons.kplus,
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .primary,
+                                                size: 26.0,
+                                              ),
+                                            ),
+                                          ],
                                         );
                                       } else {
                                         return Builder(
                                           builder: (context) {
                                             final uploadedImages = _model
-                                                .uploadedFileUrls_uploadDataGam
-                                                .toList();
+                                              ..toList();
 
                                             return GridView.builder(
                                               padding: EdgeInsets.zero,
@@ -1282,7 +1207,7 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
                                                           BorderRadius.circular(
                                                               8.0),
                                                       child: Image.network(
-                                                        uploadedImagesItem,
+                                                        uploadedImages,
                                                         width:
                                                             MediaQuery.sizeOf(
                                                                         context)
@@ -1300,50 +1225,30 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
                                                                   5.0,
                                                                   5.0,
                                                                   0.0),
-                                                      child: InkWell(
-                                                        splashColor:
-                                                            Colors.transparent,
-                                                        focusColor:
-                                                            Colors.transparent,
-                                                        hoverColor:
-                                                            Colors.transparent,
-                                                        highlightColor:
-                                                            Colors.transparent,
-                                                        onTap: () async {
-                                                          safeSetState(() {
-                                                            _model.isDataUploading_uploadDataGam =
-                                                                false;
-                                                            _model.uploadedLocalFiles_uploadDataGam =
-                                                                [];
-                                                            _model.uploadedFileUrls_uploadDataGam =
-                                                                [];
-                                                          });
-                                                        },
-                                                        child: Container(
-                                                          width: 25.0,
-                                                          height: 25.0,
-                                                          decoration:
-                                                              BoxDecoration(
-                                                            color: Color(
-                                                                0x81000000),
-                                                            borderRadius:
-                                                                BorderRadius
-                                                                    .circular(
-                                                                        50.0),
-                                                            border: Border.all(
-                                                              color: FlutterFlowTheme
-                                                                      .of(context)
-                                                                  .info,
-                                                              width: 1.0,
-                                                            ),
-                                                          ),
-                                                          child: Icon(
-                                                            FFIcons.kxClose,
+                                                      child: Container(
+                                                        width: 25.0,
+                                                        height: 25.0,
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          color:
+                                                              Color(0x81000000),
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(
+                                                                      50.0),
+                                                          border: Border.all(
                                                             color: FlutterFlowTheme
                                                                     .of(context)
                                                                 .info,
-                                                            size: 15.0,
+                                                            width: 1.0,
                                                           ),
+                                                        ),
+                                                        child: Icon(
+                                                          FFIcons.kxClose,
+                                                          color: FlutterFlowTheme
+                                                                  .of(context)
+                                                              .info,
+                                                          size: 15.0,
                                                         ),
                                                       ),
                                                     ),
@@ -1376,7 +1281,9 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'Set your availability',
+                                    FFLocalizations.of(context).getText(
+                                      'jdw2vzwn' /* Set your availability */,
+                                    ),
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
@@ -1400,7 +1307,9 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
                                     padding: EdgeInsetsDirectional.fromSTEB(
                                         0.0, 0.0, 0.0, 30.0),
                                     child: Text(
-                                      ' Let clients know when you’re open by setting weekly hours.',
+                                      FFLocalizations.of(context).getText(
+                                        'cgajdz12' /*  Let clients know when you’re ... */,
+                                      ),
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
@@ -1506,7 +1415,11 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
                                                                         10.0,
                                                                         0.0),
                                                             child: Text(
-                                                              'Closed',
+                                                              FFLocalizations.of(
+                                                                      context)
+                                                                  .getText(
+                                                                '46mdar95' /* Closed */,
+                                                              ),
                                                               style: FlutterFlowTheme
                                                                       .of(context)
                                                                   .bodyMedium
@@ -1693,7 +1606,11 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
                                                                     .start,
                                                             children: [
                                                               Text(
-                                                                'From',
+                                                                FFLocalizations.of(
+                                                                        context)
+                                                                    .getText(
+                                                                  'ooqgqjlc' /* From */,
+                                                                ),
                                                                 style: FlutterFlowTheme.of(
                                                                         context)
                                                                     .bodyMedium
@@ -1856,7 +1773,11 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
                                                                     .start,
                                                             children: [
                                                               Text(
-                                                                'To',
+                                                                FFLocalizations.of(
+                                                                        context)
+                                                                    .getText(
+                                                                  '1z8atu3h' /* To */,
+                                                                ),
                                                                 style: FlutterFlowTheme.of(
                                                                         context)
                                                                     .bodyMedium
@@ -2028,7 +1949,9 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'What do you offer?',
+                                    FFLocalizations.of(context).getText(
+                                      'u7q8nd07' /* What do you offer? */,
+                                    ),
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
@@ -2052,7 +1975,9 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
                                     padding: EdgeInsetsDirectional.fromSTEB(
                                         0.0, 0.0, 0.0, 30.0),
                                     child: Text(
-                                      'List all the services your salon offers — from haircuts to facials. Include pricing and duration to make it easier for clients to book.',
+                                      FFLocalizations.of(context).getText(
+                                        'knu8d1z8' /* List all the services your sal... */,
+                                      ),
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
@@ -2106,7 +2031,10 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
                                             },
                                           );
                                         },
-                                        text: 'Add your services',
+                                        text:
+                                            FFLocalizations.of(context).getText(
+                                          'pu05r0p6' /* Add your services */,
+                                        ),
                                         icon: Icon(
                                           FFIcons.kplus,
                                           size: 20.0,
@@ -2230,7 +2158,10 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
                                               },
                                             );
                                           },
-                                          text: 'Add new',
+                                          text: FFLocalizations.of(context)
+                                              .getText(
+                                            'w74012fd' /* Add new */,
+                                          ),
                                           icon: Icon(
                                             FFIcons.kplus,
                                             size: 20.0,
@@ -2313,7 +2244,9 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
                                       safeSetState(() {});
                                     },
                                     child: Text(
-                                      'Add Your Team',
+                                      FFLocalizations.of(context).getText(
+                                        '3b4sfl3e' /* Add Your Team */,
+                                      ),
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
@@ -2338,7 +2271,9 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
                                     padding: EdgeInsetsDirectional.fromSTEB(
                                         0.0, 0.0, 0.0, 30.0),
                                     child: Text(
-                                      'Showcase the professionals who deliver your services. Clients trust salons with clear, professional teams.',
+                                      FFLocalizations.of(context).getText(
+                                        'pfecnnq0' /* Showcase the professionals who... */,
+                                      ),
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
@@ -2370,632 +2305,6 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
                                             .secondaryBackground,
                                         borderRadius:
                                             BorderRadius.circular(10.0),
-                                      ),
-                                      child: Padding(
-                                        padding: EdgeInsets.all(15.0),
-                                        child: Column(
-                                          mainAxisSize: MainAxisSize.max,
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Align(
-                                              alignment: AlignmentDirectional(
-                                                  0.0, 0.0),
-                                              child: Padding(
-                                                padding: EdgeInsetsDirectional
-                                                    .fromSTEB(
-                                                        0.0, 0.0, 0.0, 20.0),
-                                                child: InkWell(
-                                                  splashColor:
-                                                      Colors.transparent,
-                                                  focusColor:
-                                                      Colors.transparent,
-                                                  hoverColor:
-                                                      Colors.transparent,
-                                                  highlightColor:
-                                                      Colors.transparent,
-                                                  onTap: () async {
-                                                    final selectedMedia =
-                                                        await selectMedia(
-                                                      imageQuality: 100,
-                                                      mediaSource: MediaSource
-                                                          .photoGallery,
-                                                      multiImage: false,
-                                                    );
-                                                    if (selectedMedia != null &&
-                                                        selectedMedia.every((m) =>
-                                                            validateFileFormat(
-                                                                m.storagePath,
-                                                                context))) {
-                                                      safeSetState(() => _model
-                                                              .isDataUploading_uploadDataTeam =
-                                                          true);
-                                                      var selectedUploadedFiles =
-                                                          <FFUploadedFile>[];
-
-                                                      var downloadUrls =
-                                                          <String>[];
-                                                      try {
-                                                        selectedUploadedFiles =
-                                                            selectedMedia
-                                                                .map((m) =>
-                                                                    FFUploadedFile(
-                                                                      name: m
-                                                                          .storagePath
-                                                                          .split(
-                                                                              '/')
-                                                                          .last,
-                                                                      bytes: m
-                                                                          .bytes,
-                                                                      height: m
-                                                                          .dimensions
-                                                                          ?.height,
-                                                                      width: m
-                                                                          .dimensions
-                                                                          ?.width,
-                                                                      blurHash:
-                                                                          m.blurHash,
-                                                                      originalFilename:
-                                                                          m.originalFilename,
-                                                                    ))
-                                                                .toList();
-
-                                                        downloadUrls =
-                                                            (await Future.wait(
-                                                          selectedMedia.map(
-                                                            (m) async =>
-                                                                await uploadData(
-                                                                    m.storagePath,
-                                                                    m.bytes),
-                                                          ),
-                                                        ))
-                                                                .where((u) =>
-                                                                    u != null)
-                                                                .map((u) => u!)
-                                                                .toList();
-                                                      } finally {
-                                                        _model.isDataUploading_uploadDataTeam =
-                                                            false;
-                                                      }
-                                                      if (selectedUploadedFiles
-                                                                  .length ==
-                                                              selectedMedia
-                                                                  .length &&
-                                                          downloadUrls.length ==
-                                                              selectedMedia
-                                                                  .length) {
-                                                        safeSetState(() {
-                                                          _model.uploadedLocalFile_uploadDataTeam =
-                                                              selectedUploadedFiles
-                                                                  .first;
-                                                          _model.uploadedFileUrl_uploadDataTeam =
-                                                              downloadUrls
-                                                                  .first;
-                                                        });
-                                                      } else {
-                                                        safeSetState(() {});
-                                                        return;
-                                                      }
-                                                    }
-                                                  },
-                                                  child: Container(
-                                                    width: MediaQuery.sizeOf(
-                                                                context)
-                                                            .width *
-                                                        0.3,
-                                                    height: 90.0,
-                                                    child: Stack(
-                                                      alignment:
-                                                          AlignmentDirectional(
-                                                              1.0, 1.0),
-                                                      children: [
-                                                        Align(
-                                                          alignment:
-                                                              AlignmentDirectional(
-                                                                  0.0, 0.0),
-                                                          child: Builder(
-                                                            builder: (context) {
-                                                              if (_model.uploadedFileUrl_uploadDataTeam ==
-                                                                      '') {
-                                                                return ClipRRect(
-                                                                  borderRadius:
-                                                                      BorderRadius
-                                                                          .circular(
-                                                                              50.0),
-                                                                  child: Image
-                                                                      .asset(
-                                                                    'assets/images/user.png',
-                                                                    width: 80.0,
-                                                                    height:
-                                                                        80.0,
-                                                                    fit: BoxFit
-                                                                        .cover,
-                                                                  ),
-                                                                );
-                                                              } else {
-                                                                return ClipRRect(
-                                                                  borderRadius:
-                                                                      BorderRadius
-                                                                          .circular(
-                                                                              50.0),
-                                                                  child: Image
-                                                                      .network(
-                                                                    _model
-                                                                        .uploadedFileUrl_uploadDataTeam,
-                                                                    width: 80.0,
-                                                                    height:
-                                                                        80.0,
-                                                                    fit: BoxFit
-                                                                        .cover,
-                                                                  ),
-                                                                );
-                                                              }
-                                                            },
-                                                          ),
-                                                        ),
-                                                        Padding(
-                                                          padding:
-                                                              EdgeInsetsDirectional
-                                                                  .fromSTEB(
-                                                                      0.0,
-                                                                      0.0,
-                                                                      10.0,
-                                                                      10.0),
-                                                          child: Container(
-                                                            width: 24.0,
-                                                            height: 24.0,
-                                                            decoration:
-                                                                BoxDecoration(
-                                                              color: FlutterFlowTheme
-                                                                      .of(context)
-                                                                  .primary,
-                                                              borderRadius:
-                                                                  BorderRadius
-                                                                      .circular(
-                                                                          6.0),
-                                                            ),
-                                                            child: Icon(
-                                                              FFIcons.kupload01,
-                                                              color: FlutterFlowTheme
-                                                                      .of(context)
-                                                                  .info,
-                                                              size: 12.0,
-                                                            ),
-                                                          ),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                            Padding(
-                                              padding: EdgeInsetsDirectional
-                                                  .fromSTEB(
-                                                      0.0, 0.0, 0.0, 15.0),
-                                              child: Text(
-                                                'Name',
-                                                style: FlutterFlowTheme.of(
-                                                        context)
-                                                    .bodyMedium
-                                                    .override(
-                                                      font: GoogleFonts.poppins(
-                                                        fontWeight:
-                                                            FontWeight.w500,
-                                                        fontStyle:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodyMedium
-                                                                .fontStyle,
-                                                      ),
-                                                      fontSize: 15.0,
-                                                      letterSpacing: 0.0,
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                      fontStyle:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .bodyMedium
-                                                              .fontStyle,
-                                                    ),
-                                              ),
-                                            ),
-                                            Container(
-                                              width: double.infinity,
-                                              child: TextFormField(
-                                                controller:
-                                                    _model.nameTextController,
-                                                focusNode: _model.nameFocusNode,
-                                                onChanged: (_) =>
-                                                    EasyDebounce.debounce(
-                                                  '_model.nameTextController',
-                                                  Duration(milliseconds: 0),
-                                                  () => safeSetState(() {}),
-                                                ),
-                                                autofocus: false,
-                                                obscureText: false,
-                                                decoration: InputDecoration(
-                                                  isDense: true,
-                                                  labelStyle: FlutterFlowTheme
-                                                          .of(context)
-                                                      .labelMedium
-                                                      .override(
-                                                        font:
-                                                            GoogleFonts.poppins(
-                                                          fontWeight:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .labelMedium
-                                                                  .fontWeight,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .labelMedium
-                                                                  .fontStyle,
-                                                        ),
-                                                        letterSpacing: 0.0,
-                                                        fontWeight:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .labelMedium
-                                                                .fontWeight,
-                                                        fontStyle:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .labelMedium
-                                                                .fontStyle,
-                                                      ),
-                                                  hintText: 'Name',
-                                                  hintStyle: FlutterFlowTheme
-                                                          .of(context)
-                                                      .labelMedium
-                                                      .override(
-                                                        font:
-                                                            GoogleFonts.poppins(
-                                                          fontWeight:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .labelMedium
-                                                                  .fontWeight,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .labelMedium
-                                                                  .fontStyle,
-                                                        ),
-                                                        letterSpacing: 0.0,
-                                                        fontWeight:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .labelMedium
-                                                                .fontWeight,
-                                                        fontStyle:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .labelMedium
-                                                                .fontStyle,
-                                                      ),
-                                                  enabledBorder:
-                                                      OutlineInputBorder(
-                                                    borderSide: BorderSide(
-                                                      color: Color(0x00000000),
-                                                      width: 1.0,
-                                                    ),
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            6.0),
-                                                  ),
-                                                  focusedBorder:
-                                                      OutlineInputBorder(
-                                                    borderSide: BorderSide(
-                                                      color: Color(0x00000000),
-                                                      width: 1.0,
-                                                    ),
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            6.0),
-                                                  ),
-                                                  errorBorder:
-                                                      OutlineInputBorder(
-                                                    borderSide: BorderSide(
-                                                      color:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .error,
-                                                      width: 1.0,
-                                                    ),
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            6.0),
-                                                  ),
-                                                  focusedErrorBorder:
-                                                      OutlineInputBorder(
-                                                    borderSide: BorderSide(
-                                                      color:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .error,
-                                                      width: 1.0,
-                                                    ),
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            6.0),
-                                                  ),
-                                                  filled: true,
-                                                  fillColor:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .primaryBackground,
-                                                  contentPadding:
-                                                      EdgeInsetsDirectional
-                                                          .fromSTEB(15.0, 15.0,
-                                                              0.0, 15.0),
-                                                  hoverColor:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .primaryBackground,
-                                                ),
-                                                style: FlutterFlowTheme.of(
-                                                        context)
-                                                    .bodyMedium
-                                                    .override(
-                                                      font: GoogleFonts.poppins(
-                                                        fontWeight:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodyMedium
-                                                                .fontWeight,
-                                                        fontStyle:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodyMedium
-                                                                .fontStyle,
-                                                      ),
-                                                      letterSpacing: 0.0,
-                                                      fontWeight:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .bodyMedium
-                                                              .fontWeight,
-                                                      fontStyle:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .bodyMedium
-                                                              .fontStyle,
-                                                    ),
-                                                cursorColor:
-                                                    FlutterFlowTheme.of(context)
-                                                        .primaryText,
-                                                validator: _model
-                                                    .nameTextControllerValidator
-                                                    .asValidator(context),
-                                              ),
-                                            ),
-                                            Builder(
-                                              builder: (context) => Padding(
-                                                padding: EdgeInsetsDirectional
-                                                    .fromSTEB(
-                                                        0.0, 20.0, 0.0, 0.0),
-                                                child: InkWell(
-                                                  splashColor:
-                                                      Colors.transparent,
-                                                  focusColor:
-                                                      Colors.transparent,
-                                                  hoverColor:
-                                                      Colors.transparent,
-                                                  highlightColor:
-                                                      Colors.transparent,
-                                                  onTap: () async {
-                                                    await showDialog(
-                                                      context: context,
-                                                      builder: (dialogContext) {
-                                                        return Dialog(
-                                                          elevation: 0,
-                                                          insetPadding:
-                                                              EdgeInsets.zero,
-                                                          backgroundColor:
-                                                              Colors
-                                                                  .transparent,
-                                                          alignment: AlignmentDirectional(
-                                                                  0.0, 0.0)
-                                                              .resolve(
-                                                                  Directionality.of(
-                                                                      context)),
-                                                          child:
-                                                              GestureDetector(
-                                                            onTap: () {
-                                                              FocusScope.of(
-                                                                      dialogContext)
-                                                                  .unfocus();
-                                                              FocusManager
-                                                                  .instance
-                                                                  .primaryFocus
-                                                                  ?.unfocus();
-                                                            },
-                                                            child:
-                                                                SelectPositionsWidget(),
-                                                          ),
-                                                        );
-                                                      },
-                                                    );
-                                                  },
-                                                  child: Container(
-                                                    width: double.infinity,
-                                                    height: 45.0,
-                                                    decoration: BoxDecoration(
-                                                      color: FlutterFlowTheme
-                                                              .of(context)
-                                                          .primaryBackground,
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              6.0),
-                                                    ),
-                                                    child: Padding(
-                                                      padding:
-                                                          EdgeInsets.all(10.0),
-                                                      child: Row(
-                                                        mainAxisSize:
-                                                            MainAxisSize.max,
-                                                        mainAxisAlignment:
-                                                            MainAxisAlignment
-                                                                .spaceBetween,
-                                                        children: [
-                                                          Text(
-                                                            valueOrDefault<
-                                                                String>(
-                                                              FFAppState()
-                                                                  .selectedPosition,
-                                                              'Select position',
-                                                            ),
-                                                            style: FlutterFlowTheme
-                                                                    .of(context)
-                                                                .bodyMedium
-                                                                .override(
-                                                                  font: GoogleFonts
-                                                                      .poppins(
-                                                                    fontWeight: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .bodyMedium
-                                                                        .fontWeight,
-                                                                    fontStyle: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .bodyMedium
-                                                                        .fontStyle,
-                                                                  ),
-                                                                  letterSpacing:
-                                                                      0.0,
-                                                                  fontWeight: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontWeight,
-                                                                  fontStyle: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontStyle,
-                                                                ),
-                                                          ),
-                                                          Icon(
-                                                            FFIcons
-                                                                .kchevronDown,
-                                                            color: FlutterFlowTheme
-                                                                    .of(context)
-                                                                .secondaryText,
-                                                            size: 18.0,
-                                                          ),
-                                                        ],
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                            Padding(
-                                              padding: EdgeInsetsDirectional
-                                                  .fromSTEB(
-                                                      0.0, 20.0, 0.0, 0.0),
-                                              child: FFButtonWidget(
-                                                onPressed: ((_model.nameTextController
-                                                                    .text ==
-                                                                '') ||
-                                                        (FFAppState()
-                                                                    .selectedPosition ==
-                                                                ''))
-                                                    ? null
-                                                    : () async {
-                                                        FFAppState().addToTEAM(
-                                                            TeamStruct(
-                                                          name: _model
-                                                              .nameTextController
-                                                              .text,
-                                                          position: FFAppState()
-                                                              .selectedPosition,
-                                                          image: _model
-                                                              .uploadedFileUrl_uploadDataTeam,
-                                                        ));
-                                                        safeSetState(() {});
-                                                        FFAppState()
-                                                            .selectedPosition = '';
-                                                        safeSetState(() {});
-                                                        safeSetState(() {
-                                                          _model.isDataUploading_uploadDataTeam =
-                                                              false;
-                                                          _model.uploadedLocalFile_uploadDataTeam =
-                                                              FFUploadedFile(
-                                                                  bytes: Uint8List
-                                                                      .fromList(
-                                                                          []),
-                                                                  originalFilename:
-                                                                      '');
-                                                          _model.uploadedFileUrl_uploadDataTeam =
-                                                              '';
-                                                        });
-
-                                                        safeSetState(() {
-                                                          _model
-                                                              .nameTextController
-                                                              ?.clear();
-                                                        });
-                                                      },
-                                                text: 'Save',
-                                                options: FFButtonOptions(
-                                                  width: double.infinity,
-                                                  height: 45.0,
-                                                  padding: EdgeInsetsDirectional
-                                                      .fromSTEB(
-                                                          16.0, 0.0, 16.0, 0.0),
-                                                  iconPadding:
-                                                      EdgeInsetsDirectional
-                                                          .fromSTEB(0.0, 0.0,
-                                                              0.0, 0.0),
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .primaryText,
-                                                  textStyle: FlutterFlowTheme
-                                                          .of(context)
-                                                      .titleSmall
-                                                      .override(
-                                                        font:
-                                                            GoogleFonts.poppins(
-                                                          fontWeight:
-                                                              FontWeight.w500,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .titleSmall
-                                                                  .fontStyle,
-                                                        ),
-                                                        color: FlutterFlowTheme
-                                                                .of(context)
-                                                            .primaryBackground,
-                                                        fontSize: 15.0,
-                                                        letterSpacing: 0.0,
-                                                        fontWeight:
-                                                            FontWeight.w500,
-                                                        fontStyle:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .titleSmall
-                                                                .fontStyle,
-                                                      ),
-                                                  elevation: 0.0,
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          8.0),
-                                                  disabledColor:
-                                                      Color(0x3514181B),
-                                                  disabledTextColor:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .secondaryText,
-                                                  hoverColor:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .primaryText,
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
                                       ),
                                     ),
                                   Align(
@@ -3077,7 +2386,10 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
                                           ).then(
                                               (value) => safeSetState(() {}));
                                         },
-                                        text: 'Add more members',
+                                        text:
+                                            FFLocalizations.of(context).getText(
+                                          'wf4qdhpm' /* Add more members */,
+                                        ),
                                         icon: Icon(
                                           FFIcons.kplus,
                                           size: 20.0,
@@ -3159,7 +2471,9 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
                                 curve: Curves.ease,
                               );
                             },
-                      text: 'Next',
+                      text: FFLocalizations.of(context).getText(
+                        'kpd7472f' /* Next */,
+                      ),
                       options: FFButtonOptions(
                         width: double.infinity,
                         height: 45.0,
@@ -3207,7 +2521,9 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
                                 curve: Curves.ease,
                               );
                             },
-                            text: 'Back',
+                            text: FFLocalizations.of(context).getText(
+                              'nve2xppr' /* Back */,
+                            ),
                             options: FFButtonOptions(
                               width: double.infinity,
                               height: 45.0,
@@ -3246,9 +2562,7 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
                               onPressed: ((_model.salonAddressTextController
                                                   .text ==
                                               '') ||
-                                      ((_model.uploadedFileUrls_uploadDataGam
-                                              .isNotEmpty) ==
-                                          false))
+                                      ((_model..isNotEmpty) == false))
                                   ? null
                                   : () async {
                                       if (_model.pageViewCurrentIndex == 4) {
@@ -3286,9 +2600,9 @@ class _JoinAsSalonWidgetState extends State<JoinAsSalonWidget> {
                                         );
                                       }
                                     },
-                              text: _model.pageViewCurrentIndex == 4
-                                  ? 'Publish'
-                                  : 'Next',
+                              text: FFLocalizations.of(context).getText(
+                                'd10jyshk' /* Next */,
+                              ),
                               options: FFButtonOptions(
                                 width: double.infinity,
                                 height: 45.0,

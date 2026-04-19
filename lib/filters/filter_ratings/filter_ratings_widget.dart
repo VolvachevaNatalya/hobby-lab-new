@@ -65,7 +65,9 @@ class _FilterRatingsWidgetState extends State<FilterRatingsWidget> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Ratings',
+                        FFLocalizations.of(context).getText(
+                          'azavzj75' /* Ratings */,
+                        ),
                         style: FlutterFlowTheme.of(context)
                             .headlineMedium
                             .override(
@@ -227,7 +229,9 @@ class _FilterRatingsWidgetState extends State<FilterRatingsWidget> {
                       onPressed: () async {
                         Navigator.pop(context);
                       },
-                      text: 'Apply',
+                      text: FFLocalizations.of(context).getText(
+                        '0ls75ra9' /* Apply */,
+                      ),
                       icon: Icon(
                         FFIcons.kcheck,
                         size: 20.0,

@@ -5,7 +5,6 @@ export '/entry/login/login_widget.dart' show LoginWidget;
 export '/entry/register/register_widget.dart' show RegisterWidget;
 export '/profile/profile/profile_widget.dart' show ProfileWidget;
 export '/main_pages/favorites/favorites_widget.dart' show FavoritesWidget;
-export '/main_pages/booking/booking_widget.dart' show BookingWidget;
 export '/chats/client_chat/client_chat_widget.dart' show ClientChatWidget;
 export '/single_salon_details/salon_details/salon_details_widget.dart'
     show SalonDetailsWidget;
@@ -34,8 +33,6 @@ export '/service_side/join_as_salon/join_as_salon_widget.dart'
     show JoinAsSalonWidget;
 export '/single_salon_details/select_services/select_services_widget.dart'
     show SelectServicesWidget;
-export '/bookingsteps/booking_stage/booking_stage_widget.dart'
-    show BookingStageWidget;
 export '/bookingsteps/first_time_or_not/first_time_or_not_widget.dart'
     show FirstTimeOrNotWidget;
 export '/bookingsteps/review_confirm/review_confirm_widget.dart'
@@ -44,17 +41,10 @@ export '/bookingsteps/success_confirmed/success_confirmed_widget.dart'
     show SuccessConfirmedWidget;
 export '/bookingsteps/reason_to_delete/reason_to_delete_widget.dart'
     show ReasonToDeleteWidget;
-export '/main_pages/booking_details/booking_details_widget.dart'
-    show BookingDetailsWidget;
-export '/bookingsteps/reason_reschedule/reason_reschedule_widget.dart'
-    show ReasonRescheduleWidget;
-export '/bookingsteps/reschedule/reschedule_widget.dart' show RescheduleWidget;
 export '/service_side/salon_created/salon_created_widget.dart'
     show SalonCreatedWidget;
 export '/host_side/host_home_page/host_home_page_widget.dart'
     show HostHomePageWidget;
-export '/host_side/host_bookings/host_bookings/host_bookings_widget.dart'
-    show HostBookingsWidget;
 export '/chats/host_chat/host_chat_widget.dart' show HostChatWidget;
 export '/host_side/host_profile/host_profile/host_profile_widget.dart'
     show HostProfileWidget;
@@ -71,8 +61,6 @@ export '/profile/paymentmethods/paymentmethods_widget.dart'
 export '/profile/add_new_card/add_new_card_widget.dart' show AddNewCardWidget;
 export '/profile/select_payment_methods/select_payment_methods_widget.dart'
     show SelectPaymentMethodsWidget;
-export '/host_side/host_bookings/host_booking_details/host_booking_details_widget.dart'
-    show HostBookingDetailsWidget;
 export '/host_side/host_profile/host_notification/host_notification_widget.dart'
     show HostNotificationWidget;
 export '/single_salon_details/allreviews/allreviews_widget.dart'

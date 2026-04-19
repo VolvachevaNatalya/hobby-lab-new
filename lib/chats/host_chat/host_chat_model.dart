@@ -11,8 +11,8 @@ class HostChatModel extends FlutterFlowModel<HostChatWidget> {
 
   // Model for HostNotifications component.
   late HostNotificationsModel hostNotificationsModel;
-  // Models for HostChatCard dynamic component.
-  late FlutterFlowDynamicModels<HostChatCardModel> hostChatCardModels;
+  // Model for HostChatCard component.
+  late HostChatCardModel hostChatCardModel;
   // Model for HostNavbar component.
   late HostNavbarModel hostNavbarModel;
 
@@ -20,14 +20,14 @@ class HostChatModel extends FlutterFlowModel<HostChatWidget> {
   void initState(BuildContext context) {
     hostNotificationsModel =
         createModel(context, () => HostNotificationsModel());
-    hostChatCardModels = FlutterFlowDynamicModels(() => HostChatCardModel());
+    hostChatCardModel = createModel(context, () => HostChatCardModel());
     hostNavbarModel = createModel(context, () => HostNavbarModel());
   }
 
   @override
   void dispose() {
     hostNotificationsModel.dispose();
-    hostChatCardModels.dispose();
+    hostChatCardModel.dispose();
     hostNavbarModel.dispose();
   }
 }

@@ -174,7 +174,7 @@ Map<String, dynamic> getCategoriesFirestoreData(
   final firestoreData = mapToFirestore(categories.toMap());
 
   // Add any Firestore field values
-  categories.firestoreUtilData.fieldValues
+  mapToFirestore(categories.firestoreUtilData.fieldValues)
       .forEach((k, v) => firestoreData[k] = v);
 
   return forFieldValue ? mergeNestedFields(firestoreData) : firestoreData;

@@ -99,7 +99,9 @@ class _AllreviewsWidgetState extends State<AllreviewsWidget> {
                 ),
               ),
               title: Text(
-                'All reviews',
+                FFLocalizations.of(context).getText(
+                  'f98o7iip' /* All reviews */,
+                ),
                 style: FlutterFlowTheme.of(context).bodyMedium.override(
                       font: GoogleFonts.poppins(
                         fontWeight: FontWeight.w600,
@@ -184,7 +186,9 @@ class _AllreviewsWidgetState extends State<AllreviewsWidget> {
                                                 ),
                                           ),
                                           Text(
-                                            '/5',
+                                            FFLocalizations.of(context).getText(
+                                              '887dc0qw' /* /5 */,
+                                            ),
                                             style: FlutterFlowTheme.of(context)
                                                 .bodyMedium
                                                 .override(
@@ -264,7 +268,9 @@ class _AllreviewsWidgetState extends State<AllreviewsWidget> {
                                             size: 13.0,
                                           ),
                                           Text(
-                                            '5',
+                                            FFLocalizations.of(context).getText(
+                                              'brs2ge4s' /* 5 */,
+                                            ),
                                             style: FlutterFlowTheme.of(context)
                                                 .bodyMedium
                                                 .override(
@@ -329,7 +335,9 @@ class _AllreviewsWidgetState extends State<AllreviewsWidget> {
                                             size: 13.0,
                                           ),
                                           Text(
-                                            '4',
+                                            FFLocalizations.of(context).getText(
+                                              'b7fu6878' /* 4 */,
+                                            ),
                                             style: FlutterFlowTheme.of(context)
                                                 .bodyMedium
                                                 .override(
@@ -394,7 +402,9 @@ class _AllreviewsWidgetState extends State<AllreviewsWidget> {
                                             size: 13.0,
                                           ),
                                           Text(
-                                            '3',
+                                            FFLocalizations.of(context).getText(
+                                              'r2h8m4lb' /* 3 */,
+                                            ),
                                             style: FlutterFlowTheme.of(context)
                                                 .bodyMedium
                                                 .override(
@@ -459,7 +469,9 @@ class _AllreviewsWidgetState extends State<AllreviewsWidget> {
                                             size: 13.0,
                                           ),
                                           Text(
-                                            '2',
+                                            FFLocalizations.of(context).getText(
+                                              'dal90r0j' /* 2 */,
+                                            ),
                                             style: FlutterFlowTheme.of(context)
                                                 .bodyMedium
                                                 .override(
@@ -524,7 +536,9 @@ class _AllreviewsWidgetState extends State<AllreviewsWidget> {
                                             size: 13.0,
                                           ),
                                           Text(
-                                            '1',
+                                            FFLocalizations.of(context).getText(
+                                              '1o84fwwb' /* 1 */,
+                                            ),
                                             style: FlutterFlowTheme.of(context)
                                                 .bodyMedium
                                                 .override(

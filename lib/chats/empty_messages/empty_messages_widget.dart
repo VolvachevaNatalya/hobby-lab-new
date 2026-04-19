@@ -1,5 +1,3 @@
-import '/auth/firebase_auth/auth_util.dart';
-import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import 'package:flutter/material.dart';
@@ -15,7 +13,7 @@ class EmptyMessagesWidget extends StatefulWidget {
   });
 
   final DocumentReference? salonData;
-  final ChatsRecord? chatData;
+  final dynamic chatData;
 
   @override
   State<EmptyMessagesWidget> createState() => _EmptyMessagesWidgetState();
@@ -65,7 +63,9 @@ class _EmptyMessagesWidgetState extends State<EmptyMessagesWidget> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    'No messages here yet...',
+                    FFLocalizations.of(context).getText(
+                      'fl293okr' /* No messages here yet... */,
+                    ),
                     style: FlutterFlowTheme.of(context).bodyMedium.override(
                           font: GoogleFonts.poppins(
                             fontWeight: FontWeight.w600,
@@ -81,7 +81,9 @@ class _EmptyMessagesWidgetState extends State<EmptyMessagesWidget> {
                         ),
                   ),
                   Text(
-                    'Send a message to begin chatting.',
+                    FFLocalizations.of(context).getText(
+                      'yyavkxco' /* Send a message to begin chatti... */,
+                    ),
                     textAlign: TextAlign.center,
                     style: FlutterFlowTheme.of(context).bodyMedium.override(
                           font: GoogleFonts.poppins(
@@ -100,71 +102,17 @@ class _EmptyMessagesWidgetState extends State<EmptyMessagesWidget> {
                   ),
                   Align(
                     alignment: AlignmentDirectional(0.0, 0.0),
-                    child: StreamBuilder<UsersRecord>(
-                      stream: UsersRecord.getDocument(
-                          widget.chatData!.userIds.firstOrNull!),
-                      builder: (context, snapshot) {
-                        // Customize what your widget looks like when it's loading.
-                        if (!snapshot.hasData) {
-                          return Center(
-                            child: SizedBox(
-                              width: 50.0,
-                              height: 50.0,
-                              child: CircularProgressIndicator(
-                                valueColor: AlwaysStoppedAnimation<Color>(
-                                  FlutterFlowTheme.of(context).primary,
-                                ),
-                              ),
-                            ),
-                          );
-                        }
-
-                        final containerUsersRecord = snapshot.data!;
-
-                        return Container(
-                          decoration: BoxDecoration(),
-                          child: AuthUserStreamWidget(
-                            builder: (context) => StreamBuilder<SalonsRecord>(
-                              stream:
-                                  SalonsRecord.getDocument(widget.salonData!),
-                              builder: (context, snapshot) {
-                                // Customize what your widget looks like when it's loading.
-                                if (!snapshot.hasData) {
-                                  return Center(
-                                    child: SizedBox(
-                                      width: 50.0,
-                                      height: 50.0,
-                                      child: CircularProgressIndicator(
-                                        valueColor:
-                                            AlwaysStoppedAnimation<Color>(
-                                          FlutterFlowTheme.of(context).primary,
-                                        ),
-                                      ),
-                                    ),
-                                  );
-                                }
-
-                                final imageSalonsRecord = snapshot.data!;
-
-                                return ClipRRect(
-                                  borderRadius: BorderRadius.circular(50.0),
-                                  child: Image.network(
-                                    valueOrDefault(currentUserDocument?.role,
-                                                '') ==
-                                            'Seller'
-                                        ? containerUsersRecord.photoUrl
-                                        : imageSalonsRecord
-                                            .salonImages.firstOrNull!,
-                                    width: 90.0,
-                                    height: 90.0,
-                                    fit: BoxFit.cover,
-                                  ),
-                                );
-                              },
-                            ),
-                          ),
-                        );
-                      },
+                    child: Container(
+                      decoration: BoxDecoration(),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(50.0),
+                        child: Image.network(
+                          '',
+                          width: 90.0,
+                          height: 90.0,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
                     ),
                   ),
                 ].divide(SizedBox(height: 10.0)),

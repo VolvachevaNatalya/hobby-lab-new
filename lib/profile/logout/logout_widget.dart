@@ -1,10 +1,10 @@
-import '/auth/firebase_auth/auth_util.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import '/index.dart';
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'logout_model.dart';
 export 'logout_model.dart';
 
@@ -54,7 +54,9 @@ class _LogoutWidgetState extends State<LogoutWidget> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Logout',
+                FFLocalizations.of(context).getText(
+                  'jp9vkgp2' /* Logout */,
+                ),
                 style: FlutterFlowTheme.of(context).bodyMedium.override(
                       font: GoogleFonts.poppins(
                         fontWeight: FontWeight.w600,
@@ -69,7 +71,9 @@ class _LogoutWidgetState extends State<LogoutWidget> {
                     ),
               ),
               Text(
-                'Are you sure you want to log out ?',
+                FFLocalizations.of(context).getText(
+                  'ouspiimk' /* Are you sure you want to log o... */,
+                ),
                 style: FlutterFlowTheme.of(context).bodyMedium.override(
                       font: GoogleFonts.poppins(
                         fontWeight: FontWeight.w500,
@@ -96,7 +100,9 @@ class _LogoutWidgetState extends State<LogoutWidget> {
                         onPressed: () async {
                           Navigator.pop(context);
                         },
-                        text: 'Cancel',
+                        text: FFLocalizations.of(context).getText(
+                          '6xpd6gzu' /* Cancel */,
+                        ),
                         options: FFButtonOptions(
                           width: 120.0,
                           height: 45.0,
@@ -137,7 +143,9 @@ class _LogoutWidgetState extends State<LogoutWidget> {
                           context.goNamedAuth(
                               StepsWidget.routeName, context.mounted);
                         },
-                        text: 'Logout',
+                        text: FFLocalizations.of(context).getText(
+                          'c9qklqv1' /* Logout */,
+                        ),
                         options: FFButtonOptions(
                           width: 120.0,
                           height: 45.0,

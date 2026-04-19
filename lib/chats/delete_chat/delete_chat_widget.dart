@@ -1,4 +1,3 @@
-import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
@@ -13,7 +12,7 @@ class DeleteChatWidget extends StatefulWidget {
     required this.chatData,
   });
 
-  final ChatsRecord? chatData;
+  final dynamic chatData;
 
   @override
   State<DeleteChatWidget> createState() => _DeleteChatWidgetState();
@@ -58,7 +57,9 @@ class _DeleteChatWidgetState extends State<DeleteChatWidget> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Are you sure you want to delete the chat?',
+                FFLocalizations.of(context).getText(
+                  'de5tofap' /* Are you sure you want to delet... */,
+                ),
                 style: FlutterFlowTheme.of(context).bodyMedium.override(
                       font: GoogleFonts.poppins(
                         fontWeight: FontWeight.w600,
@@ -74,7 +75,9 @@ class _DeleteChatWidgetState extends State<DeleteChatWidget> {
                     ),
               ),
               Text(
-                'This action cannot be undone.',
+                FFLocalizations.of(context).getText(
+                  '3wbuhgth' /* This action cannot be undone. */,
+                ),
                 style: FlutterFlowTheme.of(context).bodyMedium.override(
                       font: GoogleFonts.poppins(
                         fontWeight: FontWeight.w500,
@@ -101,7 +104,9 @@ class _DeleteChatWidgetState extends State<DeleteChatWidget> {
                         onPressed: () async {
                           Navigator.pop(context);
                         },
-                        text: 'Cancel',
+                        text: FFLocalizations.of(context).getText(
+                          'ulkxntid' /* Cancel */,
+                        ),
                         options: FFButtonOptions(
                           width: 120.0,
                           height: 45.0,
@@ -135,11 +140,12 @@ class _DeleteChatWidgetState extends State<DeleteChatWidget> {
                     Expanded(
                       child: FFButtonWidget(
                         onPressed: () async {
-                          await widget.chatData!.reference.delete();
                           Navigator.pop(context);
                           context.safePop();
                         },
-                        text: 'Delete',
+                        text: FFLocalizations.of(context).getText(
+                          'jz0cpkb5' /* Delete */,
+                        ),
                         options: FFButtonOptions(
                           width: 120.0,
                           height: 45.0,

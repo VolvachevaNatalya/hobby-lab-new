@@ -68,7 +68,9 @@ class _LanguagesWidgetState extends State<LanguagesWidget> {
             ),
           ),
           title: Text(
-            'Select language',
+            FFLocalizations.of(context).getText(
+              't7rcaxoq' /* Select language */,
+            ),
             style: FlutterFlowTheme.of(context).headlineMedium.override(
                   font: GoogleFonts.poppins(
                     fontWeight:
@@ -186,7 +188,9 @@ class _LanguagesWidgetState extends State<LanguagesWidget> {
                 onPressed: () async {
                   context.safePop();
                 },
-                text: 'Save',
+                text: FFLocalizations.of(context).getText(
+                  'mb98ej2t' /* Save */,
+                ),
                 options: FFButtonOptions(
                   width: double.infinity,
                   height: 45.0,

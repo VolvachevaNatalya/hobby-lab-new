@@ -1,5 +1,3 @@
-import '/auth/firebase_auth/auth_util.dart';
-import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -86,7 +84,9 @@ class _HostAddServiceWidgetState extends State<HostAddServiceWidget> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'Add new service',
+                            FFLocalizations.of(context).getText(
+                              'e3if6nhp' /* Add new service */,
+                            ),
                             style: FlutterFlowTheme.of(context)
                                 .headlineMedium
                                 .override(
@@ -157,7 +157,9 @@ class _HostAddServiceWidgetState extends State<HostAddServiceWidget> {
                                         .labelMedium
                                         .fontStyle,
                                   ),
-                              hintText: 'Service name',
+                              hintText: FFLocalizations.of(context).getText(
+                                'onzguxks' /* Service name */,
+                              ),
                               hintStyle: FlutterFlowTheme.of(context)
                                   .labelMedium
                                   .override(
@@ -269,7 +271,9 @@ class _HostAddServiceWidgetState extends State<HostAddServiceWidget> {
                                         .labelMedium
                                         .fontStyle,
                                   ),
-                              hintText: 'Service price',
+                              hintText: FFLocalizations.of(context).getText(
+                                '9ssvnxfw' /* Service price */,
+                              ),
                               hintStyle: FlutterFlowTheme.of(context)
                                   .labelMedium
                                   .override(
@@ -422,7 +426,9 @@ class _HostAddServiceWidgetState extends State<HostAddServiceWidget> {
                                           );
                                         } else {
                                           return Text(
-                                            'Select duration',
+                                            FFLocalizations.of(context).getText(
+                                              'yxmaflwm' /* Select duration */,
+                                            ),
                                             style: FlutterFlowTheme.of(context)
                                                 .bodyMedium
                                                 .override(
@@ -561,7 +567,9 @@ class _HostAddServiceWidgetState extends State<HostAddServiceWidget> {
                               _model.servicePriceTextController?.clear();
                             });
                           },
-                          text: 'Cancel',
+                          text: FFLocalizations.of(context).getText(
+                            'je0kw0ml' /* Cancel */,
+                          ),
                           options: FFButtonOptions(
                             height: 50.0,
                             padding: EdgeInsetsDirectional.fromSTEB(
@@ -604,19 +612,6 @@ class _HostAddServiceWidgetState extends State<HostAddServiceWidget> {
                               ? null
                               : () async {
                                   Navigator.pop(context);
-
-                                  await ServicesRecord.createDoc(
-                                          currentUserDocument!.salonRef!)
-                                      .set(createServicesRecordData(
-                                    serviceName:
-                                        _model.serviceNameTextController.text,
-                                    servicePrice: double.tryParse(
-                                        _model.servicePriceTextController.text),
-                                    serviceDuration:
-                                        FFAppState().selectedServiceDuration,
-                                    serviceCategory:
-                                        FFAppState().selectedCategory,
-                                  ));
                                   safeSetState(() {
                                     _model.serviceNameTextController?.clear();
                                     _model.servicePriceTextController?.clear();
@@ -625,7 +620,9 @@ class _HostAddServiceWidgetState extends State<HostAddServiceWidget> {
                                   FFAppState().selectedCategory = '';
                                   safeSetState(() {});
                                 },
-                          text: 'Save',
+                          text: FFLocalizations.of(context).getText(
+                            'cq1sfqtp' /* Save */,
+                          ),
                           options: FFButtonOptions(
                             height: 50.0,
                             padding: EdgeInsetsDirectional.fromSTEB(

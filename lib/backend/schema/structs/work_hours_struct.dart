@@ -196,7 +196,7 @@ Map<String, dynamic> getWorkHoursFirestoreData(
   final firestoreData = mapToFirestore(workHours.toMap());
 
   // Add any Firestore field values
-  workHours.firestoreUtilData.fieldValues
+  mapToFirestore(workHours.firestoreUtilData.fieldValues)
       .forEach((k, v) => firestoreData[k] = v);
 
   return forFieldValue ? mergeNestedFields(firestoreData) : firestoreData;

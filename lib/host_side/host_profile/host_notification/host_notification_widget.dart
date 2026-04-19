@@ -64,7 +64,9 @@ class _HostNotificationWidgetState extends State<HostNotificationWidget> {
             ),
           ),
           title: Text(
-            'Notifications',
+            FFLocalizations.of(context).getText(
+              'cpmco7fq' /* Notifications */,
+            ),
             style: FlutterFlowTheme.of(context).bodyMedium.override(
                   font: GoogleFonts.poppins(
                     fontWeight: FontWeight.w600,
@@ -140,7 +142,9 @@ class _HostNotificationWidgetState extends State<HostNotificationWidget> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        'New Booking Received',
+                                        FFLocalizations.of(context).getText(
+                                          'qfvbhfb9' /* New Booking Received */,
+                                        ),
                                         style: FlutterFlowTheme.of(context)
                                             .titleMedium
                                             .override(
@@ -170,7 +174,9 @@ class _HostNotificationWidgetState extends State<HostNotificationWidget> {
                                         padding: EdgeInsetsDirectional.fromSTEB(
                                             0.0, 5.0, 0.0, 0.0),
                                         child: Text(
-                                          '1 June  |  09:00 AM',
+                                          FFLocalizations.of(context).getText(
+                                            'rew251mf' /* 1 June  |  09:00 AM */,
+                                          ),
                                           style: FlutterFlowTheme.of(context)
                                               .labelMedium
                                               .override(
@@ -223,7 +229,9 @@ class _HostNotificationWidgetState extends State<HostNotificationWidget> {
                             padding: EdgeInsetsDirectional.fromSTEB(
                                 0.0, 15.0, 0.0, 0.0),
                             child: Text(
-                              'You have a new booking request. Check your schedule!\"',
+                              FFLocalizations.of(context).getText(
+                                'xlhsdad6' /* You have a new booking request... */,
+                              ),
                               style: FlutterFlowTheme.of(context)
                                   .labelMedium
                                   .override(
@@ -296,7 +304,9 @@ class _HostNotificationWidgetState extends State<HostNotificationWidget> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        'Booking Canceled',
+                                        FFLocalizations.of(context).getText(
+                                          'cn5j72z2' /* Booking Canceled */,
+                                        ),
                                         style: FlutterFlowTheme.of(context)
                                             .titleMedium
                                             .override(
@@ -326,7 +336,9 @@ class _HostNotificationWidgetState extends State<HostNotificationWidget> {
                                         padding: EdgeInsetsDirectional.fromSTEB(
                                             0.0, 5.0, 0.0, 0.0),
                                         child: Text(
-                                          'Today  |  11:25 AM',
+                                          FFLocalizations.of(context).getText(
+                                            '0hlmr5hc' /* Today  |  11:25 AM */,
+                                          ),
                                           style: FlutterFlowTheme.of(context)
                                               .labelMedium
                                               .override(
@@ -370,7 +382,9 @@ class _HostNotificationWidgetState extends State<HostNotificationWidget> {
                               padding: EdgeInsetsDirectional.fromSTEB(
                                   0.0, 15.0, 0.0, 0.0),
                               child: Text(
-                                'A client has canceled their booking.\"',
+                                FFLocalizations.of(context).getText(
+                                  'qi2dav3n' /* A client has canceled their bo... */,
+                                ),
                                 style: FlutterFlowTheme.of(context)
                                     .labelMedium
                                     .override(
@@ -444,7 +458,9 @@ class _HostNotificationWidgetState extends State<HostNotificationWidget> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        'New Message from Client',
+                                        FFLocalizations.of(context).getText(
+                                          'uff19c69' /* New Message from Client */,
+                                        ),
                                         style: FlutterFlowTheme.of(context)
                                             .titleMedium
                                             .override(
@@ -474,7 +490,9 @@ class _HostNotificationWidgetState extends State<HostNotificationWidget> {
                                         padding: EdgeInsetsDirectional.fromSTEB(
                                             0.0, 5.0, 0.0, 0.0),
                                         child: Text(
-                                          '28 March  |  15:48 PM',
+                                          FFLocalizations.of(context).getText(
+                                            'jdt7jgj9' /* 28 March  |  15:48 PM */,
+                                          ),
                                           style: FlutterFlowTheme.of(context)
                                               .labelMedium
                                               .override(
@@ -518,7 +536,9 @@ class _HostNotificationWidgetState extends State<HostNotificationWidget> {
                               padding: EdgeInsetsDirectional.fromSTEB(
                                   0.0, 15.0, 0.0, 0.0),
                               child: Text(
-                                'You have a new message from a client.\"',
+                                FFLocalizations.of(context).getText(
+                                  'qgzs462b' /* You have a new message from a ... */,
+                                ),
                                 style: FlutterFlowTheme.of(context)
                                     .labelMedium
                                     .override(
@@ -592,7 +612,9 @@ class _HostNotificationWidgetState extends State<HostNotificationWidget> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        'Payout Processed',
+                                        FFLocalizations.of(context).getText(
+                                          '47ezhftz' /* Payout Processed */,
+                                        ),
                                         style: FlutterFlowTheme.of(context)
                                             .titleMedium
                                             .override(
@@ -622,7 +644,9 @@ class _HostNotificationWidgetState extends State<HostNotificationWidget> {
                                         padding: EdgeInsetsDirectional.fromSTEB(
                                             0.0, 5.0, 0.0, 0.0),
                                         child: Text(
-                                          '2 March  |  14:41 PM',
+                                          FFLocalizations.of(context).getText(
+                                            'kcudlxlg' /* 2 March  |  14:41 PM */,
+                                          ),
                                           style: FlutterFlowTheme.of(context)
                                               .labelMedium
                                               .override(
@@ -664,7 +688,9 @@ class _HostNotificationWidgetState extends State<HostNotificationWidget> {
                             padding: EdgeInsetsDirectional.fromSTEB(
                                 0.0, 15.0, 0.0, 0.0),
                             child: Text(
-                              'Your recent payout has been successfully processed.',
+                              FFLocalizations.of(context).getText(
+                                'liw6jrf9' /* Your recent payout has been su... */,
+                              ),
                               style: FlutterFlowTheme.of(context)
                                   .labelMedium
                                   .override(

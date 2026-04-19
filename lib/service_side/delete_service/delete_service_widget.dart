@@ -58,7 +58,9 @@ class _DeleteServiceWidgetState extends State<DeleteServiceWidget> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Are you sure you want to delete this service?',
+                FFLocalizations.of(context).getText(
+                  'hw2325hd' /* Are you sure you want to delet... */,
+                ),
                 style: FlutterFlowTheme.of(context).bodyMedium.override(
                       font: GoogleFonts.poppins(
                         fontWeight: FontWeight.w600,
@@ -84,7 +86,9 @@ class _DeleteServiceWidgetState extends State<DeleteServiceWidget> {
                         onPressed: () async {
                           Navigator.pop(context);
                         },
-                        text: 'Cancel',
+                        text: FFLocalizations.of(context).getText(
+                          'j2wn4e5l' /* Cancel */,
+                        ),
                         options: FFButtonOptions(
                           width: 120.0,
                           height: 45.0,
@@ -122,7 +126,9 @@ class _DeleteServiceWidgetState extends State<DeleteServiceWidget> {
                           safeSetState(() {});
                           Navigator.pop(context);
                         },
-                        text: 'Yes, delete',
+                        text: FFLocalizations.of(context).getText(
+                          'v8cdaa1o' /* Yes, delete */,
+                        ),
                         options: FFButtonOptions(
                           width: 120.0,
                           height: 45.0,

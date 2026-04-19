@@ -120,10 +120,10 @@ class _ShimmerChatsWidgetState extends State<ShimmerChatsWidget>
                       decoration: BoxDecoration(
                         color: FlutterFlowTheme.of(context).primaryBackground,
                         borderRadius: BorderRadius.only(
-                          bottomLeft: Radius.circular(20.0),
-                          bottomRight: Radius.circular(5.0),
                           topLeft: Radius.circular(20.0),
                           topRight: Radius.circular(20.0),
+                          bottomLeft: Radius.circular(20.0),
+                          bottomRight: Radius.circular(5.0),
                         ),
                       ),
                     ).animateOnPageLoad(
@@ -149,10 +149,10 @@ class _ShimmerChatsWidgetState extends State<ShimmerChatsWidget>
                     decoration: BoxDecoration(
                       color: FlutterFlowTheme.of(context).primaryBackground,
                       borderRadius: BorderRadius.only(
-                        bottomLeft: Radius.circular(5.0),
-                        bottomRight: Radius.circular(20.0),
                         topLeft: Radius.circular(20.0),
                         topRight: Radius.circular(20.0),
+                        bottomLeft: Radius.circular(5.0),
+                        bottomRight: Radius.circular(20.0),
                       ),
                     ),
                   ).animateOnPageLoad(
@@ -179,10 +179,10 @@ class _ShimmerChatsWidgetState extends State<ShimmerChatsWidget>
                       decoration: BoxDecoration(
                         color: FlutterFlowTheme.of(context).primaryBackground,
                         borderRadius: BorderRadius.only(
-                          bottomLeft: Radius.circular(20.0),
-                          bottomRight: Radius.circular(5.0),
                           topLeft: Radius.circular(20.0),
                           topRight: Radius.circular(20.0),
+                          bottomLeft: Radius.circular(20.0),
+                          bottomRight: Radius.circular(5.0),
                         ),
                       ),
                     ).animateOnPageLoad(
@@ -206,10 +206,10 @@ class _ShimmerChatsWidgetState extends State<ShimmerChatsWidget>
                   decoration: BoxDecoration(
                     color: FlutterFlowTheme.of(context).primaryBackground,
                     borderRadius: BorderRadius.only(
-                      bottomLeft: Radius.circular(5.0),
-                      bottomRight: Radius.circular(20.0),
                       topLeft: Radius.circular(20.0),
                       topRight: Radius.circular(20.0),
+                      bottomLeft: Radius.circular(5.0),
+                      bottomRight: Radius.circular(20.0),
                     ),
                   ),
                 ).animateOnPageLoad(

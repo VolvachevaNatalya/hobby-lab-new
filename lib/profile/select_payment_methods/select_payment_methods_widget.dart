@@ -70,7 +70,9 @@ class _SelectPaymentMethodsWidgetState
             ),
           ),
           title: Text(
-            'Payment',
+            FFLocalizations.of(context).getText(
+              'jt9e9deo' /* Payment */,
+            ),
             style: FlutterFlowTheme.of(context).headlineMedium.override(
                   font: GoogleFonts.poppins(
                     fontWeight:
@@ -231,7 +233,9 @@ class _SelectPaymentMethodsWidgetState
                   onPressed: () async {
                     context.safePop();
                   },
-                  text: 'Save',
+                  text: FFLocalizations.of(context).getText(
+                    'ds4cqa4l' /* Save */,
+                  ),
                   options: FFButtonOptions(
                     width: double.infinity,
                     height: 50.0,

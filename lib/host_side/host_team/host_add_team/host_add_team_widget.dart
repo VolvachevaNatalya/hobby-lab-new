@@ -1,11 +1,7 @@
-import '/auth/firebase_auth/auth_util.dart';
-import '/backend/backend.dart';
-import '/backend/firebase_storage/storage.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import '/flutter_flow/upload_data.dart';
 import '/service_side/select_positions/select_positions_widget.dart';
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
@@ -79,7 +75,9 @@ class _HostAddTeamWidgetState extends State<HostAddTeamWidget> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Add new member',
+                        FFLocalizations.of(context).getText(
+                          'zypo6s99' /* Add new member */,
+                        ),
                         style: FlutterFlowTheme.of(context)
                             .headlineMedium
                             .override(
@@ -124,128 +122,31 @@ class _HostAddTeamWidgetState extends State<HostAddTeamWidget> {
                         child: Padding(
                           padding: EdgeInsetsDirectional.fromSTEB(
                               0.0, 0.0, 0.0, 20.0),
-                          child: InkWell(
-                            splashColor: Colors.transparent,
-                            focusColor: Colors.transparent,
-                            hoverColor: Colors.transparent,
-                            highlightColor: Colors.transparent,
-                            onTap: () async {
-                              final selectedMedia = await selectMedia(
-                                imageQuality: 100,
-                                mediaSource: MediaSource.photoGallery,
-                                multiImage: false,
-                              );
-                              if (selectedMedia != null &&
-                                  selectedMedia.every((m) => validateFileFormat(
-                                      m.storagePath, context))) {
-                                safeSetState(() => _model
-                                        .isDataUploading_uploadDataTeamNewHost =
-                                    true);
-                                var selectedUploadedFiles = <FFUploadedFile>[];
-
-                                var downloadUrls = <String>[];
-                                try {
-                                  selectedUploadedFiles = selectedMedia
-                                      .map((m) => FFUploadedFile(
-                                            name: m.storagePath.split('/').last,
-                                            bytes: m.bytes,
-                                            height: m.dimensions?.height,
-                                            width: m.dimensions?.width,
-                                            blurHash: m.blurHash,
-                                            originalFilename:
-                                                m.originalFilename,
-                                          ))
-                                      .toList();
-
-                                  downloadUrls = (await Future.wait(
-                                    selectedMedia.map(
-                                      (m) async => await uploadData(
-                                          m.storagePath, m.bytes),
+                          child: Container(
+                            width: MediaQuery.sizeOf(context).width * 0.3,
+                            height: 90.0,
+                            child: Stack(
+                              alignment: AlignmentDirectional(1.0, 1.0),
+                              children: [
+                                Padding(
+                                  padding: EdgeInsetsDirectional.fromSTEB(
+                                      0.0, 0.0, 10.0, 10.0),
+                                  child: Container(
+                                    width: 24.0,
+                                    height: 24.0,
+                                    decoration: BoxDecoration(
+                                      color:
+                                          FlutterFlowTheme.of(context).primary,
+                                      borderRadius: BorderRadius.circular(6.0),
                                     ),
-                                  ))
-                                      .where((u) => u != null)
-                                      .map((u) => u!)
-                                      .toList();
-                                } finally {
-                                  _model.isDataUploading_uploadDataTeamNewHost =
-                                      false;
-                                }
-                                if (selectedUploadedFiles.length ==
-                                        selectedMedia.length &&
-                                    downloadUrls.length ==
-                                        selectedMedia.length) {
-                                  safeSetState(() {
-                                    _model.uploadedLocalFile_uploadDataTeamNewHost =
-                                        selectedUploadedFiles.first;
-                                    _model.uploadedFileUrl_uploadDataTeamNewHost =
-                                        downloadUrls.first;
-                                  });
-                                } else {
-                                  safeSetState(() {});
-                                  return;
-                                }
-                              }
-                            },
-                            child: Container(
-                              width: MediaQuery.sizeOf(context).width * 0.3,
-                              height: 90.0,
-                              child: Stack(
-                                alignment: AlignmentDirectional(1.0, 1.0),
-                                children: [
-                                  Align(
-                                    alignment: AlignmentDirectional(0.0, 0.0),
-                                    child: Builder(
-                                      builder: (context) {
-                                        if (_model.uploadedFileUrl_uploadDataTeamNewHost ==
-                                                '') {
-                                          return ClipRRect(
-                                            borderRadius:
-                                                BorderRadius.circular(50.0),
-                                            child: Image.asset(
-                                              'assets/images/user.png',
-                                              width: 80.0,
-                                              height: 80.0,
-                                              fit: BoxFit.cover,
-                                            ),
-                                          );
-                                        } else {
-                                          return ClipRRect(
-                                            borderRadius:
-                                                BorderRadius.circular(50.0),
-                                            child: Image.network(
-                                              _model
-                                                  .uploadedFileUrl_uploadDataTeamNewHost,
-                                              width: 80.0,
-                                              height: 80.0,
-                                              fit: BoxFit.cover,
-                                            ),
-                                          );
-                                        }
-                                      },
+                                    child: Icon(
+                                      FFIcons.kupload01,
+                                      color: FlutterFlowTheme.of(context).info,
+                                      size: 12.0,
                                     ),
                                   ),
-                                  Padding(
-                                    padding: EdgeInsetsDirectional.fromSTEB(
-                                        0.0, 0.0, 10.0, 10.0),
-                                    child: Container(
-                                      width: 24.0,
-                                      height: 24.0,
-                                      decoration: BoxDecoration(
-                                        color: FlutterFlowTheme.of(context)
-                                            .primary,
-                                        borderRadius:
-                                            BorderRadius.circular(6.0),
-                                      ),
-                                      child: Icon(
-                                        FFIcons.kupload01,
-                                        color:
-                                            FlutterFlowTheme.of(context).info,
-                                        size: 12.0,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
                           ),
                         ),
@@ -254,7 +155,9 @@ class _HostAddTeamWidgetState extends State<HostAddTeamWidget> {
                         padding:
                             EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 15.0),
                         child: Text(
-                          'Name',
+                          FFLocalizations.of(context).getText(
+                            'tajdgqb0' /* Name */,
+                          ),
                           style:
                               FlutterFlowTheme.of(context).bodyMedium.override(
                                     font: GoogleFonts.poppins(
@@ -305,7 +208,9 @@ class _HostAddTeamWidgetState extends State<HostAddTeamWidget> {
                                       .labelMedium
                                       .fontStyle,
                                 ),
-                            hintText: 'Name',
+                            hintText: FFLocalizations.of(context).getText(
+                              '5t6hgt8q' /* Name */,
+                            ),
                             hintStyle: FlutterFlowTheme.of(context)
                                 .labelMedium
                                 .override(
@@ -472,37 +377,20 @@ class _HostAddTeamWidgetState extends State<HostAddTeamWidget> {
                   padding:
                       EdgeInsetsDirectional.fromSTEB(15.0, 15.0, 15.0, 0.0),
                   child: FFButtonWidget(
-                    onPressed: ((_model.nameNewmemberTextController.text ==
-                                    '') ||
-                            (FFAppState().selectedPosition == ''))
-                        ? null
-                        : () async {
-                            Navigator.pop(context);
-
-                            await TeamRecord.createDoc(
-                                    currentUserDocument!.salonRef!)
-                                .set(createTeamRecordData(
-                              name: _model.nameNewmemberTextController.text,
-                              position: FFAppState().selectedPosition,
-                              image:
-                                  _model.uploadedFileUrl_uploadDataTeamNewHost,
-                            ));
-                            FFAppState().selectedPosition = '';
-                            safeSetState(() {});
-                            safeSetState(() {
-                              _model.nameNewmemberTextController?.clear();
-                            });
-                            safeSetState(() {
-                              _model.isDataUploading_uploadDataTeamNewHost =
-                                  false;
-                              _model.uploadedLocalFile_uploadDataTeamNewHost =
-                                  FFUploadedFile(
-                                      bytes: Uint8List.fromList([]),
-                                      originalFilename: '');
-                              _model.uploadedFileUrl_uploadDataTeamNewHost = '';
-                            });
-                          },
-                    text: 'Save',
+                    onPressed:
+                        ((_model.nameNewmemberTextController.text ==
+                                        '') ||
+                                (FFAppState().selectedPosition == ''))
+                            ? null
+                            : () async {
+                                Navigator.pop(context);
+                                safeSetState(() {
+                                  _model.nameNewmemberTextController?.clear();
+                                });
+                              },
+                    text: FFLocalizations.of(context).getText(
+                      'itfw2b99' /* Save */,
+                    ),
                     options: FFButtonOptions(
                       width: double.infinity,
                       height: 50.0,

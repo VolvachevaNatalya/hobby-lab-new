@@ -62,7 +62,9 @@ class _ConfirmLoadingWidgetState extends State<ConfirmLoadingWidget> {
               Padding(
                 padding: EdgeInsetsDirectional.fromSTEB(0.0, 10.0, 0.0, 0.0),
                 child: Text(
-                  'Confirming...',
+                  FFLocalizations.of(context).getText(
+                    'ggfmkhmo' /* Confirming... */,
+                  ),
                   style: FlutterFlowTheme.of(context).bodyMedium.override(
                         font: GoogleFonts.poppins(
                           fontWeight: FontWeight.w500,

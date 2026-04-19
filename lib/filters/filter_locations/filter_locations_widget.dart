@@ -66,7 +66,9 @@ class _FilterLocationsWidgetState extends State<FilterLocationsWidget> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Locations',
+                      FFLocalizations.of(context).getText(
+                        'm02qna5k' /* Locations */,
+                      ),
                       style:
                           FlutterFlowTheme.of(context).headlineMedium.override(
                                 font: GoogleFonts.poppins(
@@ -207,7 +209,9 @@ class _FilterLocationsWidgetState extends State<FilterLocationsWidget> {
                           onPressed: () async {
                             Navigator.pop(context);
                           },
-                          text: 'Apply',
+                          text: FFLocalizations.of(context).getText(
+                            'yc3ycclm' /* Apply */,
+                          ),
                           icon: Icon(
                             FFIcons.kcheck,
                             size: 20.0,

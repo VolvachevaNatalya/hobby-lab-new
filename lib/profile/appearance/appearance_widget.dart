@@ -67,7 +67,9 @@ class _AppearanceWidgetState extends State<AppearanceWidget> {
             ),
           ),
           title: Text(
-            'Appearance',
+            FFLocalizations.of(context).getText(
+              'a2kvhyni' /* Appearance */,
+            ),
             style: FlutterFlowTheme.of(context).headlineMedium.override(
                   font: GoogleFonts.poppins(
                     fontWeight:
@@ -135,7 +137,9 @@ class _AppearanceWidgetState extends State<AppearanceWidget> {
                                     padding: EdgeInsetsDirectional.fromSTEB(
                                         0.0, 10.0, 0.0, 0.0),
                                     child: Text(
-                                      'Light mode',
+                                      FFLocalizations.of(context).getText(
+                                        '737i8npu' /* Light mode */,
+                                      ),
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
@@ -235,7 +239,9 @@ class _AppearanceWidgetState extends State<AppearanceWidget> {
                                     padding: EdgeInsetsDirectional.fromSTEB(
                                         0.0, 10.0, 0.0, 0.0),
                                     child: Text(
-                                      'Dark mode',
+                                      FFLocalizations.of(context).getText(
+                                        'ygb65e71' /* Dark mode */,
+                                      ),
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
@@ -334,7 +340,9 @@ class _AppearanceWidgetState extends State<AppearanceWidget> {
                                     padding: EdgeInsetsDirectional.fromSTEB(
                                         0.0, 10.0, 0.0, 0.0),
                                     child: Text(
-                                      'System mode',
+                                      FFLocalizations.of(context).getText(
+                                        'c83ppo9s' /* System mode */,
+                                      ),
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
@@ -405,7 +413,9 @@ class _AppearanceWidgetState extends State<AppearanceWidget> {
                 child: Padding(
                   padding: EdgeInsetsDirectional.fromSTEB(0.0, 15.0, 0.0, 0.0),
                   child: Text(
-                    'Choose your preferred appearance mode for the app.',
+                    FFLocalizations.of(context).getText(
+                      'nlbtzley' /* Choose your preferred appearan... */,
+                    ),
                     style: FlutterFlowTheme.of(context).bodyMedium.override(
                           font: GoogleFonts.poppins(
                             fontWeight: FlutterFlowTheme.of(context)

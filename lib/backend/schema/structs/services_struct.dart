@@ -199,7 +199,7 @@ Map<String, dynamic> getServicesFirestoreData(
   final firestoreData = mapToFirestore(services.toMap());
 
   // Add any Firestore field values
-  services.firestoreUtilData.fieldValues
+  mapToFirestore(services.firestoreUtilData.fieldValues)
       .forEach((k, v) => firestoreData[k] = v);
 
   return forFieldValue ? mergeNestedFields(firestoreData) : firestoreData;

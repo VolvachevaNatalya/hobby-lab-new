@@ -61,7 +61,9 @@ class _FilterPriceWidgetState extends State<FilterPriceWidget> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Price',
+                      FFLocalizations.of(context).getText(
+                        'h2isgbz7' /* Price */,
+                      ),
                       style:
                           FlutterFlowTheme.of(context).headlineMedium.override(
                                 font: GoogleFonts.poppins(
@@ -101,7 +103,9 @@ class _FilterPriceWidgetState extends State<FilterPriceWidget> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Maximum price',
+                      FFLocalizations.of(context).getText(
+                        'qgz1pcow' /* Maximum price */,
+                      ),
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             font: GoogleFonts.poppins(
                               fontWeight: FontWeight.w500,
@@ -171,7 +175,9 @@ class _FilterPriceWidgetState extends State<FilterPriceWidget> {
                           FFAppState().selectedPrice = 0.0;
                           safeSetState(() {});
                         },
-                        text: 'Clear filter',
+                        text: FFLocalizations.of(context).getText(
+                          'aoy4595r' /* Clear filter */,
+                        ),
                         options: FFButtonOptions(
                           height: 52.0,
                           padding: EdgeInsetsDirectional.fromSTEB(
@@ -209,7 +215,9 @@ class _FilterPriceWidgetState extends State<FilterPriceWidget> {
                           FFAppState().selectedPrice = _model.sliderValue!;
                           safeSetState(() {});
                         },
-                        text: 'Apply',
+                        text: FFLocalizations.of(context).getText(
+                          'aeolk8qe' /* Apply */,
+                        ),
                         icon: Icon(
                           FFIcons.kcheck,
                           size: 18.0,

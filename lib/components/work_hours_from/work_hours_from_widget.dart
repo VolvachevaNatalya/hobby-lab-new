@@ -77,7 +77,9 @@ class _WorkHoursFromWidgetState extends State<WorkHoursFromWidget> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'Opening hours',
+                          FFLocalizations.of(context).getText(
+                            '5pp4z3tv' /* Opening hours */,
+                          ),
                           style: FlutterFlowTheme.of(context)
                               .headlineMedium
                               .override(

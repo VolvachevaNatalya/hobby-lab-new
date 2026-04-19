@@ -176,6 +176,9 @@ class FFAppState extends ChangeNotifier {
     _safeInit(() {
       _Sorts = prefs.getStringList('ff_Sorts') ?? _Sorts;
     });
+    _safeInit(() {
+      _authToken = prefs.getString('ff_authToken') ?? _authToken;
+    });
   }
 
   void update(VoidCallback callback) {
@@ -1473,6 +1476,13 @@ class FFAppState extends ChangeNotifier {
   String get selectedSorting => _selectedSorting;
   set selectedSorting(String value) {
     _selectedSorting = value;
+  }
+
+  String _authToken = '';
+  String get authToken => _authToken;
+  set authToken(String value) {
+    _authToken = value;
+    prefs.setString('ff_authToken', value);
   }
 }
 

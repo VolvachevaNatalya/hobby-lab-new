@@ -69,7 +69,9 @@ class _PaymentmethodsWidgetState extends State<PaymentmethodsWidget> {
             ),
           ),
           title: Text(
-            'Payment',
+            FFLocalizations.of(context).getText(
+              '88tfxlo4' /* Payment */,
+            ),
             style: FlutterFlowTheme.of(context).headlineMedium.override(
                   font: GoogleFonts.poppins(
                     fontWeight:
@@ -167,7 +169,9 @@ class _PaymentmethodsWidgetState extends State<PaymentmethodsWidget> {
                                       ),
                                     ),
                                     Text(
-                                      'Connected',
+                                      FFLocalizations.of(context).getText(
+                                        'dklnwtij' /* Connected */,
+                                      ),
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
@@ -214,7 +218,9 @@ class _PaymentmethodsWidgetState extends State<PaymentmethodsWidget> {
                   onPressed: () async {
                     context.pushNamed(AddNewCardWidget.routeName);
                   },
-                  text: 'Add new card',
+                  text: FFLocalizations.of(context).getText(
+                    'mz487in8' /* Add new card */,
+                  ),
                   icon: Icon(
                     FFIcons.kplus,
                     size: 20.0,

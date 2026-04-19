@@ -52,7 +52,9 @@ class _EmptyUpcomeWidgetState extends State<EmptyUpcomeWidget> {
             ),
           ),
           Text(
-            'No bookings yet.',
+            FFLocalizations.of(context).getText(
+              'vk9agdu6' /* No bookings yet. */,
+            ),
             textAlign: TextAlign.center,
             style: FlutterFlowTheme.of(context).bodyMedium.override(
                   font: GoogleFonts.poppins(
@@ -67,7 +69,9 @@ class _EmptyUpcomeWidgetState extends State<EmptyUpcomeWidget> {
                 ),
           ),
           Text(
-            'You haven’t received any bookings yet. \nStay tuned!',
+            FFLocalizations.of(context).getText(
+              'pozhy4ts' /* You haven’t received any booki... */,
+            ),
             textAlign: TextAlign.center,
             style: FlutterFlowTheme.of(context).bodyMedium.override(
                   font: GoogleFonts.poppins(

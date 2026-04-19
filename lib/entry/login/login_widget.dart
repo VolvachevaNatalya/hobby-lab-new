@@ -1,5 +1,4 @@
-import '/auth/firebase_auth/auth_util.dart';
-import '/components/loading/loading_widget.dart';
+import '/backend/api_requests/api_calls.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
@@ -29,12 +28,22 @@ class _LoginWidgetState extends State<LoginWidget> {
     super.initState();
     _model = createModel(context, () => LoginModel());
 
-    _model.emailTextController ??=
-        TextEditingController(text: 'client@gmail.com');
+    _model.emailTextController ??= TextEditingController();
     _model.emailFocusNode ??= FocusNode();
 
-    _model.passwordTextController ??= TextEditingController(text: '11111111');
+    _model.passwordTextController ??= TextEditingController();
     _model.passwordFocusNode ??= FocusNode();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {
+          _model.emailTextController?.text =
+              FFLocalizations.of(context).getText(
+            'q6ihujdb' /* client@gmail.com */,
+          );
+          _model.passwordTextController?.text =
+              FFLocalizations.of(context).getText(
+            '49py83yb' /* 11111111 */,
+          );
+        }));
   }
 
   @override
@@ -65,7 +74,9 @@ class _LoginWidgetState extends State<LoginWidget> {
                 Align(
                   alignment: AlignmentDirectional(0.0, 0.0),
                   child: Text(
-                    'Welcome Back!',
+                    FFLocalizations.of(context).getText(
+                      'rsbzqtha' /* Welcome Back! */,
+                    ),
                     textAlign: TextAlign.center,
                     style: FlutterFlowTheme.of(context).bodyMedium.override(
                           font: GoogleFonts.poppins(
@@ -88,7 +99,9 @@ class _LoginWidgetState extends State<LoginWidget> {
                     padding:
                         EdgeInsetsDirectional.fromSTEB(0.0, 10.0, 0.0, 30.0),
                     child: Text(
-                      'Login to continue',
+                      FFLocalizations.of(context).getText(
+                        '0m8caepe' /* Login to continue */,
+                      ),
                       textAlign: TextAlign.center,
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             font: GoogleFonts.poppins(
@@ -113,7 +126,9 @@ class _LoginWidgetState extends State<LoginWidget> {
                     padding:
                         EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 10.0),
                     child: Text(
-                      'Email',
+                      FFLocalizations.of(context).getText(
+                        'gvl77jxn' /* Email */,
+                      ),
                       textAlign: TextAlign.center,
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             font: GoogleFonts.poppins(
@@ -159,7 +174,9 @@ class _LoginWidgetState extends State<LoginWidget> {
                                     .labelMedium
                                     .fontStyle,
                               ),
-                      hintText: 'TextField',
+                      hintText: FFLocalizations.of(context).getText(
+                        't1yx4ikg' /* TextField */,
+                      ),
                       hintStyle:
                           FlutterFlowTheme.of(context).labelMedium.override(
                                 font: GoogleFonts.poppins(
@@ -236,7 +253,9 @@ class _LoginWidgetState extends State<LoginWidget> {
                     padding:
                         EdgeInsetsDirectional.fromSTEB(0.0, 15.0, 0.0, 10.0),
                     child: Text(
-                      'Password',
+                      FFLocalizations.of(context).getText(
+                        'i1qn00rr' /* Password */,
+                      ),
                       textAlign: TextAlign.center,
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             font: GoogleFonts.poppins(
@@ -364,58 +383,95 @@ class _LoginWidgetState extends State<LoginWidget> {
                         .asValidator(context),
                   ),
                 ),
-                Builder(
-                  builder: (context) => Padding(
-                    padding:
-                        EdgeInsetsDirectional.fromSTEB(0.0, 20.0, 0.0, 0.0),
+                Padding(
+                  padding: EdgeInsetsDirectional.fromSTEB(0.0, 20.0, 0.0, 0.0),
+                  child: InkWell(
+                    splashColor: Colors.transparent,
+                    focusColor: Colors.transparent,
+                    hoverColor: Colors.transparent,
+                    highlightColor: Colors.transparent,
+                    onDoubleTap: () async {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            'CLICK',
+                            style: TextStyle(
+                              color: FlutterFlowTheme.of(context).primaryText,
+                            ),
+                          ),
+                          duration: Duration(milliseconds: 4000),
+                          backgroundColor:
+                              FlutterFlowTheme.of(context).secondary,
+                        ),
+                      );
+                      _model.apiResultz1g =
+                          await HobbyLabAPIGroup.loginCall.call(
+                        username: _model.emailTextController.text,
+                        password: _model.passwordTextController.text,
+                      );
+
+                      FFAppState().authToken =
+                          (_model.apiResultz1g?.bodyText ?? '');
+                      safeSetState(() {});
+
+                      safeSetState(() {});
+                    },
                     child: FFButtonWidget(
                       onPressed: () async {
-                        showDialog(
-                          context: context,
-                          builder: (dialogContext) {
-                            return Dialog(
-                              elevation: 0,
-                              insetPadding: EdgeInsets.zero,
-                              backgroundColor: Colors.transparent,
-                              alignment: AlignmentDirectional(0.0, 0.0)
-                                  .resolve(Directionality.of(context)),
-                              child: GestureDetector(
-                                onTap: () {
-                                  FocusScope.of(dialogContext).unfocus();
-                                  FocusManager.instance.primaryFocus?.unfocus();
-                                },
-                                child: LoadingWidget(),
+                        _model.apiResultddz =
+                            await HobbyLabAPIGroup.loginCall.call(
+                          username: _model.emailTextController.text,
+                          password: _model.passwordTextController.text,
+                        );
+
+                        if ((_model.apiResultddz?.succeeded ?? true)) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                'SUCCES!!!!',
+                                style: TextStyle(
+                                  color:
+                                      FlutterFlowTheme.of(context).primaryText,
+                                ),
                               ),
-                            );
-                          },
-                        );
+                              duration: Duration(milliseconds: 4000),
+                              backgroundColor:
+                                  FlutterFlowTheme.of(context).secondary,
+                            ),
+                          );
+                          FFAppState().authToken =
+                              HobbyLabAPIGroup.loginCall.accesstoken(
+                            (_model.apiResultddz?.jsonBody ?? ''),
+                          )!;
+                          safeSetState(() {});
 
-                        await Future.delayed(
-                          Duration(
-                            milliseconds: 2000,
-                          ),
-                        );
-                        GoRouter.of(context).prepareAuthEvent();
-
-                        final user = await authManager.signInWithEmail(
-                          context,
-                          _model.emailTextController.text,
-                          _model.passwordTextController.text,
-                        );
-                        if (user == null) {
-                          return;
-                        }
-
-                        if (valueOrDefault(currentUserDocument?.role, '') ==
-                            'Seller') {
-                          context.pushNamedAuth(
-                              HostHomePageWidget.routeName, context.mounted);
+                          context.pushNamed(HomePageWidget.routeName);
                         } else {
-                          context.pushNamedAuth(
-                              HomePageWidget.routeName, context.mounted);
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                FFLocalizations.of(context).getVariableText(
+                                  enText: 'Invalid login or password',
+                                  heText: 'שם משתמש או סיסמה שגויים',
+                                  ruText: 'Неверный логин или пароль',
+                                ),
+                                style: TextStyle(
+                                  color:
+                                      FlutterFlowTheme.of(context).primaryText,
+                                ),
+                              ),
+                              duration: Duration(milliseconds: 4000),
+                              backgroundColor:
+                                  FlutterFlowTheme.of(context).secondary,
+                            ),
+                          );
                         }
+
+                        safeSetState(() {});
                       },
-                      text: 'Login',
+                      text: FFLocalizations.of(context).getText(
+                        'dc3s8ivw' /* Login */,
+                      ),
                       options: FFButtonOptions(
                         width: double.infinity,
                         height: 45.0,
@@ -453,7 +509,9 @@ class _LoginWidgetState extends State<LoginWidget> {
                     onPressed: () async {
                       context.pushNamed(Login2Widget.routeName);
                     },
-                    text: 'Login as Provider',
+                    text: FFLocalizations.of(context).getText(
+                      'ksdyym6u' /* Login as Provider */,
+                    ),
                     options: FFButtonOptions(
                       width: double.infinity,
                       height: 45.0,
@@ -491,7 +549,9 @@ class _LoginWidgetState extends State<LoginWidget> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        'Don\'t have an account?',
+                        FFLocalizations.of(context).getText(
+                          'knnwkq30' /* Don't have an account? */,
+                        ),
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
                               font: GoogleFonts.poppins(
                                 fontWeight: FlutterFlowTheme.of(context)
@@ -522,7 +582,9 @@ class _LoginWidgetState extends State<LoginWidget> {
                             context.pushNamed(RegisterWidget.routeName);
                           },
                           child: Text(
-                            'Sign up',
+                            FFLocalizations.of(context).getText(
+                              '03xnswmo' /* Sign up */,
+                            ),
                             style: FlutterFlowTheme.of(context)
                                 .bodyMedium
                                 .override(
@@ -564,7 +626,9 @@ class _LoginWidgetState extends State<LoginWidget> {
                         ),
                       ),
                       Text(
-                        'or',
+                        FFLocalizations.of(context).getText(
+                          'hj0fz01e' /* or */,
+                        ),
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
                               font: GoogleFonts.poppins(
                                 fontWeight: FlutterFlowTheme.of(context)
@@ -623,7 +687,9 @@ class _LoginWidgetState extends State<LoginWidget> {
                             ),
                           ),
                           Text(
-                            'Sign in with Apple',
+                            FFLocalizations.of(context).getText(
+                              '71qfly7l' /* Sign in with Apple */,
+                            ),
                             style: FlutterFlowTheme.of(context)
                                 .bodyMedium
                                 .override(
@@ -674,7 +740,9 @@ class _LoginWidgetState extends State<LoginWidget> {
                             ),
                           ),
                           Text(
-                            'Continue with Google',
+                            FFLocalizations.of(context).getText(
+                              'uqf45ny3' /* Continue with Google */,
+                            ),
                             style: FlutterFlowTheme.of(context)
                                 .bodyMedium
                                 .override(
@@ -725,7 +793,9 @@ class _LoginWidgetState extends State<LoginWidget> {
                             ),
                           ),
                           Text(
-                            'Continue with Facebook',
+                            FFLocalizations.of(context).getText(
+                              '6hqnp5ck' /* Continue with Facebook */,
+                            ),
                             style: FlutterFlowTheme.of(context)
                                 .bodyMedium
                                 .override(

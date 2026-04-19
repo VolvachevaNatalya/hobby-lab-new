@@ -1,4 +1,3 @@
-import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -6,9 +5,10 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/host_side/host_team/host_add_team/host_add_team_widget.dart';
 import '/host_side/host_team/host_team_card/host_team_card_widget.dart';
-import '/shimmer/shimmer_added_team_card/shimmer_added_team_card_widget.dart';
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'host_my_team_model.dart';
 export 'host_my_team_model.dart';
 
@@ -70,7 +70,9 @@ class _HostMyTeamWidgetState extends State<HostMyTeamWidget> {
             ),
           ),
           title: Text(
-            'My Team',
+            FFLocalizations.of(context).getText(
+              'v22uykdj' /* My Team */,
+            ),
             style: FlutterFlowTheme.of(context).bodyMedium.override(
                   font: GoogleFonts.poppins(
                     fontWeight: FontWeight.w600,
@@ -107,49 +109,24 @@ class _HostMyTeamWidgetState extends State<HostMyTeamWidget> {
                     children: [
                       Align(
                         alignment: AlignmentDirectional(-1.0, 0.0),
-                        child: AuthUserStreamWidget(
-                          builder: (context) => StreamBuilder<List<TeamRecord>>(
-                            stream: queryTeamRecord(
-                              parent: currentUserDocument?.salonRef,
+                        child: Wrap(
+                          spacing: 15.0,
+                          runSpacing: 15.0,
+                          alignment: WrapAlignment.spaceBetween,
+                          crossAxisAlignment: WrapCrossAlignment.start,
+                          direction: Axis.horizontal,
+                          runAlignment: WrapAlignment.spaceBetween,
+                          verticalDirection: VerticalDirection.down,
+                          clipBehavior: Clip.none,
+                          children: [
+                            wrapWithModel(
+                              model: _model.hostTeamCardModel,
+                              updateCallback: () => safeSetState(() {}),
+                              child: HostTeamCardWidget(
+                                teamData: wrapRecord,
+                              ),
                             ),
-                            builder: (context, snapshot) {
-                              // Customize what your widget looks like when it's loading.
-                              if (!snapshot.hasData) {
-                                return ShimmerAddedTeamCardWidget();
-                              }
-                              List<TeamRecord> wrapTeamRecordList =
-                                  snapshot.data!;
-
-                              return Wrap(
-                                spacing: 15.0,
-                                runSpacing: 15.0,
-                                alignment: WrapAlignment.spaceBetween,
-                                crossAxisAlignment: WrapCrossAlignment.start,
-                                direction: Axis.horizontal,
-                                runAlignment: WrapAlignment.spaceBetween,
-                                verticalDirection: VerticalDirection.down,
-                                clipBehavior: Clip.none,
-                                children: List.generate(
-                                    wrapTeamRecordList.length, (wrapIndex) {
-                                  final wrapTeamRecord =
-                                      wrapTeamRecordList[wrapIndex];
-                                  return wrapWithModel(
-                                    model: _model.hostTeamCardModels.getModel(
-                                      wrapTeamRecord.reference.id,
-                                      wrapIndex,
-                                    ),
-                                    updateCallback: () => safeSetState(() {}),
-                                    child: HostTeamCardWidget(
-                                      key: Key(
-                                        'Keyiy8_${wrapTeamRecord.reference.id}',
-                                      ),
-                                      teamData: wrapTeamRecord,
-                                    ),
-                                  );
-                                }),
-                              );
-                            },
-                          ),
+                          ],
                         ),
                       ),
                     ]
@@ -181,7 +158,9 @@ class _HostMyTeamWidgetState extends State<HostMyTeamWidget> {
                     },
                   ).then((value) => safeSetState(() {}));
                 },
-                text: 'Add new',
+                text: FFLocalizations.of(context).getText(
+                  'wf6419jb' /* Add new */,
+                ),
                 icon: Icon(
                   FFIcons.kplus,
                   size: 20.0,

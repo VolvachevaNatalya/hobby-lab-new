@@ -85,7 +85,9 @@ class _AddServicesWidgetState extends State<AddServicesWidget> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'Add new service',
+                            FFLocalizations.of(context).getText(
+                              'cqwnd9ys' /* Add new service */,
+                            ),
                             style: FlutterFlowTheme.of(context)
                                 .headlineMedium
                                 .override(
@@ -156,7 +158,9 @@ class _AddServicesWidgetState extends State<AddServicesWidget> {
                                         .labelMedium
                                         .fontStyle,
                                   ),
-                              hintText: 'Service name',
+                              hintText: FFLocalizations.of(context).getText(
+                                '7wpja8ja' /* Service name */,
+                              ),
                               hintStyle: FlutterFlowTheme.of(context)
                                   .labelMedium
                                   .override(
@@ -268,7 +272,9 @@ class _AddServicesWidgetState extends State<AddServicesWidget> {
                                         .labelMedium
                                         .fontStyle,
                                   ),
-                              hintText: 'Service price',
+                              hintText: FFLocalizations.of(context).getText(
+                                's2cfqlk3' /* Service price */,
+                              ),
                               hintStyle: FlutterFlowTheme.of(context)
                                   .labelMedium
                                   .override(
@@ -424,7 +430,9 @@ class _AddServicesWidgetState extends State<AddServicesWidget> {
                                           );
                                         } else {
                                           return Text(
-                                            'Select duration',
+                                            FFLocalizations.of(context).getText(
+                                              't5ej77nw' /* Select duration */,
+                                            ),
                                             style: FlutterFlowTheme.of(context)
                                                 .bodyMedium
                                                 .override(
@@ -566,7 +574,9 @@ class _AddServicesWidgetState extends State<AddServicesWidget> {
                               _model.servicePriceTextController?.clear();
                             });
                           },
-                          text: 'Cancel',
+                          text: FFLocalizations.of(context).getText(
+                            '882hfv6q' /* Cancel */,
+                          ),
                           options: FFButtonOptions(
                             height: 50.0,
                             padding: EdgeInsetsDirectional.fromSTEB(
@@ -624,7 +634,9 @@ class _AddServicesWidgetState extends State<AddServicesWidget> {
                                   FFAppState().selectedCategory = '';
                                   safeSetState(() {});
                                 },
-                          text: 'Save',
+                          text: FFLocalizations.of(context).getText(
+                            '7pvtprbb' /* Save */,
+                          ),
                           options: FFButtonOptions(
                             height: 50.0,
                             padding: EdgeInsetsDirectional.fromSTEB(

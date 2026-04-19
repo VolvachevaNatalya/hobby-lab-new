@@ -65,7 +65,9 @@ class _ScanWidgetState extends State<ScanWidget> {
             ),
           ),
           title: Text(
-            'Security',
+            FFLocalizations.of(context).getText(
+              'npjhnk6p' /* Security */,
+            ),
             style: FlutterFlowTheme.of(context).headlineMedium.override(
                   font: GoogleFonts.poppins(
                     fontWeight:
@@ -105,7 +107,9 @@ class _ScanWidgetState extends State<ScanWidget> {
                       mainAxisSize: MainAxisSize.max,
                       children: [
                         Text(
-                          'Scan QR Code',
+                          FFLocalizations.of(context).getText(
+                            'ij1kxq3k' /* Scan QR Code */,
+                          ),
                           textAlign: TextAlign.center,
                           style:
                               FlutterFlowTheme.of(context).bodyMedium.override(
@@ -127,7 +131,9 @@ class _ScanWidgetState extends State<ScanWidget> {
                           padding: EdgeInsetsDirectional.fromSTEB(
                               0.0, 10.0, 0.0, 0.0),
                           child: Text(
-                            'Scan the QR code below to get connected',
+                            FFLocalizations.of(context).getText(
+                              'aezchg9a' /* Scan the QR code below to get ... */,
+                            ),
                             textAlign: TextAlign.center,
                             style: FlutterFlowTheme.of(context)
                                 .bodyMedium

@@ -1,4 +1,3 @@
-import '/auth/firebase_auth/auth_util.dart';
 import '/components/loading/loading_widget.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -32,12 +31,22 @@ class _RegisterWidgetState extends State<RegisterWidget> {
     _model.nameTextController ??= TextEditingController();
     _model.nameFocusNode ??= FocusNode();
 
-    _model.emailTextController ??=
-        TextEditingController(text: 'client@gmail.com');
+    _model.emailTextController ??= TextEditingController();
     _model.emailFocusNode ??= FocusNode();
 
-    _model.passwordTextController ??= TextEditingController(text: '11111111');
+    _model.passwordTextController ??= TextEditingController();
     _model.passwordFocusNode ??= FocusNode();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {
+          _model.emailTextController?.text =
+              FFLocalizations.of(context).getText(
+            'wgxvlnjy' /* client@gmail.com */,
+          );
+          _model.passwordTextController?.text =
+              FFLocalizations.of(context).getText(
+            '121z231l' /* 11111111 */,
+          );
+        }));
   }
 
   @override
@@ -68,7 +77,9 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                 Align(
                   alignment: AlignmentDirectional(0.0, 0.0),
                   child: Text(
-                    'Create New Account 🔒',
+                    FFLocalizations.of(context).getText(
+                      'aokgglpp' /* Create New Account 🔒 */,
+                    ),
                     textAlign: TextAlign.center,
                     style: FlutterFlowTheme.of(context).bodyMedium.override(
                           font: GoogleFonts.poppins(
@@ -91,7 +102,9 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                     padding:
                         EdgeInsetsDirectional.fromSTEB(0.0, 10.0, 0.0, 30.0),
                     child: Text(
-                      'Create your account in seconds. Your privacy is important to us.',
+                      FFLocalizations.of(context).getText(
+                        '354ahizr' /* Create your account in seconds... */,
+                      ),
                       textAlign: TextAlign.center,
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             font: GoogleFonts.poppins(
@@ -116,7 +129,9 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                     padding:
                         EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 15.0),
                     child: Text(
-                      'Full name',
+                      FFLocalizations.of(context).getText(
+                        'gu4ggkwg' /* Full name */,
+                      ),
                       textAlign: TextAlign.center,
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             font: GoogleFonts.poppins(
@@ -162,7 +177,9 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                     .labelMedium
                                     .fontStyle,
                               ),
-                      hintText: 'Enter your name',
+                      hintText: FFLocalizations.of(context).getText(
+                        'gwkbue17' /* Enter your name */,
+                      ),
                       hintStyle:
                           FlutterFlowTheme.of(context).labelMedium.override(
                                 font: GoogleFonts.poppins(
@@ -240,7 +257,9 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                     padding:
                         EdgeInsetsDirectional.fromSTEB(0.0, 15.0, 0.0, 15.0),
                     child: Text(
-                      'Email',
+                      FFLocalizations.of(context).getText(
+                        '765tz9sg' /* Email */,
+                      ),
                       textAlign: TextAlign.center,
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             font: GoogleFonts.poppins(
@@ -286,7 +305,9 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                     .labelMedium
                                     .fontStyle,
                               ),
-                      hintText: 'TextField',
+                      hintText: FFLocalizations.of(context).getText(
+                        'zfsrnhpq' /* TextField */,
+                      ),
                       hintStyle:
                           FlutterFlowTheme.of(context).labelMedium.override(
                                 font: GoogleFonts.poppins(
@@ -363,7 +384,9 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                     padding:
                         EdgeInsetsDirectional.fromSTEB(0.0, 15.0, 0.0, 15.0),
                     child: Text(
-                      'Password',
+                      FFLocalizations.of(context).getText(
+                        '9oorhyjx' /* Password */,
+                      ),
                       textAlign: TextAlign.center,
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             font: GoogleFonts.poppins(
@@ -522,27 +545,10 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                             milliseconds: 2000,
                           ),
                         );
-                        GoRouter.of(context).prepareAuthEvent();
-
-                        final user = await authManager.signInWithEmail(
-                          context,
-                          _model.emailTextController.text,
-                          _model.passwordTextController.text,
-                        );
-                        if (user == null) {
-                          return;
-                        }
-
-                        if (valueOrDefault(currentUserDocument?.role, '') ==
-                            'Seller') {
-                          context.pushNamedAuth(
-                              HostHomePageWidget.routeName, context.mounted);
-                        } else {
-                          context.pushNamedAuth(
-                              HomePageWidget.routeName, context.mounted);
-                        }
                       },
-                      text: 'Sign up',
+                      text: FFLocalizations.of(context).getText(
+                        '5zczn3g5' /* Sign up */,
+                      ),
                       options: FFButtonOptions(
                         width: double.infinity,
                         height: 45.0,
@@ -581,7 +587,9 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        'Already have an account?',
+                        FFLocalizations.of(context).getText(
+                          'jovdtwm5' /* Already have an account? */,
+                        ),
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
                               font: GoogleFonts.poppins(
                                 fontWeight: FlutterFlowTheme.of(context)
@@ -612,7 +620,9 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                             context.pushNamed(LoginWidget.routeName);
                           },
                           child: Text(
-                            'Sign in',
+                            FFLocalizations.of(context).getText(
+                              'bwiqzjv4' /* Sign in */,
+                            ),
                             style: FlutterFlowTheme.of(context)
                                 .bodyMedium
                                 .override(
@@ -654,7 +664,9 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                         ),
                       ),
                       Text(
-                        'or',
+                        FFLocalizations.of(context).getText(
+                          '76mslmfj' /* or */,
+                        ),
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
                               font: GoogleFonts.poppins(
                                 fontWeight: FlutterFlowTheme.of(context)
@@ -713,7 +725,9 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                             ),
                           ),
                           Text(
-                            'Sign in with Apple',
+                            FFLocalizations.of(context).getText(
+                              'u73inn0u' /* Sign in with Apple */,
+                            ),
                             style: FlutterFlowTheme.of(context)
                                 .bodyMedium
                                 .override(
@@ -764,7 +778,9 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                             ),
                           ),
                           Text(
-                            'Continue with Google',
+                            FFLocalizations.of(context).getText(
+                              'ruu6ysu3' /* Continue with Google */,
+                            ),
                             style: FlutterFlowTheme.of(context)
                                 .bodyMedium
                                 .override(
@@ -815,7 +831,9 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                             ),
                           ),
                           Text(
-                            'Continue with Facebook',
+                            FFLocalizations.of(context).getText(
+                              'illegwpg' /* Continue with Facebook */,
+                            ),
                             style: FlutterFlowTheme.of(context)
                                 .bodyMedium
                                 .override(

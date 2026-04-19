@@ -21,10 +21,6 @@ class EditProfileModel extends FlutterFlowModel<EditProfileWidget> {
   FocusNode? ageFocusNode;
   TextEditingController? ageTextController;
   String? Function(BuildContext, String?)? ageTextControllerValidator;
-  bool isDataUploading_uploadDataPrpfileFirebase = false;
-  FFUploadedFile uploadedLocalFile_uploadDataPrpfileFirebase =
-      FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
-  String uploadedFileUrl_uploadDataPrpfileFirebase = '';
 
   @override
   void initState(BuildContext context) {}

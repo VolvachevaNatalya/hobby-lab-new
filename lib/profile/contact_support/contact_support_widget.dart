@@ -65,7 +65,9 @@ class _ContactSupportWidgetState extends State<ContactSupportWidget> {
             ),
           ),
           title: Text(
-            'Contact support',
+            FFLocalizations.of(context).getText(
+              '6asg0tw5' /* Contact support */,
+            ),
             style: FlutterFlowTheme.of(context).headlineMedium.override(
                   font: GoogleFonts.poppins(
                     fontWeight:
@@ -128,7 +130,9 @@ class _ContactSupportWidgetState extends State<ContactSupportWidget> {
                         padding:
                             EdgeInsetsDirectional.fromSTEB(15.0, 0.0, 0.0, 0.0),
                         child: Text(
-                          'Website',
+                          FFLocalizations.of(context).getText(
+                            'ggkhyk6t' /* Website */,
+                          ),
                           style:
                               FlutterFlowTheme.of(context).bodyMedium.override(
                                     font: GoogleFonts.poppins(
@@ -189,7 +193,9 @@ class _ContactSupportWidgetState extends State<ContactSupportWidget> {
                         padding:
                             EdgeInsetsDirectional.fromSTEB(15.0, 0.0, 0.0, 0.0),
                         child: Text(
-                          'Customer support',
+                          FFLocalizations.of(context).getText(
+                            'aytekgqo' /* Customer support */,
+                          ),
                           style:
                               FlutterFlowTheme.of(context).bodyMedium.override(
                                     font: GoogleFonts.poppins(
@@ -250,7 +256,9 @@ class _ContactSupportWidgetState extends State<ContactSupportWidget> {
                         padding:
                             EdgeInsetsDirectional.fromSTEB(15.0, 0.0, 0.0, 0.0),
                         child: Text(
-                          'Facebook',
+                          FFLocalizations.of(context).getText(
+                            '4y05qmuq' /* Facebook */,
+                          ),
                           style:
                               FlutterFlowTheme.of(context).bodyMedium.override(
                                     font: GoogleFonts.poppins(
@@ -314,7 +322,9 @@ class _ContactSupportWidgetState extends State<ContactSupportWidget> {
                         padding:
                             EdgeInsetsDirectional.fromSTEB(15.0, 0.0, 0.0, 0.0),
                         child: Text(
-                          'Whatsapp',
+                          FFLocalizations.of(context).getText(
+                            'bbrptsq1' /* Whatsapp */,
+                          ),
                           style:
                               FlutterFlowTheme.of(context).bodyMedium.override(
                                     font: GoogleFonts.poppins(
@@ -375,7 +385,9 @@ class _ContactSupportWidgetState extends State<ContactSupportWidget> {
                         padding:
                             EdgeInsetsDirectional.fromSTEB(15.0, 0.0, 0.0, 0.0),
                         child: Text(
-                          'Telegram',
+                          FFLocalizations.of(context).getText(
+                            'sus8hofi' /* Telegram */,
+                          ),
                           style:
                               FlutterFlowTheme.of(context).bodyMedium.override(
                                     font: GoogleFonts.poppins(
@@ -439,7 +451,9 @@ class _ContactSupportWidgetState extends State<ContactSupportWidget> {
                         padding:
                             EdgeInsetsDirectional.fromSTEB(15.0, 0.0, 0.0, 0.0),
                         child: Text(
-                          'Instagram',
+                          FFLocalizations.of(context).getText(
+                            'ca6gkwhw' /* Instagram */,
+                          ),
                           style:
                               FlutterFlowTheme.of(context).bodyMedium.override(
                                     font: GoogleFonts.poppins(

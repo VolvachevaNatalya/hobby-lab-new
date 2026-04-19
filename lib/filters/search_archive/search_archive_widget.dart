@@ -1,5 +1,4 @@
 import '/backend/backend.dart';
-import '/components/no_salon_found/no_salon_found_widget.dart';
 import '/components/salons_card/salons_card_widget.dart';
 import '/filters/filter_locations/filter_locations_widget.dart';
 import '/filters/filter_price/filter_price_widget.dart';
@@ -9,14 +8,16 @@ import '/flutter_flow/flutter_flow_animations.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
 import '/host_side/sort_modal/sort_modal_widget.dart';
 import '/shimmer/category_text_shimmer/category_text_shimmer_widget.dart';
-import '/shimmer/salon_card_vertical_shimmer/salon_card_vertical_shimmer_widget.dart';
-import '/flutter_flow/custom_functions.dart' as functions;
+import 'dart:math';
+import 'dart:ui';
 import '/index.dart';
 import 'package:sticky_headers/sticky_headers.dart';
 import 'package:aligned_dialog/aligned_dialog.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -197,7 +198,9 @@ class _SearchArchiveWidgetState extends State<SearchArchiveWidget>
                                       padding: EdgeInsetsDirectional.fromSTEB(
                                           15.0, 0.0, 0.0, 0.0),
                                       child: Text(
-                                        'New york, street 21...',
+                                        FFLocalizations.of(context).getText(
+                                          'szzwap5n' /* New york, street 21... */,
+                                        ),
                                         style: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
@@ -303,7 +306,10 @@ class _SearchArchiveWidgetState extends State<SearchArchiveWidget>
                                                     .fromSTEB(
                                                         10.0, 0.0, 10.0, 0.0),
                                                 child: Text(
-                                                  'Price',
+                                                  FFLocalizations.of(context)
+                                                      .getText(
+                                                    'rithidw4' /* Price */,
+                                                  ),
                                                   style: FlutterFlowTheme.of(
                                                           context)
                                                       .titleSmall
@@ -626,7 +632,10 @@ class _SearchArchiveWidgetState extends State<SearchArchiveWidget>
                                                     .fromSTEB(
                                                         10.0, 0.0, 10.0, 0.0),
                                                 child: Text(
-                                                  'Type',
+                                                  FFLocalizations.of(context)
+                                                      .getText(
+                                                    'bfjngoxy' /* Type */,
+                                                  ),
                                                   style: FlutterFlowTheme.of(
                                                           context)
                                                       .titleSmall
@@ -720,7 +729,10 @@ class _SearchArchiveWidgetState extends State<SearchArchiveWidget>
                                                     .fromSTEB(
                                                         10.0, 0.0, 10.0, 0.0),
                                                 child: Text(
-                                                  'Rating',
+                                                  FFLocalizations.of(context)
+                                                      .getText(
+                                                    'c9zq06xz' /* Rating */,
+                                                  ),
                                                   style: FlutterFlowTheme.of(
                                                           context)
                                                       .titleSmall
@@ -928,7 +940,10 @@ class _SearchArchiveWidgetState extends State<SearchArchiveWidget>
                                                     .fromSTEB(
                                                         10.0, 0.0, 10.0, 0.0),
                                                 child: Text(
-                                                  'Location',
+                                                  FFLocalizations.of(context)
+                                                      .getText(
+                                                    'quwc099c' /* Location */,
+                                                  ),
                                                   style: FlutterFlowTheme.of(
                                                           context)
                                                       .titleSmall
@@ -1183,7 +1198,9 @@ class _SearchArchiveWidgetState extends State<SearchArchiveWidget>
                                       padding: EdgeInsetsDirectional.fromSTEB(
                                           0.0, 14.0, 8.0, 14.0),
                                       child: Text(
-                                        'Sort by',
+                                        FFLocalizations.of(context).getText(
+                                          'dt2zp3kj' /* Sort by */,
+                                        ),
                                         style: FlutterFlowTheme.of(context)
                                             .labelLarge
                                             .override(
@@ -1223,91 +1240,31 @@ class _SearchArchiveWidgetState extends State<SearchArchiveWidget>
                       Padding(
                         padding: EdgeInsetsDirectional.fromSTEB(
                             15.0, 1.0, 15.0, 0.0),
-                        child: StreamBuilder<List<SalonsRecord>>(
-                          stream: querySalonsRecord(
-                            queryBuilder: (salonsRecord) => salonsRecord
-                                .where(
-                                  'salon_Type',
-                                  isEqualTo:
-                                      FFAppState().selectedSalonType != ''
-                                          ? FFAppState().selectedSalonType
-                                          : null,
-                                )
-                                .where(
-                                  'salon_Ratings',
-                                  arrayContains: functions
-                                      .intOrNull(FFAppState().selectedRating),
-                                )
-                                .where(
-                                  'salon_location',
-                                  isEqualTo: FFAppState().selectedLocation != ''
-                                      ? FFAppState().selectedLocation
-                                      : null,
-                                ),
-                          ),
-                          builder: (context, snapshot) {
-                            // Customize what your widget looks like when it's loading.
-                            if (!snapshot.hasData) {
-                              return SalonCardVerticalShimmerWidget();
-                            }
-                            List<SalonsRecord> listViewSalonsRecordList =
-                                snapshot.data!;
-                            if (listViewSalonsRecordList.isEmpty) {
-                              return Container(
-                                height: MediaQuery.sizeOf(context).height * 0.6,
-                                child: NoSalonFoundWidget(),
-                              );
-                            }
-
-                            return ListView.separated(
-                              padding: EdgeInsets.zero,
-                              primary: false,
-                              shrinkWrap: true,
-                              scrollDirection: Axis.vertical,
-                              itemCount: listViewSalonsRecordList.length,
-                              separatorBuilder: (_, __) =>
-                                  SizedBox(height: 15.0),
-                              itemBuilder: (context, listViewIndex) {
-                                final listViewSalonsRecord =
-                                    listViewSalonsRecordList[listViewIndex];
-                                return InkWell(
-                                  splashColor: Colors.transparent,
-                                  focusColor: Colors.transparent,
-                                  hoverColor: Colors.transparent,
-                                  highlightColor: Colors.transparent,
-                                  onTap: () async {
-                                    context.pushNamed(
-                                      SalonDetailsWidget.routeName,
-                                      queryParameters: {
-                                        'data': serializeParam(
-                                          listViewSalonsRecord,
-                                          ParamType.Document,
-                                        ),
-                                      }.withoutNulls,
-                                      extra: <String, dynamic>{
-                                        'data': listViewSalonsRecord,
-                                      },
-                                    );
-                                  },
-                                  child: wrapWithModel(
-                                    model: _model.salonsCardModels.getModel(
-                                      listViewSalonsRecord.reference.id,
-                                      listViewIndex,
-                                    ),
-                                    updateCallback: () => safeSetState(() {}),
-                                    child: SalonsCardWidget(
-                                      key: Key(
-                                        'Keymuw_${listViewSalonsRecord.reference.id}',
-                                      ),
-                                      salonData: listViewSalonsRecord,
-                                    ),
-                                  ),
-                                );
+                        child: ListView(
+                          padding: EdgeInsets.zero,
+                          primary: false,
+                          shrinkWrap: true,
+                          scrollDirection: Axis.vertical,
+                          children: [
+                            InkWell(
+                              splashColor: Colors.transparent,
+                              focusColor: Colors.transparent,
+                              hoverColor: Colors.transparent,
+                              highlightColor: Colors.transparent,
+                              onTap: () async {
+                                context.pushNamed(SalonDetailsWidget.routeName);
                               },
-                            ).animateOnPageLoad(
-                                animationsMap['listViewOnPageLoadAnimation']!);
-                          },
-                        ),
+                              child: wrapWithModel(
+                                model: _model.salonsCardModel,
+                                updateCallback: () => safeSetState(() {}),
+                                child: SalonsCardWidget(
+                                  salonData: listViewRecord,
+                                ),
+                              ),
+                            ),
+                          ].divide(SizedBox(height: 15.0)),
+                        ).animateOnPageLoad(
+                            animationsMap['listViewOnPageLoadAnimation']!),
                       ),
                     ].addToEnd(SizedBox(height: 20.0)),
                   ),

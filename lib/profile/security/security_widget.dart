@@ -70,7 +70,9 @@ class _SecurityWidgetState extends State<SecurityWidget> {
             ),
           ),
           title: Text(
-            'Security',
+            FFLocalizations.of(context).getText(
+              'ravy9kfm' /* Security */,
+            ),
             style: FlutterFlowTheme.of(context).headlineMedium.override(
                   font: GoogleFonts.poppins(
                     fontWeight:
@@ -105,7 +107,9 @@ class _SecurityWidgetState extends State<SecurityWidget> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Biometric ID',
+                          FFLocalizations.of(context).getText(
+                            '6lkbrb7y' /* Biometric ID */,
+                          ),
                           style:
                               FlutterFlowTheme.of(context).bodyMedium.override(
                                     font: GoogleFonts.poppins(
@@ -184,7 +188,9 @@ class _SecurityWidgetState extends State<SecurityWidget> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Face ID ',
+                          FFLocalizations.of(context).getText(
+                            'r47kfsqx' /* Face ID  */,
+                          ),
                           style:
                               FlutterFlowTheme.of(context).bodyMedium.override(
                                     font: GoogleFonts.poppins(
@@ -263,7 +269,9 @@ class _SecurityWidgetState extends State<SecurityWidget> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Google authenticator (2FA)',
+                          FFLocalizations.of(context).getText(
+                            'df3yso2f' /* Google authenticator (2FA) */,
+                          ),
                           style:
                               FlutterFlowTheme.of(context).bodyMedium.override(
                                     font: GoogleFonts.poppins(
@@ -343,7 +351,9 @@ class _SecurityWidgetState extends State<SecurityWidget> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Password',
+                          FFLocalizations.of(context).getText(
+                            'gr9lh59i' /* Password */,
+                          ),
                           style:
                               FlutterFlowTheme.of(context).bodyMedium.override(
                                     font: GoogleFonts.poppins(
@@ -361,7 +371,9 @@ class _SecurityWidgetState extends State<SecurityWidget> {
                                   ),
                         ),
                         Text(
-                          'Set a unique password.',
+                          FFLocalizations.of(context).getText(
+                            'bhesb7mh' /* Set a unique password. */,
+                          ),
                           style: FlutterFlowTheme.of(context)
                               .bodyMedium
                               .override(
@@ -387,7 +399,9 @@ class _SecurityWidgetState extends State<SecurityWidget> {
                       onPressed: () {
                         print('Button pressed ...');
                       },
-                      text: 'Set password',
+                      text: FFLocalizations.of(context).getText(
+                        'alkn3rwd' /* Set password */,
+                      ),
                       options: FFButtonOptions(
                         height: 40.0,
                         padding: EdgeInsetsDirectional.fromSTEB(
@@ -452,7 +466,9 @@ class _SecurityWidgetState extends State<SecurityWidget> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'Device Management',
+                                    FFLocalizations.of(context).getText(
+                                      'zmckqo30' /* Device Management */,
+                                    ),
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
@@ -482,7 +498,9 @@ class _SecurityWidgetState extends State<SecurityWidget> {
                                         padding: EdgeInsetsDirectional.fromSTEB(
                                             0.0, 10.0, 0.0, 0.0),
                                         child: Text(
-                                          'Manage your account on the various devices.',
+                                          FFLocalizations.of(context).getText(
+                                            'dq2l3pdm' /* Manage your account on the var... */,
+                                          ),
                                           style: FlutterFlowTheme.of(context)
                                               .bodyMedium
                                               .override(
@@ -571,7 +589,9 @@ class _SecurityWidgetState extends State<SecurityWidget> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'Delete account',
+                                    FFLocalizations.of(context).getText(
+                                      'op5s18lp' /* Delete account */,
+                                    ),
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
@@ -603,7 +623,9 @@ class _SecurityWidgetState extends State<SecurityWidget> {
                                         padding: EdgeInsetsDirectional.fromSTEB(
                                             0.0, 10.0, 0.0, 0.0),
                                         child: Text(
-                                          'Erase your account and data for good. Please proceed carefully.',
+                                          FFLocalizations.of(context).getText(
+                                            '7hjkpsaa' /* Erase your account and data fo... */,
+                                          ),
                                           style: FlutterFlowTheme.of(context)
                                               .bodyMedium
                                               .override(

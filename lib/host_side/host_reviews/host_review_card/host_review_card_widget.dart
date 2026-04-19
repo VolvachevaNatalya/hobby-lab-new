@@ -148,7 +148,15 @@ class _HostReviewCardWidgetState extends State<HostReviewCardWidget> {
                                   ),
                         ),
                         Text(
-                          '${dateTimeFormat("MMMEd", widget.reviewData?.createdAt)} At ${dateTimeFormat("jm", widget.reviewData?.createdAt)}',
+                          '${dateTimeFormat(
+                            "MMMEd",
+                            widget.reviewData?.createdAt,
+                            locale: FFLocalizations.of(context).languageCode,
+                          )} At ${dateTimeFormat(
+                            "jm",
+                            widget.reviewData?.createdAt,
+                            locale: FFLocalizations.of(context).languageCode,
+                          )}',
                           style: FlutterFlowTheme.of(context)
                               .bodyMedium
                               .override(

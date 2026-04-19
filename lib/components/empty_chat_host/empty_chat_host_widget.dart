@@ -52,7 +52,9 @@ class _EmptyChatHostWidgetState extends State<EmptyChatHostWidget> {
             ),
           ),
           Text(
-            'No chats yet',
+            FFLocalizations.of(context).getText(
+              'bo4x6k7c' /* No chats yet */,
+            ),
             textAlign: TextAlign.center,
             style: FlutterFlowTheme.of(context).bodyMedium.override(
                   font: GoogleFonts.poppins(
@@ -67,7 +69,9 @@ class _EmptyChatHostWidgetState extends State<EmptyChatHostWidget> {
                 ),
           ),
           Text(
-            'Once clients message you, their chats will \nappear here.',
+            FFLocalizations.of(context).getText(
+              'fk5tyyyp' /* Once clients message you, thei... */,
+            ),
             textAlign: TextAlign.center,
             style: FlutterFlowTheme.of(context).bodyMedium.override(
                   font: GoogleFonts.poppins(

@@ -1,14 +1,14 @@
 import '/auth/firebase_auth/auth_util.dart';
-import '/backend/backend.dart';
+import '/backend/api_requests/api_calls.dart';
 import '/components/navbar/navbar_widget.dart';
-import '/components/upcoming_booking/upcoming_booking_widget.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
 import '/profile/logout/logout_widget.dart';
-import '/shimmer/host_upcome_books/host_upcome_books_widget.dart';
-import '/shimmer/upcoming_shimmer/upcoming_shimmer_widget.dart';
+import 'dart:ui';
 import '/index.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'profile_model.dart';
@@ -33,6 +33,41 @@ class _ProfileWidgetState extends State<ProfileWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => ProfileModel());
+
+    // On page load action.
+    SchedulerBinding.instance.addPostFrameCallback((_) async {
+      _model.apiResulthwi = await HobbyLabAPIGroup.getMeCall.call(
+        token: FFAppState().authToken,
+      );
+
+      if ((_model.apiResulthwi?.succeeded ?? true)) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              'True',
+              style: TextStyle(
+                color: FlutterFlowTheme.of(context).primaryText,
+              ),
+            ),
+            duration: Duration(milliseconds: 4000),
+            backgroundColor: FlutterFlowTheme.of(context).secondary,
+          ),
+        );
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              'Fals',
+              style: TextStyle(
+                color: FlutterFlowTheme.of(context).primaryText,
+              ),
+            ),
+            duration: Duration(milliseconds: 4000),
+            backgroundColor: FlutterFlowTheme.of(context).secondary,
+          ),
+        );
+      }
+    });
   }
 
   @override
@@ -58,7 +93,9 @@ class _ProfileWidgetState extends State<ProfileWidget> {
           backgroundColor: FlutterFlowTheme.of(context).primaryBackground,
           automaticallyImplyLeading: false,
           title: Text(
-            'Profile',
+            FFLocalizations.of(context).getText(
+              'stxjz56o' /* Profile */,
+            ),
             style: FlutterFlowTheme.of(context).bodyMedium.override(
                   font: GoogleFonts.poppins(
                     fontWeight: FontWeight.w600,
@@ -107,50 +144,81 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                           child: Column(
                             mainAxisSize: MainAxisSize.max,
                             children: [
-                              InkWell(
-                                splashColor: Colors.transparent,
-                                focusColor: Colors.transparent,
-                                hoverColor: Colors.transparent,
-                                highlightColor: Colors.transparent,
-                                onTap: () async {
-                                  context
-                                      .pushNamed(EditProfileWidget.routeName);
-                                },
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.max,
-                                  children: [
-                                    AuthUserStreamWidget(
-                                      builder: (context) => ClipRRect(
-                                        borderRadius:
-                                            BorderRadius.circular(50.0),
-                                        child: Image.network(
-                                          currentUserPhoto == ''
-                                              ? 'https://storage.googleapis.com/flutterflow-io-6f20.appspot.com/projects/she-beauty-326kri/assets/tfubn19mut31/userAvatar3d.webp'
-                                              : currentUserPhoto,
-                                          width: 60.0,
-                                          height: 60.0,
-                                          fit: BoxFit.cover,
+                              FutureBuilder<ApiCallResponse>(
+                                future: HobbyLabAPIGroup.getMeCall.call(
+                                  token: FFAppState().authToken,
+                                ),
+                                builder: (context, snapshot) {
+                                  // Customize what your widget looks like when it's loading.
+                                  if (!snapshot.hasData) {
+                                    return Center(
+                                      child: SizedBox(
+                                        width: 50.0,
+                                        height: 50.0,
+                                        child: CircularProgressIndicator(
+                                          valueColor:
+                                              AlwaysStoppedAnimation<Color>(
+                                            FlutterFlowTheme.of(context)
+                                                .primary,
+                                          ),
                                         ),
                                       ),
-                                    ),
-                                    Column(
+                                    );
+                                  }
+                                  final rowGetMeResponse = snapshot.data!;
+
+                                  return InkWell(
+                                    splashColor: Colors.transparent,
+                                    focusColor: Colors.transparent,
+                                    hoverColor: Colors.transparent,
+                                    highlightColor: Colors.transparent,
+                                    onTap: () async {
+                                      context.pushNamed(
+                                          EditProfileWidget.routeName);
+                                    },
+                                    child: Row(
                                       mainAxisSize: MainAxisSize.max,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
                                       children: [
-                                        AuthUserStreamWidget(
-                                          builder: (context) => Text(
-                                            valueOrDefault<String>(
-                                              currentUserDisplayName ==
-                                                          ''
-                                                  ? 'Emily Parker'
-                                                  : currentUserDisplayName,
-                                              'UserName',
-                                            ),
-                                            style: FlutterFlowTheme.of(context)
-                                                .bodyMedium
-                                                .override(
-                                                  font: GoogleFonts.poppins(
+                                        ClipRRect(
+                                          borderRadius:
+                                              BorderRadius.circular(50.0),
+                                          child: Image.network(
+                                            currentUserPhoto == null ||
+                                                    currentUserPhoto == ''
+                                                ? 'https://storage.googleapis.com/flutterflow-io-6f20.appspot.com/projects/she-beauty-326kri/assets/tfubn19mut31/userAvatar3d.webp'
+                                                : currentUserPhoto,
+                                            width: 60.0,
+                                            height: 60.0,
+                                            fit: BoxFit.cover,
+                                          ),
+                                        ),
+                                        Column(
+                                          mainAxisSize: MainAxisSize.max,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              valueOrDefault<String>(
+                                                HobbyLabAPIGroup.getMeCall.name(
+                                                  rowGetMeResponse.jsonBody,
+                                                ),
+                                                'user',
+                                              ),
+                                              style: FlutterFlowTheme.of(
+                                                      context)
+                                                  .bodyMedium
+                                                  .override(
+                                                    font: GoogleFonts.poppins(
+                                                      fontWeight:
+                                                          FontWeight.w600,
+                                                      fontStyle:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMedium
+                                                              .fontStyle,
+                                                    ),
+                                                    fontSize: 17.0,
+                                                    letterSpacing: 0.0,
                                                     fontWeight: FontWeight.w600,
                                                     fontStyle:
                                                         FlutterFlowTheme.of(
@@ -158,61 +226,61 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                                                             .bodyMedium
                                                             .fontStyle,
                                                   ),
-                                                  fontSize: 17.0,
-                                                  letterSpacing: 0.0,
-                                                  fontWeight: FontWeight.w600,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .bodyMedium
-                                                          .fontStyle,
-                                                ),
+                                            ),
+                                            Text(
+                                              FFLocalizations.of(context)
+                                                  .getText(
+                                                'll2xbpqq' /* Hello World */,
+                                              ),
+                                              style:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMedium
+                                                      .override(
+                                                        font:
+                                                            GoogleFonts.poppins(
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
+                                                        ),
+                                                        letterSpacing: 0.0,
+                                                        fontWeight:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodyMedium
+                                                                .fontWeight,
+                                                        fontStyle:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodyMedium
+                                                                .fontStyle,
+                                                      ),
+                                            ),
+                                          ].divide(SizedBox(height: 5.0)),
+                                        ),
+                                        Expanded(
+                                          child: Align(
+                                            alignment:
+                                                AlignmentDirectional(1.0, 0.0),
+                                            child: Icon(
+                                              FFIcons.kchevronRight,
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .secondaryText,
+                                              size: 20.0,
+                                            ),
                                           ),
                                         ),
-                                        Text(
-                                          currentUserEmail,
-                                          style: FlutterFlowTheme.of(context)
-                                              .bodyMedium
-                                              .override(
-                                                font: GoogleFonts.poppins(
-                                                  fontWeight:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .bodyMedium
-                                                          .fontWeight,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .bodyMedium
-                                                          .fontStyle,
-                                                ),
-                                                letterSpacing: 0.0,
-                                                fontWeight:
-                                                    FlutterFlowTheme.of(context)
-                                                        .bodyMedium
-                                                        .fontWeight,
-                                                fontStyle:
-                                                    FlutterFlowTheme.of(context)
-                                                        .bodyMedium
-                                                        .fontStyle,
-                                              ),
-                                        ),
-                                      ].divide(SizedBox(height: 5.0)),
+                                      ].divide(SizedBox(width: 15.0)),
                                     ),
-                                    Expanded(
-                                      child: Align(
-                                        alignment:
-                                            AlignmentDirectional(1.0, 0.0),
-                                        child: Icon(
-                                          FFIcons.kchevronRight,
-                                          color: FlutterFlowTheme.of(context)
-                                              .secondaryText,
-                                          size: 20.0,
-                                        ),
-                                      ),
-                                    ),
-                                  ].divide(SizedBox(width: 15.0)),
-                                ),
+                                  );
+                                },
                               ),
                               Align(
                                 alignment: AlignmentDirectional(0.0, 1.0),
@@ -254,7 +322,9 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                                             ),
                                           ),
                                           Text(
-                                            'Join as a service provider',
+                                            FFLocalizations.of(context).getText(
+                                              '9kvp793g' /* Join as a service provider */,
+                                            ),
                                             style: FlutterFlowTheme.of(context)
                                                 .bodyMedium
                                                 .override(
@@ -290,190 +360,8 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                         ),
                       ),
                     ),
-                    StreamBuilder<List<BookingsRecord>>(
-                      stream: queryBookingsRecord(
-                        queryBuilder: (bookingsRecord) => bookingsRecord
-                            .where(
-                              'userRef',
-                              isEqualTo: currentUserReference,
-                            )
-                            .where(
-                              'status',
-                              isEqualTo: 'Upcoming',
-                            ),
-                      ),
-                      builder: (context, snapshot) {
-                        // Customize what your widget looks like when it's loading.
-                        if (!snapshot.hasData) {
-                          return HostUpcomeBooksWidget();
-                        }
-                        List<BookingsRecord> containerBookingsRecordList =
-                            snapshot.data!;
-
-                        return Container(
-                          decoration: BoxDecoration(),
-                          child: Visibility(
-                            visible: containerBookingsRecordList.length != 0,
-                            child: Column(
-                              mainAxisSize: MainAxisSize.max,
-                              children: [
-                                Padding(
-                                  padding: EdgeInsetsDirectional.fromSTEB(
-                                      15.0, 0.0, 15.0, 20.0),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.max,
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      Text(
-                                        'Upcoming Bookings',
-                                        style: FlutterFlowTheme.of(context)
-                                            .bodyMedium
-                                            .override(
-                                              font: GoogleFonts.poppins(
-                                                fontWeight: FontWeight.w600,
-                                                fontStyle:
-                                                    FlutterFlowTheme.of(context)
-                                                        .bodyMedium
-                                                        .fontStyle,
-                                              ),
-                                              fontSize: 16.0,
-                                              letterSpacing: 0.0,
-                                              fontWeight: FontWeight.w600,
-                                              fontStyle:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodyMedium
-                                                      .fontStyle,
-                                            ),
-                                      ),
-                                      InkWell(
-                                        splashColor: Colors.transparent,
-                                        focusColor: Colors.transparent,
-                                        hoverColor: Colors.transparent,
-                                        highlightColor: Colors.transparent,
-                                        onTap: () async {
-                                          context.pushNamed(
-                                              BookingWidget.routeName);
-                                        },
-                                        child: Text(
-                                          'See all',
-                                          style: FlutterFlowTheme.of(context)
-                                              .bodyMedium
-                                              .override(
-                                                font: GoogleFonts.poppins(
-                                                  fontWeight: FontWeight.w500,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .bodyMedium
-                                                          .fontStyle,
-                                                ),
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .primary,
-                                                fontSize: 15.0,
-                                                letterSpacing: 0.0,
-                                                fontWeight: FontWeight.w500,
-                                                fontStyle:
-                                                    FlutterFlowTheme.of(context)
-                                                        .bodyMedium
-                                                        .fontStyle,
-                                              ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                Align(
-                                  alignment: AlignmentDirectional(-1.0, 0.0),
-                                  child: StreamBuilder<List<BookingsRecord>>(
-                                    stream: queryBookingsRecord(
-                                      queryBuilder: (bookingsRecord) =>
-                                          bookingsRecord
-                                              .where(
-                                                'userRef',
-                                                isEqualTo: currentUserReference,
-                                              )
-                                              .where(
-                                                'status',
-                                                isEqualTo: 'Upcoming',
-                                              ),
-                                      limit: 1,
-                                    ),
-                                    builder: (context, snapshot) {
-                                      // Customize what your widget looks like when it's loading.
-                                      if (!snapshot.hasData) {
-                                        return UpcomingShimmerWidget();
-                                      }
-                                      List<BookingsRecord>
-                                          rowBookingsRecordList =
-                                          snapshot.data!;
-
-                                      return SingleChildScrollView(
-                                        scrollDirection: Axis.horizontal,
-                                        child: Row(
-                                          mainAxisSize: MainAxisSize.max,
-                                          children: List.generate(
-                                                  rowBookingsRecordList.length,
-                                                  (rowIndex) {
-                                            final rowBookingsRecord =
-                                                rowBookingsRecordList[rowIndex];
-                                            return InkWell(
-                                              splashColor: Colors.transparent,
-                                              focusColor: Colors.transparent,
-                                              hoverColor: Colors.transparent,
-                                              highlightColor:
-                                                  Colors.transparent,
-                                              onTap: () async {
-                                                context.pushNamed(
-                                                  BookingDetailsWidget
-                                                      .routeName,
-                                                  queryParameters: {
-                                                    'bookingData':
-                                                        serializeParam(
-                                                      rowBookingsRecord,
-                                                      ParamType.Document,
-                                                    ),
-                                                  }.withoutNulls,
-                                                  extra: <String, dynamic>{
-                                                    'bookingData':
-                                                        rowBookingsRecord,
-                                                  },
-                                                );
-                                              },
-                                              child: wrapWithModel(
-                                                model: _model
-                                                    .upcomingBookingModels
-                                                    .getModel(
-                                                  rowBookingsRecord
-                                                      .reference.id,
-                                                  rowIndex,
-                                                ),
-                                                updateCallback: () =>
-                                                    safeSetState(() {}),
-                                                child: UpcomingBookingWidget(
-                                                  key: Key(
-                                                    'Key3tj_${rowBookingsRecord.reference.id}',
-                                                  ),
-                                                  bookingData:
-                                                      rowBookingsRecord,
-                                                ),
-                                              ),
-                                            );
-                                          })
-                                              .divide(SizedBox(width: 15.0))
-                                              .addToStart(SizedBox(width: 15.0))
-                                              .addToEnd(SizedBox(width: 15.0)),
-                                        ),
-                                      );
-                                    },
-                                  ),
-                                ),
-                              ].addToStart(SizedBox(height: 30.0)),
-                            ),
-                          ),
-                        );
-                      },
+                    Container(
+                      decoration: BoxDecoration(),
                     ),
                     Align(
                       alignment: AlignmentDirectional(-1.0, 0.0),
@@ -481,7 +369,9 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                         padding: EdgeInsetsDirectional.fromSTEB(
                             15.0, 30.0, 0.0, 15.0),
                         child: Text(
-                          'General settings',
+                          FFLocalizations.of(context).getText(
+                            '4iirjwi3' /* General settings */,
+                          ),
                           style:
                               FlutterFlowTheme.of(context).bodyMedium.override(
                                     font: GoogleFonts.poppins(
@@ -562,7 +452,10 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                                               ),
                                             ),
                                             Text(
-                                              'Account settings',
+                                              FFLocalizations.of(context)
+                                                  .getText(
+                                                '58o4rpt5' /* Account settings */,
+                                              ),
                                               style: FlutterFlowTheme.of(
                                                       context)
                                                   .titleSmall
@@ -666,7 +559,10 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                                               ),
                                             ),
                                             Text(
-                                              'Notifications',
+                                              FFLocalizations.of(context)
+                                                  .getText(
+                                                'ttwii2yw' /* Notifications */,
+                                              ),
                                               style: FlutterFlowTheme.of(
                                                       context)
                                                   .titleSmall
@@ -770,7 +666,10 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                                               ),
                                             ),
                                             Text(
-                                              'Payment methods',
+                                              FFLocalizations.of(context)
+                                                  .getText(
+                                                'qp0sow3k' /* Payment methods */,
+                                              ),
                                               style: FlutterFlowTheme.of(
                                                       context)
                                                   .titleSmall
@@ -873,7 +772,10 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                                               ),
                                             ),
                                             Text(
-                                              'Security',
+                                              FFLocalizations.of(context)
+                                                  .getText(
+                                                'x05wfbln' /* Security */,
+                                              ),
                                               style: FlutterFlowTheme.of(
                                                       context)
                                                   .titleSmall
@@ -975,7 +877,10 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                                             alignment:
                                                 AlignmentDirectional(-1.0, 0.0),
                                             child: Text(
-                                              'Language',
+                                              FFLocalizations.of(context)
+                                                  .getText(
+                                                'zre8evkd' /* Language */,
+                                              ),
                                               style: FlutterFlowTheme.of(
                                                       context)
                                                   .titleSmall
@@ -1126,7 +1031,10 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                                               ),
                                             ),
                                             Text(
-                                              'Appearance',
+                                              FFLocalizations.of(context)
+                                                  .getText(
+                                                'j8jqprq2' /* Appearance */,
+                                              ),
                                               style: FlutterFlowTheme.of(
                                                       context)
                                                   .titleSmall
@@ -1230,7 +1138,10 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                                               ),
                                             ),
                                             Text(
-                                              'Help center',
+                                              FFLocalizations.of(context)
+                                                  .getText(
+                                                '9mfzleqt' /* Help center */,
+                                              ),
                                               style: FlutterFlowTheme.of(
                                                       context)
                                                   .titleSmall
@@ -1333,7 +1244,10 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                                               ),
                                             ),
                                             Text(
-                                              'About App',
+                                              FFLocalizations.of(context)
+                                                  .getText(
+                                                'bomhaomn' /* About App */,
+                                              ),
                                               style: FlutterFlowTheme.of(
                                                       context)
                                                   .titleSmall
@@ -1460,7 +1374,10 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                                                 ),
                                               ),
                                               Text(
-                                                'Logout',
+                                                FFLocalizations.of(context)
+                                                    .getText(
+                                                  'xvuqjk1v' /* Logout */,
+                                                ),
                                                 style: FlutterFlowTheme.of(
                                                         context)
                                                     .titleSmall

@@ -64,7 +64,9 @@ class _PrivacyWidgetState extends State<PrivacyWidget> {
             ),
           ),
           title: Text(
-            'Privacy Policy',
+            FFLocalizations.of(context).getText(
+              '80tlcz49' /* Privacy Policy */,
+            ),
             style: FlutterFlowTheme.of(context).headlineMedium.override(
                   font: GoogleFonts.poppins(
                     fontWeight:
@@ -107,8 +109,11 @@ class _PrivacyWidgetState extends State<PrivacyWidget> {
                       text: TextSpan(
                         children: [
                           TextSpan(
-                            text:
-                                'Privacy Policy for SheBeauty\nEffective Date:  06.08.2025',
+                            text: FFLocalizations.of(context).getText(
+                              'gvtteas8' /* Privacy Policy for SheBeauty
+E... */
+                              ,
+                            ),
                             style: FlutterFlowTheme.of(context)
                                 .bodyMedium
                                 .override(
@@ -128,7 +133,12 @@ class _PrivacyWidgetState extends State<PrivacyWidget> {
                                 ),
                           ),
                           TextSpan(
-                            text: '\n\n1. Introduction',
+                            text: FFLocalizations.of(context).getText(
+                              'ek3r56vq' /* 
+
+1. Introduction */
+                              ,
+                            ),
                             style: TextStyle(
                               color: FlutterFlowTheme.of(context).primaryText,
                               fontWeight: FontWeight.w600,
@@ -136,15 +146,24 @@ class _PrivacyWidgetState extends State<PrivacyWidget> {
                             ),
                           ),
                           TextSpan(
-                            text:
-                                '\n\nWelcome to SheBeauty. Your privacy is important to us, and we are committed to protecting your personal data. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our mobile app.',
+                            text: FFLocalizations.of(context).getText(
+                              'swuxr9ex' /* 
+
+Welcome to SheBeauty. Your p... */
+                              ,
+                            ),
                             style: TextStyle(
                               color: FlutterFlowTheme.of(context).secondaryText,
                               fontSize: 14.0,
                             ),
                           ),
                           TextSpan(
-                            text: '\n\n2. Information We Collect',
+                            text: FFLocalizations.of(context).getText(
+                              '78w5d5o7' /* 
+
+2. Information We Collect */
+                              ,
+                            ),
                             style: TextStyle(
                               color: FlutterFlowTheme.of(context).primaryText,
                               fontWeight: FontWeight.w600,
@@ -152,68 +171,109 @@ class _PrivacyWidgetState extends State<PrivacyWidget> {
                             ),
                           ),
                           TextSpan(
-                            text:
-                                '\n\nWe may collect the following types of information:\n\nPersonal Information: Name, phone number, email address, profile photo, location.\n\nBooking Information: Services booked, appointment times, payment status.\n\nDevice Information: Device type, operating system, IP address, app usage data.\n\nMessages: Conversations between users and salons for appointment details.',
+                            text: FFLocalizations.of(context).getText(
+                              '36mp0vsc' /* 
+
+We may collect the following... */
+                              ,
+                            ),
                             style: TextStyle(
                               color: FlutterFlowTheme.of(context).secondaryText,
                               fontSize: 14.0,
                             ),
                           ),
                           TextSpan(
-                            text: '\n\n3. How We Use Your Information',
+                            text: FFLocalizations.of(context).getText(
+                              'zgwvot61' /* 
+
+3. How We Use Your Informati... */
+                              ,
+                            ),
                             style: TextStyle(
                               fontWeight: FontWeight.w600,
                               fontSize: 17.0,
                             ),
                           ),
                           TextSpan(
-                            text:
-                                '\n\nWe use your information to:\n\nProvide and manage appointments and bookings.\n\nConnect you with beauty salons and professionals.\n\nSend notifications (e.g., appointment reminders, offers).\n\nImprove app functionality and user experience.\n\nEnsure account security and prevent fraud.\n\n',
+                            text: FFLocalizations.of(context).getText(
+                              'd20ws9pc' /* 
+
+We use your information to:
+... */
+                              ,
+                            ),
                             style: TextStyle(
                               color: FlutterFlowTheme.of(context).secondaryText,
                               fontSize: 14.0,
                             ),
                           ),
                           TextSpan(
-                            text: '\n\n4. Your Choices',
+                            text: FFLocalizations.of(context).getText(
+                              '7l8s7bm0' /* 
+
+4. Your Choices */
+                              ,
+                            ),
                             style: TextStyle(
                               fontWeight: FontWeight.w600,
                               fontSize: 17.0,
                             ),
                           ),
                           TextSpan(
-                            text:
-                                '\n\nYou can access or update your personal information in your profile.\n\nYou may opt out of push notifications in your phone settings.\n\nYou can delete your account at any time by contacting support.',
+                            text: FFLocalizations.of(context).getText(
+                              '1tl5ealb' /* 
+
+You can access or update you... */
+                              ,
+                            ),
                             style: TextStyle(
                               color: FlutterFlowTheme.of(context).secondaryText,
                               fontSize: 14.0,
                             ),
                           ),
                           TextSpan(
-                            text: '\n\n5. Data Security',
+                            text: FFLocalizations.of(context).getText(
+                              'ttxbat65' /* 
+
+5. Data Security */
+                              ,
+                            ),
                             style: TextStyle(
                               fontWeight: FontWeight.w600,
                               fontSize: 17.0,
                             ),
                           ),
                           TextSpan(
-                            text:
-                                '\n\nWe implement industry-standard security measures to protect your information. However, no system is 100% secure.',
+                            text: FFLocalizations.of(context).getText(
+                              'gvqdjbgj' /* 
+
+We implement industry-standa... */
+                              ,
+                            ),
                             style: TextStyle(
                               color: FlutterFlowTheme.of(context).secondaryText,
                               fontSize: 14.0,
                             ),
                           ),
                           TextSpan(
-                            text: '\n\n6. Contact Us',
+                            text: FFLocalizations.of(context).getText(
+                              'ioteqpyo' /* 
+
+6. Contact Us */
+                              ,
+                            ),
                             style: TextStyle(
                               fontWeight: FontWeight.w600,
                               fontSize: 17.0,
                             ),
                           ),
                           TextSpan(
-                            text:
-                                '\n\nIf you have questions or concerns, contact us at:\n📧 support@shebeauty.app',
+                            text: FFLocalizations.of(context).getText(
+                              'xvtapuhn' /* 
+
+If you have questions or con... */
+                              ,
+                            ),
                             style: TextStyle(
                               color: FlutterFlowTheme.of(context).secondaryText,
                               fontSize: 14.0,

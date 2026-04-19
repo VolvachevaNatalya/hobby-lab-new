@@ -6,16 +6,16 @@ import 'package:flutter/material.dart';
 class HostMyTeamModel extends FlutterFlowModel<HostMyTeamWidget> {
   ///  State fields for stateful widgets in this page.
 
-  // Models for HostTeamCard dynamic component.
-  late FlutterFlowDynamicModels<HostTeamCardModel> hostTeamCardModels;
+  // Model for HostTeamCard component.
+  late HostTeamCardModel hostTeamCardModel;
 
   @override
   void initState(BuildContext context) {
-    hostTeamCardModels = FlutterFlowDynamicModels(() => HostTeamCardModel());
+    hostTeamCardModel = createModel(context, () => HostTeamCardModel());
   }
 
   @override
   void dispose() {
-    hostTeamCardModels.dispose();
+    hostTeamCardModel.dispose();
   }
 }

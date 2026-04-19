@@ -62,7 +62,9 @@ class _SelectPositionsWidgetState extends State<SelectPositionsWidget> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Select Position',
+                        FFLocalizations.of(context).getText(
+                          'yejrafpp' /* Select Position */,
+                        ),
                         style: FlutterFlowTheme.of(context)
                             .headlineMedium
                             .override(

@@ -1,5 +1,4 @@
 import '/backend/backend.dart';
-import '/components/delete_cart/delete_cart_widget.dart';
 import '/components/services_card/services_card_widget.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -8,7 +7,6 @@ import '/flutter_flow/flutter_flow_widgets.dart';
 import '/shimmer/categories_shimmer/categories_shimmer_widget.dart';
 import '/shimmer/services_card_shimmer/services_card_shimmer_widget.dart';
 import '/flutter_flow/custom_functions.dart' as functions;
-import '/index.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -79,38 +77,18 @@ class _SelectServicesWidgetState extends State<SelectServicesWidget> {
           automaticallyImplyLeading: false,
           leading: Align(
             alignment: AlignmentDirectional(0.0, 0.0),
-            child: Builder(
-              builder: (context) => FlutterFlowIconButton(
-                borderRadius: 50.0,
-                buttonSize: 40.0,
-                fillColor: FlutterFlowTheme.of(context).primaryBackground,
-                icon: Icon(
-                  FFIcons.karrowLeft,
-                  color: FlutterFlowTheme.of(context).primaryText,
-                  size: 24.0,
-                ),
-                onPressed: () async {
-                  await showDialog(
-                    context: context,
-                    builder: (dialogContext) {
-                      return Dialog(
-                        elevation: 0,
-                        insetPadding: EdgeInsets.zero,
-                        backgroundColor: Colors.transparent,
-                        alignment: AlignmentDirectional(0.0, 0.0)
-                            .resolve(Directionality.of(context)),
-                        child: GestureDetector(
-                          onTap: () {
-                            FocusScope.of(dialogContext).unfocus();
-                            FocusManager.instance.primaryFocus?.unfocus();
-                          },
-                          child: DeleteCartWidget(),
-                        ),
-                      );
-                    },
-                  );
-                },
+            child: FlutterFlowIconButton(
+              borderRadius: 50.0,
+              buttonSize: 40.0,
+              fillColor: FlutterFlowTheme.of(context).primaryBackground,
+              icon: Icon(
+                FFIcons.karrowLeft,
+                color: FlutterFlowTheme.of(context).primaryText,
+                size: 24.0,
               ),
+              onPressed: () {
+                print('IconButton pressed ...');
+              },
             ),
           ),
           actions: [],
@@ -137,7 +115,9 @@ class _SelectServicesWidgetState extends State<SelectServicesWidget> {
                     padding:
                         EdgeInsetsDirectional.fromSTEB(15.0, 0.0, 0.0, 20.0),
                     child: Text(
-                      'Select services',
+                      FFLocalizations.of(context).getText(
+                        'okdp9f2r' /* Select services */,
+                      ),
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             font: GoogleFonts.poppins(
                               fontWeight: FontWeight.w600,
@@ -406,21 +386,12 @@ class _SelectServicesWidgetState extends State<SelectServicesWidget> {
                         child: Align(
                           alignment: AlignmentDirectional(1.0, 0.0),
                           child: FFButtonWidget(
-                            onPressed: () async {
-                              context.pushNamed(
-                                BookingStageWidget.routeName,
-                                queryParameters: {
-                                  'salonData': serializeParam(
-                                    widget.salonData,
-                                    ParamType.Document,
-                                  ),
-                                }.withoutNulls,
-                                extra: <String, dynamic>{
-                                  'salonData': widget.salonData,
-                                },
-                              );
+                            onPressed: () {
+                              print('Button pressed ...');
                             },
-                            text: 'Continue',
+                            text: FFLocalizations.of(context).getText(
+                              '0ff8ln5v' /* Continue */,
+                            ),
                             options: FFButtonOptions(
                               width: 150.0,
                               height: 45.0,

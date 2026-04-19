@@ -1,12 +1,9 @@
-import '/auth/firebase_auth/auth_util.dart';
-import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'publish_model.dart';
 export 'publish_model.dart';
 
@@ -41,8 +38,6 @@ class _PublishWidgetState extends State<PublishWidget> {
 
   @override
   Widget build(BuildContext context) {
-    context.watch<FFAppState>();
-
     return Align(
       alignment: AlignmentDirectional(0.0, 0.0),
       child: Container(
@@ -58,7 +53,9 @@ class _PublishWidgetState extends State<PublishWidget> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Publish',
+                FFLocalizations.of(context).getText(
+                  '18lrdkcy' /* Publish */,
+                ),
                 style: FlutterFlowTheme.of(context).bodyMedium.override(
                       font: GoogleFonts.poppins(
                         fontWeight: FontWeight.w600,
@@ -74,7 +71,9 @@ class _PublishWidgetState extends State<PublishWidget> {
                     ),
               ),
               Text(
-                'Are you sure you want to publish this salon?',
+                FFLocalizations.of(context).getText(
+                  'rbf2tqwa' /* Are you sure you want to publi... */,
+                ),
                 style: FlutterFlowTheme.of(context).bodyMedium.override(
                       font: GoogleFonts.poppins(
                         fontWeight: FontWeight.normal,
@@ -100,7 +99,9 @@ class _PublishWidgetState extends State<PublishWidget> {
                         onPressed: () async {
                           Navigator.pop(context);
                         },
-                        text: 'Cancel',
+                        text: FFLocalizations.of(context).getText(
+                          'cql92tf0' /* Cancel */,
+                        ),
                         options: FFButtonOptions(
                           width: 120.0,
                           height: 45.0,
@@ -136,146 +137,11 @@ class _PublishWidgetState extends State<PublishWidget> {
                     Expanded(
                       child: FFButtonWidget(
                         onPressed: () async {
-                          var salonsRecordReference =
-                              SalonsRecord.collection.doc();
-                          await salonsRecordReference.set({
-                            ...createSalonsRecordData(
-                              salonName: FFAppState().SalonName,
-                              salonDescription: FFAppState().SalonDescription,
-                              salonLocation: FFAppState().salonLocation,
-                              salonType: FFAppState().selectedSalonType,
-                              salonOwnerRef: currentUserReference,
-                              minPrice: FFAppState()
-                                  .SERVICES
-                                  .sortedList(
-                                      keyOf: (e) => e.servicePrice, desc: false)
-                                  .firstOrNull
-                                  ?.servicePrice,
-                            ),
-                            ...mapToFirestore(
-                              {
-                                'salon_images':
-                                    FFAppState().uploadedImagesSalon,
-                                'salon_workHours':
-                                    getWorkHoursListFirestoreData(
-                                  FFAppState().workHours,
-                                ),
-                              },
-                            ),
-                          });
-                          _model.salon = SalonsRecord.getDocumentFromData({
-                            ...createSalonsRecordData(
-                              salonName: FFAppState().SalonName,
-                              salonDescription: FFAppState().SalonDescription,
-                              salonLocation: FFAppState().salonLocation,
-                              salonType: FFAppState().selectedSalonType,
-                              salonOwnerRef: currentUserReference,
-                              minPrice: FFAppState()
-                                  .SERVICES
-                                  .sortedList(
-                                      keyOf: (e) => e.servicePrice, desc: false)
-                                  .firstOrNull
-                                  ?.servicePrice,
-                            ),
-                            ...mapToFirestore(
-                              {
-                                'salon_images':
-                                    FFAppState().uploadedImagesSalon,
-                                'salon_workHours':
-                                    getWorkHoursListFirestoreData(
-                                  FFAppState().workHours,
-                                ),
-                              },
-                            ),
-                          }, salonsRecordReference);
-
                           context.pushNamed(SalonCreatedWidget.routeName);
-
-                          while (FFAppState().SERVICES.length > 0) {
-                            var servicesRecordReference =
-                                ServicesRecord.createDoc(
-                                    _model.salon!.reference);
-                            await servicesRecordReference
-                                .set(createServicesRecordData(
-                              serviceName: FFAppState()
-                                  .SERVICES
-                                  .firstOrNull
-                                  ?.serviceName,
-                              servicePrice: FFAppState()
-                                  .SERVICES
-                                  .firstOrNull
-                                  ?.servicePrice,
-                              serviceDuration: FFAppState()
-                                  .SERVICES
-                                  .firstOrNull
-                                  ?.serviceDuration,
-                              serviceCategory: FFAppState()
-                                  .SERVICES
-                                  .firstOrNull
-                                  ?.serviceCategory,
-                            ));
-                            _model.services =
-                                ServicesRecord.getDocumentFromData(
-                                    createServicesRecordData(
-                                      serviceName: FFAppState()
-                                          .SERVICES
-                                          .firstOrNull
-                                          ?.serviceName,
-                                      servicePrice: FFAppState()
-                                          .SERVICES
-                                          .firstOrNull
-                                          ?.servicePrice,
-                                      serviceDuration: FFAppState()
-                                          .SERVICES
-                                          .firstOrNull
-                                          ?.serviceDuration,
-                                      serviceCategory: FFAppState()
-                                          .SERVICES
-                                          .firstOrNull
-                                          ?.serviceCategory,
-                                    ),
-                                    servicesRecordReference);
-                            FFAppState().removeAtIndexFromSERVICES(0);
-                            safeSetState(() {});
-                          }
-                          while (FFAppState().TEAM.length > 0) {
-                            var teamRecordReference =
-                                TeamRecord.createDoc(_model.salon!.reference);
-                            await teamRecordReference.set(createTeamRecordData(
-                              name: FFAppState().TEAM.firstOrNull?.name,
-                              position: FFAppState().TEAM.firstOrNull?.position,
-                              image: FFAppState().TEAM.firstOrNull?.image,
-                            ));
-                            _model.teams = TeamRecord.getDocumentFromData(
-                                createTeamRecordData(
-                                  name: FFAppState().TEAM.firstOrNull?.name,
-                                  position:
-                                      FFAppState().TEAM.firstOrNull?.position,
-                                  image: FFAppState().TEAM.firstOrNull?.image,
-                                ),
-                                teamRecordReference);
-                            FFAppState().removeAtIndexFromTEAM(0);
-                            safeSetState(() {});
-                          }
-
-                          await currentUserReference!
-                              .update(createUsersRecordData(
-                            role: 'Seller',
-                            salonRef: _model.salon?.reference,
-                          ));
-                          FFAppState().selectedHour = '';
-                          FFAppState().SERVICES = [];
-                          FFAppState().TEAM = [];
-                          FFAppState().SalonName = '';
-                          FFAppState().uploadedImagesSalon = [];
-                          FFAppState().salonLocation = '';
-                          FFAppState().SalonDescription = '';
-                          FFAppState().selectedSalonType = '';
-                          safeSetState(() {});
-
-                          safeSetState(() {});
                         },
-                        text: 'Publish',
+                        text: FFLocalizations.of(context).getText(
+                          'eckmg7xy' /* Publish */,
+                        ),
                         options: FFButtonOptions(
                           width: 120.0,
                           height: 45.0,

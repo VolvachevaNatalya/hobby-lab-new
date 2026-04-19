@@ -171,7 +171,8 @@ Map<String, dynamic> getTeamFirestoreData(
   final firestoreData = mapToFirestore(team.toMap());
 
   // Add any Firestore field values
-  team.firestoreUtilData.fieldValues.forEach((k, v) => firestoreData[k] = v);
+  mapToFirestore(team.firestoreUtilData.fieldValues)
+      .forEach((k, v) => firestoreData[k] = v);
 
   return forFieldValue ? mergeNestedFields(firestoreData) : firestoreData;
 }

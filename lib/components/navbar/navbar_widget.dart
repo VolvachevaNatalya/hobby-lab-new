@@ -109,7 +109,9 @@ class _NavbarWidgetState extends State<NavbarWidget> {
                       },
                     ),
                     Text(
-                      'Home',
+                      FFLocalizations.of(context).getText(
+                        'j0lz3ula' /* Home */,
+                      ),
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             font: GoogleFonts.poppins(
                               fontWeight: FontWeight.w500,
@@ -139,17 +141,6 @@ class _NavbarWidgetState extends State<NavbarWidget> {
                 hoverColor: Colors.transparent,
                 highlightColor: Colors.transparent,
                 onTap: () async {
-                  context.pushNamed(
-                    BookingWidget.routeName,
-                    extra: <String, dynamic>{
-                      '__transition_info__': TransitionInfo(
-                        hasTransition: true,
-                        transitionType: PageTransitionType.fade,
-                        duration: Duration(milliseconds: 0),
-                      ),
-                    },
-                  );
-
                   FFAppState().navbar = 1;
                   safeSetState(() {});
                   _model.number = 1;
@@ -177,7 +168,9 @@ class _NavbarWidgetState extends State<NavbarWidget> {
                       },
                     ),
                     Text(
-                      'Booking',
+                      FFLocalizations.of(context).getText(
+                        '1meig25w' /* Booking */,
+                      ),
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             font: GoogleFonts.poppins(
                               fontWeight: FontWeight.w500,
@@ -245,7 +238,9 @@ class _NavbarWidgetState extends State<NavbarWidget> {
                       },
                     ),
                     Text(
-                      'Saved',
+                      FFLocalizations.of(context).getText(
+                        'ney107ts' /* Saved */,
+                      ),
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             font: GoogleFonts.poppins(
                               fontWeight: FontWeight.w500,
@@ -313,7 +308,9 @@ class _NavbarWidgetState extends State<NavbarWidget> {
                       },
                     ),
                     Text(
-                      'Message',
+                      FFLocalizations.of(context).getText(
+                        'whnemmev' /* Message */,
+                      ),
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             font: GoogleFonts.poppins(
                               fontWeight: FontWeight.w500,
@@ -381,7 +378,9 @@ class _NavbarWidgetState extends State<NavbarWidget> {
                       },
                     ),
                     Text(
-                      'Profile',
+                      FFLocalizations.of(context).getText(
+                        'dunmlybb' /* Profile */,
+                      ),
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
                             font: GoogleFonts.poppins(
                               fontWeight: FontWeight.w500,

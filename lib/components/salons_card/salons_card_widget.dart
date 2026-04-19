@@ -1,4 +1,3 @@
-import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -13,7 +12,7 @@ export 'salons_card_model.dart';
 class SalonsCardWidget extends StatefulWidget {
   const SalonsCardWidget({
     super.key,
-    required this.salonData,
+    this.salonData,
   });
 
   final SalonsRecord? salonData;
@@ -165,27 +164,6 @@ class _SalonsCardWidgetState extends State<SalonsCardWidget> {
                     hoverColor: Colors.transparent,
                     highlightColor: Colors.transparent,
                     onTap: () async {
-                      if ((currentUserDocument?.favorites.toList() ?? [])
-                          .contains(widget.salonData?.reference)) {
-                        await currentUserReference!.update({
-                          ...mapToFirestore(
-                            {
-                              'favorites': FieldValue.arrayRemove(
-                                  [widget.salonData?.reference]),
-                            },
-                          ),
-                        });
-                      } else {
-                        await currentUserReference!.update({
-                          ...mapToFirestore(
-                            {
-                              'favorites': FieldValue.arrayUnion(
-                                  [widget.salonData?.reference]),
-                            },
-                          ),
-                        });
-                      }
-
                       FFAppState().updater = true;
                       FFAppState().update(() {});
                     },
@@ -200,25 +178,16 @@ class _SalonsCardWidgetState extends State<SalonsCardWidget> {
                         alignment: AlignmentDirectional(0.0, 0.0),
                         child: Stack(
                           children: [
-                            if (!(currentUserDocument?.favorites.toList() ??
-                                    [])
-                                .contains(widget.salonData?.reference))
-                              AuthUserStreamWidget(
-                                builder: (context) => Icon(
-                                  FFIcons.kheart,
-                                  color: FlutterFlowTheme.of(context).primary,
-                                  size: 16.0,
-                                ),
-                              ),
-                            if ((currentUserDocument?.favorites.toList() ?? [])
-                                .contains(widget.salonData?.reference))
-                              AuthUserStreamWidget(
-                                builder: (context) => Icon(
-                                  FFIcons.kheartw1,
-                                  color: FlutterFlowTheme.of(context).primary,
-                                  size: 16.0,
-                                ),
-                              ),
+                            Icon(
+                              FFIcons.kheart,
+                              color: FlutterFlowTheme.of(context).primary,
+                              size: 16.0,
+                            ),
+                            Icon(
+                              FFIcons.kheartw1,
+                              color: FlutterFlowTheme.of(context).primary,
+                              size: 16.0,
+                            ),
                           ],
                         ),
                       ),
@@ -322,7 +291,9 @@ class _SalonsCardWidgetState extends State<SalonsCardWidget> {
                         size: 15.0,
                       ),
                       Text(
-                        'No ratings yet',
+                        FFLocalizations.of(context).getText(
+                          'm756gwjj' /* No ratings yet */,
+                        ),
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
                               font: GoogleFonts.poppins(
                                 fontWeight: FlutterFlowTheme.of(context)

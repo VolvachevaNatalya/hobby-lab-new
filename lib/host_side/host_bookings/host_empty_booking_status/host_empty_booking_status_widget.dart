@@ -54,7 +54,9 @@ class _HostEmptyBookingStatusWidgetState
             ),
           ),
           Text(
-            'No bookings found.',
+            FFLocalizations.of(context).getText(
+              'jhga8o7q' /* No bookings found. */,
+            ),
             textAlign: TextAlign.center,
             style: FlutterFlowTheme.of(context).bodyMedium.override(
                   font: GoogleFonts.poppins(
@@ -69,7 +71,9 @@ class _HostEmptyBookingStatusWidgetState
                 ),
           ),
           Text(
-            'Bookings in this status will show up \nhere once available.',
+            FFLocalizations.of(context).getText(
+              '7y0k6yfq' /* Bookings in this status will s... */,
+            ),
             textAlign: TextAlign.center,
             style: FlutterFlowTheme.of(context).bodyMedium.override(
                   font: GoogleFonts.poppins(

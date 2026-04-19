@@ -90,7 +90,9 @@ class _HostEditServiceWidgetState extends State<HostEditServiceWidget> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            'Edit service',
+                            FFLocalizations.of(context).getText(
+                              '7kp88u7m' /* Edit service */,
+                            ),
                             style: FlutterFlowTheme.of(context)
                                 .headlineMedium
                                 .override(
@@ -161,7 +163,9 @@ class _HostEditServiceWidgetState extends State<HostEditServiceWidget> {
                                         .labelMedium
                                         .fontStyle,
                                   ),
-                              hintText: 'Service name',
+                              hintText: FFLocalizations.of(context).getText(
+                                'x6o6qlix' /* Service name */,
+                              ),
                               hintStyle: FlutterFlowTheme.of(context)
                                   .labelMedium
                                   .override(
@@ -273,7 +277,9 @@ class _HostEditServiceWidgetState extends State<HostEditServiceWidget> {
                                         .labelMedium
                                         .fontStyle,
                                   ),
-                              hintText: 'Service price',
+                              hintText: FFLocalizations.of(context).getText(
+                                'felu6xd1' /* Service price */,
+                              ),
                               hintStyle: FlutterFlowTheme.of(context)
                                   .labelMedium
                                   .override(
@@ -593,7 +599,9 @@ class _HostEditServiceWidgetState extends State<HostEditServiceWidget> {
                               _model.servicePriceTextController?.clear();
                             });
                           },
-                          text: 'Cancel',
+                          text: FFLocalizations.of(context).getText(
+                            '5tzvyrg5' /* Cancel */,
+                          ),
                           options: FFButtonOptions(
                             height: 50.0,
                             padding: EdgeInsetsDirectional.fromSTEB(
@@ -647,7 +655,9 @@ class _HostEditServiceWidgetState extends State<HostEditServiceWidget> {
                             FFAppState().selectedCategory = '';
                             safeSetState(() {});
                           },
-                          text: 'Save',
+                          text: FFLocalizations.of(context).getText(
+                            '1jlyr71z' /* Save */,
+                          ),
                           options: FFButtonOptions(
                             height: 50.0,
                             padding: EdgeInsetsDirectional.fromSTEB(

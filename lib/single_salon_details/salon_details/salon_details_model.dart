@@ -1,6 +1,4 @@
-import '/backend/backend.dart';
 import '/components/salons_card/salons_card_widget.dart';
-import '/components/service_book_card/service_book_card_widget.dart';
 import '/components/team_card/team_card_widget.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/single_salon_details/review_card/review_card_widget.dart';
@@ -17,8 +15,6 @@ class SalonDetailsModel extends FlutterFlowModel<SalonDetailsWidget> {
 
   ///  State fields for stateful widgets in this page.
 
-  // Stores action output result for [Firestore Query - Query a collection] action in SalonDetails widget.
-  ServicesRecord? serviceCategories;
   // State field(s) for PageView widget.
   PageController? pageViewController;
 
@@ -27,8 +23,6 @@ class SalonDetailsModel extends FlutterFlowModel<SalonDetailsWidget> {
           pageViewController!.page != null
       ? pageViewController!.page!.round()
       : 0;
-  // Models for ServiceBookCard dynamic component.
-  late FlutterFlowDynamicModels<ServiceBookCardModel> serviceBookCardModels;
   // Models for TeamCard dynamic component.
   late FlutterFlowDynamicModels<TeamCardModel> teamCardModels;
   // Models for ReviewCard dynamic component.
@@ -38,8 +32,6 @@ class SalonDetailsModel extends FlutterFlowModel<SalonDetailsWidget> {
 
   @override
   void initState(BuildContext context) {
-    serviceBookCardModels =
-        FlutterFlowDynamicModels(() => ServiceBookCardModel());
     teamCardModels = FlutterFlowDynamicModels(() => TeamCardModel());
     reviewCardModels = FlutterFlowDynamicModels(() => ReviewCardModel());
     salonsCardModels = FlutterFlowDynamicModels(() => SalonsCardModel());
@@ -47,7 +39,6 @@ class SalonDetailsModel extends FlutterFlowModel<SalonDetailsWidget> {
 
   @override
   void dispose() {
-    serviceBookCardModels.dispose();
     teamCardModels.dispose();
     reviewCardModels.dispose();
     salonsCardModels.dispose();

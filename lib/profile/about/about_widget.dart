@@ -64,7 +64,9 @@ class _AboutWidgetState extends State<AboutWidget> {
             ),
           ),
           title: Text(
-            'About',
+            FFLocalizations.of(context).getText(
+              'q6hc2fl4' /* About */,
+            ),
             style: FlutterFlowTheme.of(context).headlineMedium.override(
                   font: GoogleFonts.poppins(
                     fontWeight:
@@ -114,7 +116,9 @@ class _AboutWidgetState extends State<AboutWidget> {
                 Padding(
                   padding: EdgeInsetsDirectional.fromSTEB(0.0, 25.0, 0.0, 0.0),
                   child: Text(
-                    'Stylee',
+                    FFLocalizations.of(context).getText(
+                      '92zpsmsa' /* Stylee */,
+                    ),
                     style: FlutterFlowTheme.of(context).bodyMedium.override(
                           font: GoogleFonts.poppins(
                             fontWeight: FontWeight.w600,
@@ -133,7 +137,9 @@ class _AboutWidgetState extends State<AboutWidget> {
                 Padding(
                   padding: EdgeInsetsDirectional.fromSTEB(0.0, 10.0, 0.0, 15.0),
                   child: Text(
-                    '1.0.0',
+                    FFLocalizations.of(context).getText(
+                      '292uctpr' /* 1.0.0 */,
+                    ),
                     style: FlutterFlowTheme.of(context).bodyMedium.override(
                           font: GoogleFonts.poppins(
                             fontWeight: FlutterFlowTheme.of(context)
@@ -156,7 +162,9 @@ class _AboutWidgetState extends State<AboutWidget> {
                 Align(
                   alignment: AlignmentDirectional(-1.0, 0.0),
                   child: Text(
-                    'Stylee is your personal gateway to expert beauty care — built exclusively for women. Whether you’re looking to book a haircut, manicure, facial, or any beauty treatment, SheBeauty connects you instantly with trusted salons and independent beauty professionals near you.',
+                    FFLocalizations.of(context).getText(
+                      '7htqaidc' /* Stylee is your personal gatewa... */,
+                    ),
                     textAlign: TextAlign.center,
                     style: FlutterFlowTheme.of(context).bodyMedium.override(
                           font: GoogleFonts.poppins(

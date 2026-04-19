@@ -1,10 +1,10 @@
-import '/auth/firebase_auth/auth_util.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import '/index.dart';
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'delete_account_model.dart';
 export 'delete_account_model.dart';
 
@@ -54,7 +54,9 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Delete account',
+                FFLocalizations.of(context).getText(
+                  'abtfwcxn' /* Delete account */,
+                ),
                 style: FlutterFlowTheme.of(context).bodyMedium.override(
                       font: GoogleFonts.poppins(
                         fontWeight: FontWeight.w600,
@@ -70,7 +72,9 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                     ),
               ),
               Text(
-                'This action is permanent and cannot be undone.',
+                FFLocalizations.of(context).getText(
+                  'k28wlnqm' /* This action is permanent and c... */,
+                ),
                 style: FlutterFlowTheme.of(context).bodyMedium.override(
                       font: GoogleFonts.poppins(
                         fontWeight: FontWeight.w500,
@@ -97,7 +101,9 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                         onPressed: () async {
                           Navigator.pop(context);
                         },
-                        text: 'Cancel',
+                        text: FFLocalizations.of(context).getText(
+                          'offuejgd' /* Cancel */,
+                        ),
                         options: FFButtonOptions(
                           width: 120.0,
                           height: 45.0,
@@ -141,7 +147,9 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                           context.goNamedAuth(
                               StepsWidget.routeName, context.mounted);
                         },
-                        text: 'Delete',
+                        text: FFLocalizations.of(context).getText(
+                          '4ol9p7ls' /* Delete */,
+                        ),
                         options: FFButtonOptions(
                           width: 120.0,
                           height: 45.0,

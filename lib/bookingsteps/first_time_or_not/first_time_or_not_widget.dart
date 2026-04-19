@@ -114,18 +114,7 @@ class _FirstTimeOrNotWidgetState extends State<FirstTimeOrNotWidget> {
                     FFAppState().isFirstTime = true;
                     safeSetState(() {});
 
-                    context.pushNamed(
-                      ReviewConfirmWidget.routeName,
-                      queryParameters: {
-                        'salonData': serializeParam(
-                          widget.salonData,
-                          ParamType.Document,
-                        ),
-                      }.withoutNulls,
-                      extra: <String, dynamic>{
-                        'salonData': widget.salonData,
-                      },
-                    );
+                    context.pushNamed(ReviewConfirmWidget.routeName);
                   },
                   child: Container(
                     width: double.infinity,
@@ -145,7 +134,9 @@ class _FirstTimeOrNotWidgetState extends State<FirstTimeOrNotWidget> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Yes',
+                                FFLocalizations.of(context).getText(
+                                  'xnebfuxa' /* Yes */,
+                                ),
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
@@ -164,7 +155,9 @@ class _FirstTimeOrNotWidgetState extends State<FirstTimeOrNotWidget> {
                                     ),
                               ),
                               Text(
-                                'This is my first visit',
+                                FFLocalizations.of(context).getText(
+                                  '324amhqb' /* This is my first visit */,
+                                ),
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
@@ -203,18 +196,7 @@ class _FirstTimeOrNotWidgetState extends State<FirstTimeOrNotWidget> {
                     FFAppState().isFirstTime = false;
                     safeSetState(() {});
 
-                    context.pushNamed(
-                      ReviewConfirmWidget.routeName,
-                      queryParameters: {
-                        'salonData': serializeParam(
-                          widget.salonData,
-                          ParamType.Document,
-                        ),
-                      }.withoutNulls,
-                      extra: <String, dynamic>{
-                        'salonData': widget.salonData,
-                      },
-                    );
+                    context.pushNamed(ReviewConfirmWidget.routeName);
                   },
                   child: Container(
                     width: double.infinity,
@@ -234,7 +216,9 @@ class _FirstTimeOrNotWidgetState extends State<FirstTimeOrNotWidget> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'No',
+                                FFLocalizations.of(context).getText(
+                                  'ygjuxpas' /* No */,
+                                ),
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
@@ -253,7 +237,9 @@ class _FirstTimeOrNotWidgetState extends State<FirstTimeOrNotWidget> {
                                     ),
                               ),
                               Text(
-                                'I have visited before ',
+                                FFLocalizations.of(context).getText(
+                                  'cc7abyvp' /* I have visited before  */,
+                                ),
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
