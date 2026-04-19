@@ -424,6 +424,11 @@ class _LoginWidgetState extends State<LoginWidget> {
                           password: _model.passwordTextController.text,
                         );
 
+                        await Future.delayed(
+                          Duration(
+                            milliseconds: 8000,
+                          ),
+                        );
                         if ((_model.apiResultddz?.succeeded ?? true)) {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(

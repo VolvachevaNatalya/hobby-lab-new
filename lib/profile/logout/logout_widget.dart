@@ -1,10 +1,8 @@
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'logout_model.dart';
 export 'logout_model.dart';
 
@@ -135,13 +133,8 @@ class _LogoutWidgetState extends State<LogoutWidget> {
                     ),
                     Expanded(
                       child: FFButtonWidget(
-                        onPressed: () async {
-                          GoRouter.of(context).prepareAuthEvent();
-                          await authManager.signOut();
-                          GoRouter.of(context).clearRedirectLocation();
-
-                          context.goNamedAuth(
-                              StepsWidget.routeName, context.mounted);
+                        onPressed: () {
+                          print('Button pressed ...');
                         },
                         text: FFLocalizations.of(context).getText(
                           'c9qklqv1' /* Logout */,
