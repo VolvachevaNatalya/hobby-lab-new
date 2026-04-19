@@ -1,5 +1,4 @@
 import '/backend/backend.dart';
-import '/components/salons_card/salons_card_widget.dart';
 import '/filters/filter_locations/filter_locations_widget.dart';
 import '/filters/filter_price/filter_price_widget.dart';
 import '/filters/filter_ratings/filter_ratings_widget.dart';
@@ -8,16 +7,12 @@ import '/flutter_flow/flutter_flow_animations.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import '/flutter_flow/flutter_flow_widgets.dart';
 import '/host_side/sort_modal/sort_modal_widget.dart';
 import '/shimmer/category_text_shimmer/category_text_shimmer_widget.dart';
-import 'dart:math';
-import 'dart:ui';
 import '/index.dart';
 import 'package:sticky_headers/sticky_headers.dart';
 import 'package:aligned_dialog/aligned_dialog.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -1245,24 +1240,7 @@ class _SearchArchiveWidgetState extends State<SearchArchiveWidget>
                           primary: false,
                           shrinkWrap: true,
                           scrollDirection: Axis.vertical,
-                          children: [
-                            InkWell(
-                              splashColor: Colors.transparent,
-                              focusColor: Colors.transparent,
-                              hoverColor: Colors.transparent,
-                              highlightColor: Colors.transparent,
-                              onTap: () async {
-                                context.pushNamed(SalonDetailsWidget.routeName);
-                              },
-                              child: wrapWithModel(
-                                model: _model.salonsCardModel,
-                                updateCallback: () => safeSetState(() {}),
-                                child: SalonsCardWidget(
-                                  salonData: listViewRecord,
-                                ),
-                              ),
-                            ),
-                          ].divide(SizedBox(height: 15.0)),
+                          children: <Widget>[].divide(SizedBox(height: 15.0)),
                         ).animateOnPageLoad(
                             animationsMap['listViewOnPageLoadAnimation']!),
                       ),

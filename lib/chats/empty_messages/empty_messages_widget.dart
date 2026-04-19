@@ -6,14 +6,7 @@ import 'empty_messages_model.dart';
 export 'empty_messages_model.dart';
 
 class EmptyMessagesWidget extends StatefulWidget {
-  const EmptyMessagesWidget({
-    super.key,
-    required this.salonData,
-    required this.chatData,
-  });
-
-  final DocumentReference? salonData;
-  final dynamic chatData;
+  const EmptyMessagesWidget({super.key});
 
   @override
   State<EmptyMessagesWidget> createState() => _EmptyMessagesWidgetState();

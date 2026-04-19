@@ -6,12 +6,7 @@ import 'single_message_model.dart';
 export 'single_message_model.dart';
 
 class SingleMessageWidget extends StatefulWidget {
-  const SingleMessageWidget({
-    super.key,
-    this.receiveChat,
-  });
-
-  final dynamic receiveChat;
+  const SingleMessageWidget({super.key});
 
   static String routeName = 'SingleMessage';
   static String routePath = '/singleMessage';

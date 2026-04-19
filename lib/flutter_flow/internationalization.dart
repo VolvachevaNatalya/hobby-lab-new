@@ -1625,11 +1625,6 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
   },
   // HostChat
   {
-    'vt4o1rsu': {
-      'en': 'Messages',
-      'he': '',
-      'ru': '',
-    },
     'frs1ww95': {
       'en': 'Home',
       'he': '',
@@ -1650,6 +1645,11 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     },
     '6svuqaxz': {
       'en': 'Earnings',
+      'he': '',
+      'ru': '',
+    },
+    'wf5jq7oh': {
+      'en': '\$756',
       'he': '',
       'ru': '',
     },
@@ -2568,52 +2568,6 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'ru': '',
     },
   },
-  // EditChat
-  {
-    'jyze0jrv': {
-      'en': 'Clear chat',
-      'he': '',
-      'ru': '',
-    },
-    'jzzr3hby': {
-      'en': 'Export chat history',
-      'he': '',
-      'ru': '',
-    },
-    'dmcl0tq8': {
-      'en': 'Delete chat',
-      'he': '',
-      'ru': '',
-    },
-    'wiad1vrq': {
-      'en': 'Cancel',
-      'he': '',
-      'ru': '',
-    },
-  },
-  // DeleteChat
-  {
-    'de5tofap': {
-      'en': 'Are you sure you want to delete the chat?',
-      'he': '',
-      'ru': '',
-    },
-    '3wbuhgth': {
-      'en': 'This action cannot be undone.',
-      'he': '',
-      'ru': '',
-    },
-    'ulkxntid': {
-      'en': 'Cancel',
-      'he': '',
-      'ru': '',
-    },
-    'jz0cpkb5': {
-      'en': 'Delete',
-      'he': '',
-      'ru': '',
-    },
-  },
   // ClearHistoryChat
   {
     '70lvb238': {
@@ -2626,7 +2580,7 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'he': '',
       'ru': '',
     },
-    'yajdgidt': {
+    'ulkxntid': {
       'en': 'Cancel',
       'he': '',
       'ru': '',
@@ -2685,7 +2639,7 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'he': '',
       'ru': '',
     },
-    'tc56b1v6': {
+    'yajdgidt': {
       'en': 'Cancel',
       'he': '',
       'ru': '',
@@ -2711,7 +2665,7 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'he': '',
       'ru': '',
     },
-    '4jmcatdf': {
+    'tc56b1v6': {
       'en': 'Cancel',
       'he': '',
       'ru': '',

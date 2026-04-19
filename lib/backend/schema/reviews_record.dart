@@ -15,11 +15,6 @@ class ReviewsRecord extends FirestoreRecord {
     _initializeFields();
   }
 
-  // "userRef" field.
-  DocumentReference? _userRef;
-  DocumentReference? get userRef => _userRef;
-  bool hasUserRef() => _userRef != null;
-
   // "rating" field.
   int? _rating;
   int get rating => _rating ?? 0;
@@ -35,19 +30,18 @@ class ReviewsRecord extends FirestoreRecord {
   DateTime? get createdAt => _createdAt;
   bool hasCreatedAt() => _createdAt != null;
 
-  // "bookingRef" field.
-  DocumentReference? _bookingRef;
-  DocumentReference? get bookingRef => _bookingRef;
-  bool hasBookingRef() => _bookingRef != null;
+  // "userRef" field.
+  DocumentReference? _userRef;
+  DocumentReference? get userRef => _userRef;
+  bool hasUserRef() => _userRef != null;
 
   DocumentReference get parentReference => reference.parent.parent!;
 
   void _initializeFields() {
-    _userRef = snapshotData['userRef'] as DocumentReference?;
     _rating = castToType<int>(snapshotData['rating']);
     _text = snapshotData['text'] as String?;
     _createdAt = snapshotData['createdAt'] as DateTime?;
-    _bookingRef = snapshotData['bookingRef'] as DocumentReference?;
+    _userRef = snapshotData['userRef'] as DocumentReference?;
   }
 
   static Query<Map<String, dynamic>> collection([DocumentReference? parent]) =>
@@ -90,19 +84,17 @@ class ReviewsRecord extends FirestoreRecord {
 }
 
 Map<String, dynamic> createReviewsRecordData({
-  DocumentReference? userRef,
   int? rating,
   String? text,
   DateTime? createdAt,
-  DocumentReference? bookingRef,
+  DocumentReference? userRef,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
-      'userRef': userRef,
       'rating': rating,
       'text': text,
       'createdAt': createdAt,
-      'bookingRef': bookingRef,
+      'userRef': userRef,
     }.withoutNulls,
   );
 
@@ -114,16 +106,15 @@ class ReviewsRecordDocumentEquality implements Equality<ReviewsRecord> {
 
   @override
   bool equals(ReviewsRecord? e1, ReviewsRecord? e2) {
-    return e1?.userRef == e2?.userRef &&
-        e1?.rating == e2?.rating &&
+    return e1?.rating == e2?.rating &&
         e1?.text == e2?.text &&
         e1?.createdAt == e2?.createdAt &&
-        e1?.bookingRef == e2?.bookingRef;
+        e1?.userRef == e2?.userRef;
   }
 
   @override
-  int hash(ReviewsRecord? e) => const ListEquality()
-      .hash([e?.userRef, e?.rating, e?.text, e?.createdAt, e?.bookingRef]);
+  int hash(ReviewsRecord? e) =>
+      const ListEquality().hash([e?.rating, e?.text, e?.createdAt, e?.userRef]);
 
   @override
   bool isValidKey(Object? o) => o is ReviewsRecord;

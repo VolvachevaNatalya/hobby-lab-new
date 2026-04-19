@@ -1,11 +1,8 @@
-import '/auth/firebase_auth/auth_util.dart';
 import '/backend/api_requests/api_calls.dart';
 import '/components/navbar/navbar_widget.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import '/flutter_flow/flutter_flow_widgets.dart';
 import '/profile/logout/logout_widget.dart';
-import 'dart:ui';
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -183,10 +180,7 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                                           borderRadius:
                                               BorderRadius.circular(50.0),
                                           child: Image.network(
-                                            currentUserPhoto == null ||
-                                                    currentUserPhoto == ''
-                                                ? 'https://storage.googleapis.com/flutterflow-io-6f20.appspot.com/projects/she-beauty-326kri/assets/tfubn19mut31/userAvatar3d.webp'
-                                                : currentUserPhoto,
+                                            '',
                                             width: 60.0,
                                             height: 60.0,
                                             fit: BoxFit.cover,

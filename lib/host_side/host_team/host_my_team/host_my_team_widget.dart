@@ -1,14 +1,10 @@
-import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/host_side/host_team/host_add_team/host_add_team_widget.dart';
-import '/host_side/host_team/host_team_card/host_team_card_widget.dart';
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'host_my_team_model.dart';
 export 'host_my_team_model.dart';
 
@@ -118,15 +114,7 @@ class _HostMyTeamWidgetState extends State<HostMyTeamWidget> {
                           runAlignment: WrapAlignment.spaceBetween,
                           verticalDirection: VerticalDirection.down,
                           clipBehavior: Clip.none,
-                          children: [
-                            wrapWithModel(
-                              model: _model.hostTeamCardModel,
-                              updateCallback: () => safeSetState(() {}),
-                              child: HostTeamCardWidget(
-                                teamData: wrapRecord,
-                              ),
-                            ),
-                          ],
+                          children: [],
                         ),
                       ),
                     ]

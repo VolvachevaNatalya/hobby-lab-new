@@ -7,12 +7,7 @@ import 'clear_history_chat_model.dart';
 export 'clear_history_chat_model.dart';
 
 class ClearHistoryChatWidget extends StatefulWidget {
-  const ClearHistoryChatWidget({
-    super.key,
-    required this.chatData,
-  });
-
-  final dynamic chatData;
+  const ClearHistoryChatWidget({super.key});
 
   @override
   State<ClearHistoryChatWidget> createState() => _ClearHistoryChatWidgetState();
@@ -105,7 +100,7 @@ class _ClearHistoryChatWidgetState extends State<ClearHistoryChatWidget> {
                           Navigator.pop(context);
                         },
                         text: FFLocalizations.of(context).getText(
-                          'yajdgidt' /* Cancel */,
+                          'ulkxntid' /* Cancel */,
                         ),
                         options: FFButtonOptions(
                           width: 120.0,

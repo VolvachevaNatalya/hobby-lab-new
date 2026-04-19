@@ -87,7 +87,7 @@ class _HostDeleteTeamWidgetState extends State<HostDeleteTeamWidget> {
                           Navigator.pop(context);
                         },
                         text: FFLocalizations.of(context).getText(
-                          '4jmcatdf' /* Cancel */,
+                          'tc56b1v6' /* Cancel */,
                         ),
                         options: FFButtonOptions(
                           width: 120.0,

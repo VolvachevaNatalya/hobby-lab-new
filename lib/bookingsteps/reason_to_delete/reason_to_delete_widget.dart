@@ -9,12 +9,7 @@ import 'reason_to_delete_model.dart';
 export 'reason_to_delete_model.dart';
 
 class ReasonToDeleteWidget extends StatefulWidget {
-  const ReasonToDeleteWidget({
-    super.key,
-    required this.bookRef,
-  });
-
-  final DocumentReference? bookRef;
+  const ReasonToDeleteWidget({super.key});
 
   static String routeName = 'ReasonToDelete';
   static String routePath = '/reasonToDelete';

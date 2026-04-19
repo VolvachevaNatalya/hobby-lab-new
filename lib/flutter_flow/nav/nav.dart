@@ -234,14 +234,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: ReasonToDeleteWidget.routeName,
           path: ReasonToDeleteWidget.routePath,
-          builder: (context, params) => ReasonToDeleteWidget(
-            bookRef: params.getParam(
-              'bookRef',
-              ParamType.DocumentReference,
-              isList: false,
-              collectionNamePath: ['Bookings'],
-            ),
-          ),
+          builder: (context, params) => ReasonToDeleteWidget(),
         ),
         FFRoute(
           name: SalonCreatedWidget.routeName,
@@ -266,15 +259,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: SingleMessageWidget.routeName,
           path: SingleMessageWidget.routePath,
-          asyncParams: {
-            'receiveChat': getDoc(['Chats'], null.fromSnapshot),
-          },
-          builder: (context, params) => SingleMessageWidget(
-            receiveChat: params.getParam(
-              'receiveChat',
-              ParamType.Document,
-            ),
-          ),
+          builder: (context, params) => SingleMessageWidget(),
         ),
         FFRoute(
           name: SearchArchiveWidget.routeName,

@@ -88,7 +88,7 @@ class _HostDeleteServiceWidgetState extends State<HostDeleteServiceWidget> {
                           Navigator.pop(context);
                         },
                         text: FFLocalizations.of(context).getText(
-                          'tc56b1v6' /* Cancel */,
+                          'yajdgidt' /* Cancel */,
                         ),
                         options: FFButtonOptions(
                           width: 120.0,

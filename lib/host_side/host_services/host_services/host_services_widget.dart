@@ -1,14 +1,10 @@
-import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/host_side/host_services/host_add_service/host_add_service_widget.dart';
-import '/host_side/host_services/host_service_card/host_service_card_widget.dart';
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'host_services_model.dart';
 export 'host_services_model.dart';
 
@@ -118,15 +114,7 @@ class _HostServicesWidgetState extends State<HostServicesWidget> {
                         primary: false,
                         shrinkWrap: true,
                         scrollDirection: Axis.vertical,
-                        children: [
-                          wrapWithModel(
-                            model: _model.hostServiceCardModel,
-                            updateCallback: () => safeSetState(() {}),
-                            child: HostServiceCardWidget(
-                              serviceData: listViewRecord,
-                            ),
-                          ),
-                        ].divide(SizedBox(height: 15.0)),
+                        children: <Widget>[].divide(SizedBox(height: 15.0)),
                       ),
                     ),
                   ].addToEnd(SizedBox(height: 30.0)),

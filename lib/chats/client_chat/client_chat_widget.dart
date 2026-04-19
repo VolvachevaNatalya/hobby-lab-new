@@ -1,4 +1,3 @@
-import '/chats/client_chat_card/client_chat_card_widget.dart';
 import '/components/navbar/navbar_widget.dart';
 import '/components/notification/notification_widget.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -123,33 +122,6 @@ class _ClientChatWidgetState extends State<ClientChatWidget> {
                           ),
                         ],
                       ),
-                    ),
-                    ListView(
-                      padding: EdgeInsets.fromLTRB(
-                        0,
-                        30.0,
-                        0,
-                        0,
-                      ),
-                      primary: false,
-                      shrinkWrap: true,
-                      scrollDirection: Axis.vertical,
-                      children: [
-                        InkWell(
-                          splashColor: Colors.transparent,
-                          focusColor: Colors.transparent,
-                          hoverColor: Colors.transparent,
-                          highlightColor: Colors.transparent,
-                          onTap: () async {
-                            context.pushNamed(SingleMessageWidget.routeName);
-                          },
-                          child: wrapWithModel(
-                            model: _model.clientChatCardModel,
-                            updateCallback: () => safeSetState(() {}),
-                            child: ClientChatCardWidget(),
-                          ),
-                        ),
-                      ].divide(SizedBox(height: 15.0)),
                     ),
                   ],
                 ),

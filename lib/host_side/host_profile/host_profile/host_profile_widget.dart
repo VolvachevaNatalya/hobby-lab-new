@@ -1,10 +1,7 @@
-import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import '/flutter_flow/flutter_flow_widgets.dart';
 import '/host_side/host_navbar/host_navbar_widget.dart';
 import '/profile/logout/logout_widget.dart';
-import 'dart:ui';
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -133,7 +130,7 @@ class _HostProfileWidgetState extends State<HostProfileWidget> {
                                               padding: EdgeInsetsDirectional
                                                   .fromSTEB(0.0, 5.0, 0.0, 0.0),
                                               child: Text(
-                                                containerRecord.length,
+                                                '',
                                                 textAlign: TextAlign.center,
                                                 style: FlutterFlowTheme.of(
                                                         context)
@@ -222,7 +219,7 @@ class _HostProfileWidgetState extends State<HostProfileWidget> {
                                               padding: EdgeInsetsDirectional
                                                   .fromSTEB(0.0, 5.0, 0.0, 0.0),
                                               child: Text(
-                                                containerRecord.length,
+                                                '',
                                                 textAlign: TextAlign.center,
                                                 style: FlutterFlowTheme.of(
                                                         context)
@@ -322,9 +319,10 @@ class _HostProfileWidgetState extends State<HostProfileWidget> {
                                                     .fromSTEB(
                                                         0.0, 5.0, 0.0, 0.0),
                                                 child: Text(
-                                                  containerRecord.length == 0
-                                                      ? '\$0'
-                                                      : '\$248',
+                                                  FFLocalizations.of(context)
+                                                      .getText(
+                                                    'wf5jq7oh' /* $756 */,
+                                                  ),
                                                   textAlign: TextAlign.center,
                                                   style: FlutterFlowTheme.of(
                                                           context)

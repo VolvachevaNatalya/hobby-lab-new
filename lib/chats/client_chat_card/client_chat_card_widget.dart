@@ -5,12 +5,7 @@ import 'client_chat_card_model.dart';
 export 'client_chat_card_model.dart';
 
 class ClientChatCardWidget extends StatefulWidget {
-  const ClientChatCardWidget({
-    super.key,
-    required this.chatData,
-  });
-
-  final dynamic chatData;
+  const ClientChatCardWidget({super.key});
 
   @override
   State<ClientChatCardWidget> createState() => _ClientChatCardWidgetState();

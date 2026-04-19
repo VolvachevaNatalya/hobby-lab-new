@@ -5,12 +5,7 @@ import 'host_chat_card_model.dart';
 export 'host_chat_card_model.dart';
 
 class HostChatCardWidget extends StatefulWidget {
-  const HostChatCardWidget({
-    super.key,
-    required this.chatData,
-  });
-
-  final dynamic chatData;
+  const HostChatCardWidget({super.key});
 
   @override
   State<HostChatCardWidget> createState() => _HostChatCardWidgetState();
