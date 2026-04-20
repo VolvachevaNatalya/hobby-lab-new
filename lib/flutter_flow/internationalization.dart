@@ -1930,36 +1930,6 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'he': '',
       'ru': '',
     },
-    '887dc0qw': {
-      'en': '/5',
-      'he': '',
-      'ru': '',
-    },
-    'brs2ge4s': {
-      'en': '5',
-      'he': '',
-      'ru': '',
-    },
-    'b7fu6878': {
-      'en': '4',
-      'he': '',
-      'ru': '',
-    },
-    'r2h8m4lb': {
-      'en': '3',
-      'he': '',
-      'ru': '',
-    },
-    'dal90r0j': {
-      'en': '2',
-      'he': '',
-      'ru': '',
-    },
-    '1o84fwwb': {
-      'en': '1',
-      'he': '',
-      'ru': '',
-    },
     'iu41pba9': {
       'en': 'Home',
       'he': '',

@@ -1,7 +1,5 @@
 import '/backend/backend.dart';
-import '/components/salons_card/salons_card_widget.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import '/index.dart';
 import 'search_salons_widget.dart' show SearchSalonsWidget;
 import 'package:flutter/material.dart';
 
@@ -13,19 +11,13 @@ class SearchSalonsModel extends FlutterFlowModel<SearchSalonsWidget> {
   TextEditingController? searchTextController;
   String? Function(BuildContext, String?)? searchTextControllerValidator;
   List<SalonsRecord> simpleSearchResults = [];
-  // Models for SalonsCard dynamic component.
-  late FlutterFlowDynamicModels<SalonsCardModel> salonsCardModels;
 
   @override
-  void initState(BuildContext context) {
-    salonsCardModels = FlutterFlowDynamicModels(() => SalonsCardModel());
-  }
+  void initState(BuildContext context) {}
 
   @override
   void dispose() {
     searchFocusNode?.dispose();
     searchTextController?.dispose();
-
-    salonsCardModels.dispose();
   }
 }

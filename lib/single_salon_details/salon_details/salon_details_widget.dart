@@ -6,7 +6,6 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/shimmer/categories_shimmer/categories_shimmer_widget.dart';
 import '/shimmer/salons_card_shimmer/salons_card_shimmer_widget.dart';
-import '/shimmer/services_card_shimmer/services_card_shimmer_widget.dart';
 import '/shimmer/shimmer_button_chat/shimmer_button_chat_widget.dart';
 import '/shimmer/shimmer_number_text/shimmer_number_text_widget.dart';
 import '/shimmer/team_card_shimmer/team_card_shimmer_widget.dart';
@@ -353,20 +352,7 @@ class _SalonDetailsWidgetState extends State<SalonDetailsWidget> {
                               focusColor: Colors.transparent,
                               hoverColor: Colors.transparent,
                               highlightColor: Colors.transparent,
-                              onTap: () async {
-                                context.pushNamed(
-                                  AllreviewsWidget.routeName,
-                                  queryParameters: {
-                                    'salonData': serializeParam(
-                                      widget.data,
-                                      ParamType.Document,
-                                    ),
-                                  }.withoutNulls,
-                                  extra: <String, dynamic>{
-                                    'salonData': widget.data,
-                                  },
-                                );
-                              },
+                              onTap: () async {},
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
@@ -819,40 +805,12 @@ class _SalonDetailsWidgetState extends State<SalonDetailsWidget> {
                     Padding(
                       padding:
                           EdgeInsetsDirectional.fromSTEB(15.0, 0.0, 15.0, 0.0),
-                      child: StreamBuilder<List<ServicesRecord>>(
-                        stream: queryServicesRecord(
-                          parent: widget.data?.reference,
-                          queryBuilder: (servicesRecord) =>
-                              servicesRecord.where(
-                            'service_Category',
-                            isEqualTo: _model.selectedCategory != ''
-                                ? _model.selectedCategory
-                                : null,
-                          ),
-                        ),
-                        builder: (context, snapshot) {
-                          // Customize what your widget looks like when it's loading.
-                          if (!snapshot.hasData) {
-                            return ServicesCardShimmerWidget();
-                          }
-                          List<ServicesRecord> listViewServicesRecordList =
-                              snapshot.data!;
-
-                          return ListView.separated(
-                            padding: EdgeInsets.zero,
-                            primary: false,
-                            shrinkWrap: true,
-                            scrollDirection: Axis.vertical,
-                            itemCount: listViewServicesRecordList.length,
-                            separatorBuilder: (_, __) => SizedBox(height: 15.0),
-                            itemBuilder: (context, listViewIndex) {
-                              final listViewServicesRecord =
-                                  listViewServicesRecordList[listViewIndex];
-                              return Container(
-                                  width: 100, height: 100, color: Colors.green);
-                            },
-                          );
-                        },
+                      child: ListView(
+                        padding: EdgeInsets.zero,
+                        primary: false,
+                        shrinkWrap: true,
+                        scrollDirection: Axis.vertical,
+                        children: <Widget>[].divide(SizedBox(height: 15.0)),
                       ),
                     ),
                     Padding(
@@ -1274,20 +1232,7 @@ class _SalonDetailsWidgetState extends State<SalonDetailsWidget> {
                               padding: EdgeInsetsDirectional.fromSTEB(
                                   15.0, 30.0, 15.0, 30.0),
                               child: FFButtonWidget(
-                                onPressed: () async {
-                                  context.pushNamed(
-                                    AllreviewsWidget.routeName,
-                                    queryParameters: {
-                                      'salonData': serializeParam(
-                                        widget.data,
-                                        ParamType.Document,
-                                      ),
-                                    }.withoutNulls,
-                                    extra: <String, dynamic>{
-                                      'salonData': widget.data,
-                                    },
-                                  );
-                                },
+                                onPressed: () async {},
                                 text: FFLocalizations.of(context).getText(
                                   'quoromja' /* See all */,
                                 ),

@@ -299,15 +299,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
         FFRoute(
           name: AllreviewsWidget.routeName,
           path: AllreviewsWidget.routePath,
-          asyncParams: {
-            'salonData': getDoc(['Salons'], SalonsRecord.fromSnapshot),
-          },
-          builder: (context, params) => AllreviewsWidget(
-            salonData: params.getParam(
-              'salonData',
-              ParamType.Document,
-            ),
-          ),
+          builder: (context, params) => AllreviewsWidget(),
         ),
         FFRoute(
           name: SearchSalonsWidget.routeName,
